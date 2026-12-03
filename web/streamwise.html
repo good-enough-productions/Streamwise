@@ -2276,16 +2276,18 @@
               writeLS(LS_KEYS.watchlist, appState.watchlist);
             } else if (Array.isArray(seed.watchlist)) {
               const seedByIdentity = buildHistoryMatchIndex(seed.watchlist);
+              const seedGeneratedMs = seed.generatedAt ? Date.parse(seed.generatedAt) || 0 : 0;
               let updatedWl = false;
               appState.watchlist = appState.watchlist.map(w => {
                 const match = matchEntryInIndex(w, seedByIdentity);
                 const sw = match.hit;
                 if (!sw) return w;
                 updatedWl = true;
+                const useFreshSeedServices = seedChanged && Array.isArray(sw.services) && (!w.servicesCheckedAt || seedGeneratedMs > w.servicesCheckedAt);
                 return {
                   ...sw,
                   ...w,
-                  services: (w.services && w.services.length) ? w.services : (sw.services || []),
+                  services: useFreshSeedServices ? sw.services : (Array.isArray(w.services) ? w.services : (sw.services || [])),
                   posterUrl: (seedChanged ? sw.posterUrl : "") || w.posterUrl || sw.posterUrl || "",
                   tmdbId: w.tmdbId || sw.tmdbId || null,
                   genres: (seedChanged && sw.genres?.length) ? sw.genres : (w.genres || sw.genres || []),
@@ -2989,10 +2991,13 @@
           succeededCount++;
           const nk = normTitle(item.title);
           const uniqueFound = Array.from(new Set(foundProviders));
-          st.providerCache[nk] = { services: uniqueFound, checkedAt: Date.now(), tmdbId: resolvedId };
-          if (uniqueFound.length) {
-            const merged = Array.from(new Set([...(Array.isArray(item.services) ? item.services : []), ...uniqueFound]));
-            item.services = merged;
+          const nowMs = Date.now();
+          st.providerCache[nk] = { services: uniqueFound, checkedAt: nowMs, tmdbId: resolvedId };
+          const prevSorted = [...(Array.isArray(item.services) ? item.services : [])].sort().join("|");
+          const nextSorted = [...uniqueFound].sort().join("|");
+          item.services = uniqueFound;
+          item.servicesCheckedAt = nowMs;
+          if (prevSorted !== nextSorted) {
             updatedMovies++;
           }
         }
@@ -7235,9 +7240,25 @@
       const rYear = m?.release_date ? Number(m.release_date.slice(0, 4)) : (localMeta.year || year || "");
       const finalId = m?.id || localMeta.tmdbId || tmdbId || null;
       const poster = (m?.poster_path ? tmdbImg(m.poster_path, "w342") : "") || localMeta.poster || "";
+      const hasLiveProviders = Boolean(m?.["watch/providers"]?.results || movieHubStreaming.length);
       const usFlatrate = (m?.["watch/providers"]?.results?.US?.flatrate || []).length
         ? m["watch/providers"].results.US.flatrate
         : movieHubStreaming;
+      if (hasLiveProviders) {
+        const wlMatch = (appState.watchlist || []).find(w => makeKey(w.title, w.year) === makeKey(finalTitle, rYear) || normTitle(w.title) === normTitle(finalTitle));
+        if (wlMatch) {
+          const liveNorm = Array.from(new Set(usFlatrate.map(p => normalizeStreamProviderName(p.provider_name)).filter(Boolean)));
+          const prevS = [...(Array.isArray(wlMatch.services) ? wlMatch.services : [])].sort().join("|");
+          const nextS = [...liveNorm].sort().join("|");
+          wlMatch.services = liveNorm;
+          wlMatch.servicesCheckedAt = Date.now();
+          if (prevS !== nextS) {
+            writeLS(LS_KEYS.watchlist, appState.watchlist);
+            renderWatchlistView();
+            renderTonightPicks();
+          }
+        }
+      }
       const directors = (m?.credits?.crew || []).filter(c => c.job === "Director").slice(0, 3);
       const cast = (m?.credits?.cast || []).slice(0, 10);
       const watchedEntry = appState.watched.find(w => makeKey(w.title, w.year) === makeKey(finalTitle, rYear) || normTitle(w.title) === normTitle(finalTitle));
@@ -7275,7 +7296,7 @@
             </div>
             <p id="sw-modal-synopsis" style="font-size:13.5px; color:#cbd5e1; line-height:1.55;">${esc(initialOverview || fallbackNoteText || "Loading synopsis from Wikipedia…")}</p>
             ${localMeta.note && initialOverview ? `<div class="section-sub" style="font-size:12px;">📝 Curator note: <strong>${esc(localMeta.note)}</strong>${localMeta.playlists.length ? ` · ${esc(localMeta.playlists.slice(0, 2).join(", "))}` : ""}</div>` : ""}
-            ${usFlatrate.length ? `<div class="chip-row"><span class="section-sub">US Streaming:</span>${usFlatrate.map(p => `<a href="${esc(getServiceSearchUrl(p.provider_name, finalTitle))}" target="_blank" rel="noopener" class="badge badge-watchlist prov-link" title="Search ${esc(finalTitle)} on ${esc(p.provider_name)} ↗">${esc(p.provider_name)} ↗</a>`).join("")}</div>` : (localMeta.services.length ? `<div class="chip-row"><span class="section-sub">Saved Services:</span>${localMeta.services.map(s => `<a href="${esc(getServiceSearchUrl(s, finalTitle))}" target="_blank" rel="noopener" class="badge badge-watchlist prov-link" title="Search ${esc(finalTitle)} on ${esc(s)} ↗">${esc(s)} ↗</a>`).join("")}</div>` : `<div class="section-sub">Check <a href="https://www.justwatch.com/us/search?q=${encodeURIComponent(finalTitle)}" target="_blank" rel="noopener" class="prov-link" style="color:var(--cyan);" title="Check US streaming &amp; rental availability on JustWatch ↗">JustWatch ↗</a> for US VOD availability</div>`)}
+            ${usFlatrate.length ? `<div class="chip-row"><span class="section-sub">US Streaming (TMDB):</span>${usFlatrate.map(p => `<a href="${esc(getServiceSearchUrl(p.provider_name, finalTitle))}" target="_blank" rel="noopener" class="badge badge-watchlist prov-link" title="Search ${esc(finalTitle)} on ${esc(p.provider_name)} ↗">${esc(p.provider_name)} ↗</a>`).join("")}</div>` : (hasLiveProviders ? `<div class="section-sub">Not currently on US subscription streaming — check <a href="https://www.justwatch.com/us/search?q=${encodeURIComponent(finalTitle)}" target="_blank" rel="noopener" class="prov-link" style="color:var(--cyan);" title="Check US rental &amp; VOD availability on JustWatch ↗">JustWatch ↗</a></div>` : (localMeta.services.length ? `<div class="chip-row"><span class="section-sub">Saved Services (cached):</span>${localMeta.services.map(s => `<a href="${esc(getServiceSearchUrl(s, finalTitle))}" target="_blank" rel="noopener" class="badge badge-watchlist prov-link" title="Search ${esc(finalTitle)} on ${esc(s)} ↗">${esc(s)} ↗</a>`).join("")} <a href="https://www.justwatch.com/us/search?q=${encodeURIComponent(finalTitle)}" target="_blank" rel="noopener" class="section-sub prov-link" style="color:var(--cyan);">Verify ↗</a></div>` : `<div class="section-sub">Check <a href="https://www.justwatch.com/us/search?q=${encodeURIComponent(finalTitle)}" target="_blank" rel="noopener" class="prov-link" style="color:var(--cyan);" title="Check US streaming &amp; rental availability on JustWatch ↗">JustWatch ↗</a> for US VOD availability</div>`))}
             <div class="chip-row" style="margin-top:4px;">
               <button type="button" class="btn btn-sm btn-amber" title="Send ${esc(finalTitle)} to your Living Room TV shelf" onclick="sendToTv('${jsT}', ${rYear || "null"}, '${esc(usFlatrate[0]?.provider_name || localMeta.services[0] || "Streaming").replace(/'/g, "\\'")}')">📲 Send to TV</button>
               ${watched ? `
