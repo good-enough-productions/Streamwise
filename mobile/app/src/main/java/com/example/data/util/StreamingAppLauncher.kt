@@ -2,6 +2,7 @@ package com.example.data.util
 
 import android.app.SearchManager
 import android.app.UiModeManager
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -169,6 +170,38 @@ object StreamingAppLauncher {
             tvPackageNames = listOf("com.amazon.firetv.youtube", "com.amazon.firetv.youtube.tv", "com.google.android.youtube.tv", "com.google.android.youtube"),
             searchUrl = { "https://www.youtube.com/results?search_query=" + Uri.encode("$it full movie") },
             deepLinkScheme = null
+        ),
+        ProviderLaunchConfig(
+            providerId = "shudder",
+            displayName = "Shudder",
+            packageNames = listOf("com.dramafever.shudder", "com.amcnetworks.shudder"),
+            tvPackageNames = listOf("com.amcnetworks.shudder", "com.dramafever.shudder"),
+            searchUrl = { "https://www.shudder.com/search?q=" + Uri.encode(it) },
+            deepLinkScheme = null
+        ),
+        ProviderLaunchConfig(
+            providerId = "starz",
+            displayName = "Starz",
+            packageNames = listOf("com.bydeluxe.d3.android.program.starz"),
+            tvPackageNames = listOf("com.bydeluxe.d3.android.program.starz"),
+            searchUrl = { "https://www.starz.com/us/en/search?q=" + Uri.encode(it) },
+            deepLinkScheme = null
+        ),
+        ProviderLaunchConfig(
+            providerId = "britbox",
+            displayName = "BritBox",
+            packageNames = listOf("com.britbox.us", "com.bbcs.britbox"),
+            tvPackageNames = listOf("com.britbox.us", "com.bbcs.britbox"),
+            searchUrl = { "https://www.britbox.com/us/search?q=" + Uri.encode(it) },
+            deepLinkScheme = null
+        ),
+        ProviderLaunchConfig(
+            providerId = "amc",
+            displayName = "AMC+",
+            packageNames = listOf("com.amcplus.amcfullepisodes", "com.amc.amcplus"),
+            tvPackageNames = listOf("com.amcplus.amcfullepisodes", "com.amc.amcplus"),
+            searchUrl = { "https://www.amcplus.com/search?q=" + Uri.encode(it) },
+            deepLinkScheme = null
         )
     )
 
@@ -248,14 +281,43 @@ object StreamingAppLauncher {
     }
 
     /**
+     * Safely opens an HTTPS web URL in the default browser (or Chrome Custom Tab handler),
+     * catching ActivityNotFoundException / SecurityException so callers never dead-end or crash.
+     */
+    private fun openWebUrlSafely(context: Context, url: String): Boolean {
+        if (!url.startsWith("http://", ignoreCase = true) && !url.startsWith("https://", ignoreCase = true)) {
+            return false
+        }
+        return try {
+            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                addCategory(Intent.CATEGORY_BROWSABLE)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(browserIntent)
+            true
+        } catch (e: ActivityNotFoundException) {
+            Log.w(TAG, "No browser handler for URL $url: ${e.message}")
+            false
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed opening web URL $url: ${e.message}")
+            false
+        }
+    }
+
+    /**
      * Attempts to launch the native app directly (prioritizing Leanback TV intents on Android TV / Fire TV),
-     * falling back to Web or Universal Media Search.
+     * falling back safely on missing apps or ActivityNotFoundException to:
+     *   1) Provider web search URL in browser
+     *   2) Optional verified item web URL (e.g. TMDB/JustWatch/Letterboxd sharedUrl)
+     *   3) Android Universal Media Search intent
+     *   4) Google streaming search in browser
      */
     fun launchStreamingApp(
         context: Context,
         providerId: String?,
         movieTitle: String,
-        forceTvIntent: Boolean = isTelevisionDevice(context)
+        forceTvIntent: Boolean = isTelevisionDevice(context),
+        fallbackWebUrl: String? = null
     ): LaunchResult {
         val pm = context.packageManager
 
@@ -264,7 +326,7 @@ object StreamingAppLauncher {
         val providerName = config?.displayName ?: (providerId?.replaceFirstChar { it.uppercase() } ?: "Streaming Service")
 
         if (config != null) {
-            // Check installed packages (prioritizing living-room Leanback packages on TV)
+            // 1a. Try native installed packages (prioritizing living-room Leanback packages on TV)
             for (pkg in getOrderedPackagesForDevice(config, forceTvIntent)) {
                 try {
                     val launchIntent = resolveLaunchIntent(pm, pkg, forceTvIntent)
@@ -276,25 +338,27 @@ object StreamingAppLauncher {
                         Log.d(TAG, "Successfully launched native app $pkg (tv=$forceTvIntent) for $movieTitle")
                         return LaunchResult(true, providerName, "Opening ${config.displayName} for \"$movieTitle\"...")
                     }
+                } catch (e: ActivityNotFoundException) {
+                    Log.w(TAG, "Native app $pkg not resolvable, falling back: ${e.message}")
                 } catch (e: Exception) {
                     Log.w(TAG, "Failed launching package $pkg: ${e.message}")
                 }
             }
 
-            // If not installed, try opening web search URL for that provider
-            try {
-                val webUrl = config.searchUrl(movieTitle)
-                val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(webUrl)).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-                context.startActivity(browserIntent)
-                return LaunchResult(true, providerName, "Launching ${config.displayName} in browser for \"$movieTitle\"...")
-            } catch (e: Exception) {
-                Log.w(TAG, "Failed opening browser URL: ${e.message}")
+            // 1b. Safe browser fallback: open the provider's web streaming/search URL
+            val webUrl = config.searchUrl(movieTitle)
+            if (openWebUrlSafely(context, webUrl)) {
+                return LaunchResult(true, providerName, "Opening ${config.displayName} in browser for \"$movieTitle\"...")
             }
         }
 
-        // 2. Generic fallback: Android Media Search Intent
+        // 2. Safe fallback: open verified shared web URL (e.g. TMDB/JustWatch link) if present
+        val safeSharedUrl = fallbackWebUrl?.trim()
+        if (!safeSharedUrl.isNullOrBlank() && openWebUrlSafely(context, safeSharedUrl)) {
+            return LaunchResult(true, providerName, "Opening web link for \"$movieTitle\"...")
+        }
+
+        // 3. Generic fallback: Android Media Search Intent
         try {
             val mediaSearchIntent = Intent("android.media.action.MEDIA_SEARCH").apply {
                 putExtra(SearchManager.QUERY, movieTitle)
@@ -305,22 +369,20 @@ object StreamingAppLauncher {
                 context.startActivity(mediaSearchIntent)
                 return LaunchResult(true, providerName, "Broadcasting media search for \"$movieTitle\"...")
             }
+        } catch (e: ActivityNotFoundException) {
+            Log.w(TAG, "Media search intent not available: ${e.message}")
         } catch (e: Exception) {
             Log.w(TAG, "Media search intent failed: ${e.message}")
         }
 
-        // 3. Fallback: Google search for streaming availability
-        try {
-            val searchUrl = "https://www.google.com/search?q=" + Uri.encode("watch $movieTitle online streaming")
-            val fallbackIntent = Intent(Intent.ACTION_VIEW, Uri.parse(searchUrl)).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            context.startActivity(fallbackIntent)
+        // 4. Final fallback: Google search for streaming availability
+        val searchUrl = "https://www.google.com/search?q=" + Uri.encode("watch $movieTitle online streaming")
+        if (openWebUrlSafely(context, searchUrl)) {
             return LaunchResult(true, providerName, "Finding streaming options for \"$movieTitle\"...")
-        } catch (e: Exception) {
-            Log.e(TAG, "All launch options failed: ${e.message}")
-            return LaunchResult(false, providerName, "Could not open streaming app for \"$movieTitle\".")
         }
+
+        Log.e(TAG, "All launch options failed for \"$movieTitle\".")
+        return LaunchResult(false, providerName, "Could not open streaming app or browser for \"$movieTitle\".")
     }
 
     /**

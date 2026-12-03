@@ -125,4 +125,36 @@ class MediaRepositoryTest {
         assertTrue(merged.isStarred)
         assertTrue(merged.userNotes?.contains("Extended cut") == true)
     }
+
+    @Test
+    fun newlyArrivedWatchlistItems_queriesAndAcknowledgesCleanly() = runBlocking {
+        val now = System.currentTimeMillis()
+        val id1 = repository.insertMediaItem(
+            MediaItem(
+                title = "Arrival",
+                status = MediaStatus.WATCHLIST.name,
+                providerIds = "netflix,hulu",
+                previousProviderIds = "hulu",
+                newlyArrivedAt = now
+            )
+        )
+        repository.insertMediaItem(
+            MediaItem(
+                title = "Already Watched",
+                status = MediaStatus.WATCHED.name,
+                providerIds = "netflix",
+                previousProviderIds = "",
+                newlyArrivedAt = now
+            )
+        )
+
+        val arrived = repository.newlyArrivedWatchlistItems.first()
+        assertEquals(1, arrived.size)
+        assertEquals("Arrival", arrived.first().title)
+        assertEquals(listOf("netflix"), arrived.first().newlyAddedProviderIds)
+
+        repository.acknowledgeNewlyArrived(id1)
+        val afterAck = repository.newlyArrivedWatchlistItems.first()
+        assertTrue(afterAck.isEmpty())
+    }
 }

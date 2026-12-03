@@ -14,8 +14,8 @@ android {
     applicationId = "com.goodenoughproductions.streamwise"
     minSdk = 24
     targetSdk = 36
-    versionCode = project.findProperty("versionCode")?.toString()?.toIntOrNull() ?: 240
-    versionName = project.findProperty("versionName")?.toString() ?: "2.4.0"
+    versionCode = project.findProperty("versionCode")?.toString()?.toIntOrNull() ?: 250
+    versionName = project.findProperty("versionName")?.toString() ?: "2.5.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

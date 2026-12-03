@@ -37,11 +37,26 @@ data class MediaItem(
     // Official release date from TMDB (e.g., "1989-08-09")
     val releaseDate: String? = null,
     // Whether this media item is starred/tagged as high priority
-    val isStarred: Boolean = false
+    val isStarred: Boolean = false,
+    // Previous comma-separated provider IDs before last availability sync (for "Now Streaming" diff alerts)
+    val previousProviderIds: String = "",
+    // Timestamp when this item newly arrived on one of the user's active services (0L = none or acknowledged)
+    val newlyArrivedAt: Long = 0L
 ) {
     // Utility to parse provider IDs array
     val providersList: List<String>
         get() = providerIds?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() && it != "none" } ?: emptyList()
+
+    // Utility to parse previous provider IDs snapshot
+    val previousProvidersList: List<String>
+        get() = previousProviderIds.split(",").map { it.trim() }.filter { it.isNotEmpty() && it != "none" }
+
+    // Provider IDs that were added since the previous availability sync
+    val newlyAddedProviderIds: List<String>
+        get() {
+            val prev = previousProvidersList.map { it.lowercase() }.toSet()
+            return providersList.filter { it.lowercase() !in prev }
+        }
 
     // 4-digit release year extracted from releaseDate or fallback title
     val releaseYear: Int?

@@ -85,6 +85,7 @@ fun HomeScreen(
     simulateForegroundReturn: () -> Unit = {}
 ) {
     val allItems by viewModel.allMediaItems.collectAsState()
+    val newlyArrivedItems by viewModel.newlyArrivedItems.collectAsState()
     val watchlistItems = remember(allItems) { allItems.filter { it.status != MediaStatus.WATCHED.name } }
     val watchedItems = remember(allItems) { allItems.filter { it.status == MediaStatus.WATCHED.name } }
     val allProviders by viewModel.allProviders.collectAsState()
@@ -395,7 +396,10 @@ fun HomeScreen(
                             spunNextWatch = spunNextWatch,
                             onSpinNextWatch = { onlySubs -> viewModel.spinNextWatch(onlySubs) },
                             onOpenQuickShortlist = { showTriageSheet = true },
-                            onOpenMySubs = { selectedTab = 2 }
+                            onOpenMySubs = { selectedTab = 2 },
+                            newlyArrivedItems = newlyArrivedItems,
+                            onAcknowledgeNewlyArrived = { viewModel.acknowledgeNewlyArrived(it) },
+                            onAcknowledgeAllNewlyArrived = { viewModel.acknowledgeAllNewlyArrived() }
                         )
                     }
                     // TAB 1: EXPLORE (Playlists & Podcasts, Search, Taste Picks)
@@ -862,6 +866,7 @@ fun HomeScreen(
                 tmdbApiKey = tmdbApiKey,
                 onSaveTmdbApiKey = { viewModel.saveTmdbApiKey(it) },
                 onSyncLetterboxdLive = { viewModel.syncLetterboxdLive() },
+                onPickLetterboxdFile = { letterboxdFileLauncher.launch(arrayOf("*/*", "text/*", "text/csv", "application/zip")) },
                 onPinStarterPlaylists = { listIds -> viewModel.pinStarterPlaylists(listIds) },
                 onComplete = {
                     viewModel.completeOnboarding()
@@ -6176,6 +6181,11 @@ fun LetterboxdSyncDialog(
                             text = "Found ${result.totalFetched} items in RSS feed. Added ${result.newlyImportedCount} new movies to your Watched Diary.",
                             style = MaterialTheme.typography.bodyMedium
                         )
+                        Text(
+                            text = "Note: Letterboxd's live RSS feed only includes your 50 most recent diary entries. To import your full lifetime history & watchlist, use Import File (ZIP/CSV) in Settings.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.outline
+                        )
 
                         if (result.newlyImportedItems.isNotEmpty()) {
                             Text(
@@ -6310,6 +6320,7 @@ fun OnboardingDialog(
     tmdbApiKey: String,
     onSaveTmdbApiKey: (String) -> Unit,
     onSyncLetterboxdLive: () -> Unit,
+    onPickLetterboxdFile: (() -> Unit)? = null,
     onPinStarterPlaylists: (Set<String>) -> Unit = {},
     onComplete: () -> Unit
 ) {
@@ -6424,7 +6435,7 @@ fun OnboardingDialog(
                                     Text("On Letterboxd? (Optional)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                                 }
                                 Text(
-                                    "Enter your username to sync your watched diary automatically.",
+                                    "Live RSS sync pulls your 50 most recent diary entries automatically. For your full lifetime history & watchlist, import your Letterboxd export ZIP/CSV below.",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.outline
                                 )
@@ -6442,6 +6453,17 @@ fun OnboardingDialog(
                                         unfocusedBorderColor = DarkBorderOutline
                                     )
                                 )
+                                if (onPickLetterboxdFile != null) {
+                                    OutlinedButton(
+                                        onClick = onPickLetterboxdFile,
+                                        modifier = Modifier.fillMaxWidth(),
+                                        shape = RoundedCornerShape(8.dp)
+                                    ) {
+                                        Icon(Icons.Default.FolderOpen, contentDescription = null, modifier = Modifier.size(15.dp))
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text("Import Full Letterboxd ZIP / CSV", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                    }
+                                }
                             }
                         }
 
@@ -6584,7 +6606,7 @@ fun WhatsNewDialog(
                 Column {
                     Text("What's New in v${BuildConfig.VERSION_NAME}", fontWeight = FontWeight.Bold)
                     Text(
-                        "Thin Couch Companion for TV",
+                        "Now Streaming Alerts & Reliability Polish",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.outline
                     )
@@ -6599,9 +6621,9 @@ fun WhatsNewDialog(
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("1. 📺 Android TV & Fire TV Couch Mode", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text("1. 🔔 Now Streaming Alerts", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                         Text(
-                            "The exact same APK now includes a 2-screen 10-foot D-pad companion for Google TV & Fire TV — browse only movies ready tonight, hit Pick For Us, and launch straight into streaming apps.",
+                            "When a watchlist movie newly arrives on one of your active streaming services, Streamwise flags it on your Tonight screen and sends one clean grouped alert.",
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
@@ -6612,9 +6634,9 @@ fun WhatsNewDialog(
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("2. 📲 Live Sent-to-TV Bridge & Podcast Picks", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text("2. 🎬 No More Dead-End Watch Buttons", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                         Text(
-                            "Movies thrown from the Chrome Companion Extension or Phone bridge surface in a Sent to TV rail alongside Up Next Tonight and Podcast Picks Ready Now.",
+                            "Tapping Open in [Service] now falls back smoothly to the service's web page or browser search if the native streaming app isn't installed.",
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
@@ -6625,9 +6647,9 @@ fun WhatsNewDialog(
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("3. 💡 Preview TV Mode Right From Settings", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text("3. 📦 Clearer Letterboxd Full-Archive Import", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                         Text(
-                            "Tap Open TV Couch Mode in Settings → About & Guides anytime to preview the living-room layout or test it directly on your TV browser at dannyschmidgall.com/streamwise-tv.html.",
+                            "Added a clear note explaining Letterboxd's 50-item RSS limit plus a direct Import Full Letterboxd ZIP/CSV button right inside onboarding and Settings.",
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
@@ -6830,7 +6852,11 @@ fun SettingsDialog(
                                             }
                                         }
                                     }
-                                    Text("Keep your watched diary in sync with Letterboxd using just your username.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline)
+                                    Text(
+                                        "Live RSS sync pulls your 50 most recent diary entries. For your full lifetime history & watchlist, use Import File (ZIP/CSV) below.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.outline
+                                    )
 
                                     OutlinedTextField(
                                         value = lbInput,
@@ -6882,7 +6908,7 @@ fun SettingsDialog(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Text(
-                                            "More Import & Export Options",
+                                            "Import Full History (ZIP / CSV) & Export",
                                             style = MaterialTheme.typography.labelMedium,
                                             fontWeight = FontWeight.SemiBold,
                                             color = MaterialTheme.colorScheme.primary

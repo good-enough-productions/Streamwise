@@ -60,6 +60,9 @@ fun HomeStorefrontContent(
     onSpinNextWatch: (Boolean) -> Unit = {},
     onOpenQuickShortlist: () -> Unit = {},
     onOpenMySubs: () -> Unit = {},
+    newlyArrivedItems: List<MediaItem> = emptyList(),
+    onAcknowledgeNewlyArrived: (Long) -> Unit = {},
+    onAcknowledgeAllNewlyArrived: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val activeProviders = remember(allProviders) {
@@ -331,6 +334,132 @@ fun HomeStorefrontContent(
                             Icon(Icons.Default.PlaylistAdd, contentDescription = null, modifier = Modifier.size(15.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text("Playlists", fontSize = 12.sp, maxLines = 1, softWrap = false)
+                        }
+                    }
+                }
+            }
+        }
+
+        // 1.5. "Now Streaming on Your Services" Diff Alert Banner (with 1-tap Dismiss)
+        if (newlyArrivedItems.isNotEmpty()) {
+            item {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .testTag("now_streaming_alerts_card"),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.45f)
+                    ),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.4f))
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                "🔔 Now Streaming on Your Services",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                modifier = Modifier.weight(1f)
+                            )
+                            TextButton(
+                                onClick = onAcknowledgeAllNewlyArrived,
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                                modifier = Modifier.height(28.dp)
+                            ) {
+                                Text("Dismiss", fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                            }
+                        }
+
+                        newlyArrivedItems.take(3).forEach { arrivedItem ->
+                            val newServicesText = remember(arrivedItem, activeProviderIds, providerNameMap) {
+                                val addedActive = arrivedItem.newlyAddedProviderIds
+                                    .filter { it.lowercase() in activeProviderIds }
+                                    .ifEmpty { arrivedItem.providersList.filter { it.lowercase() in activeProviderIds } }
+                                addedActive.joinToString(", ") { id ->
+                                    providerNameMap[id.lowercase()] ?: id.replaceFirstChar { it.uppercase() }
+                                }
+                            }
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        onAcknowledgeNewlyArrived(arrivedItem.id)
+                                        onMovieClick(arrivedItem)
+                                    }
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = arrivedItem.title,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontWeight = FontWeight.SemiBold,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                        if (newServicesText.isNotBlank()) {
+                                            Text(
+                                                text = "Just added to $newServicesText",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.primary,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                        }
+                                    }
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        IconButton(
+                                            onClick = {
+                                                onAcknowledgeNewlyArrived(arrivedItem.id)
+                                                onWatchClick(arrivedItem)
+                                            },
+                                            modifier = Modifier.size(32.dp)
+                                        ) {
+                                            Icon(
+                                                Icons.Default.PlayArrow,
+                                                contentDescription = "Watch ${arrivedItem.title}",
+                                                tint = MaterialTheme.colorScheme.primary,
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                        }
+                                        IconButton(
+                                            onClick = { onAcknowledgeNewlyArrived(arrivedItem.id) },
+                                            modifier = Modifier.size(28.dp)
+                                        ) {
+                                            Icon(
+                                                Icons.Default.Close,
+                                                contentDescription = "Dismiss alert",
+                                                tint = MaterialTheme.colorScheme.outline,
+                                                modifier = Modifier.size(15.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        if (newlyArrivedItems.size > 3) {
+                            Text(
+                                text = "+${newlyArrivedItems.size - 3} more newly available on your watchlist",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.8f)
+                            )
                         }
                     }
                 }

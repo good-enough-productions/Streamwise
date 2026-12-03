@@ -61,6 +61,16 @@ class MediaRepository(val mediaDao: MediaDao) {
         mediaDao.updateStarredStatus(id, isStarred)
     }
 
+    val newlyArrivedWatchlistItems: Flow<List<MediaItem>> = mediaDao.getNewlyArrivedWatchlistItems()
+
+    suspend fun acknowledgeNewlyArrived(id: Long) {
+        mediaDao.acknowledgeNewlyArrived(id)
+    }
+
+    suspend fun acknowledgeAllNewlyArrived() {
+        mediaDao.acknowledgeAllNewlyArrived()
+    }
+
     suspend fun updateMediaItems(items: List<MediaItem>) {
         mediaDao.updateMediaItems(items)
     }

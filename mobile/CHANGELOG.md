@@ -2,6 +2,13 @@
 
 All notable changes to Streamwise will be documented in this file.
 
+## [2.5.0] - 2026-12-03
+
+### Added & Improved (Now Streaming Diff Alerts, Launcher Resilience & Letterboxd Clarity)
+- **"Now Streaming" Diff Alerts & Grouped Notifications (Room DB v11)**: Added `previousProviderIds` and `newlyArrivedAt` tracking (`MIGRATION_10_11`) so background sync detects watchlist movies that newly arrive on your active streaming services, posts one clean grouped notification (respecting Android 13+ notification permissions), and surfaces a **🔔 Now Streaming on Your Services** banner on the **Tonight** tab with 1-tap Dismiss.
+- **No More Dead-End Watch Buttons**: Hardened `StreamingAppLauncher` with explicit `ActivityNotFoundException` handling, missing service definitions (Shudder, Starz, BritBox, AMC+), and a safe browser fallback chain (provider web search → verified shared link → universal media search → Google search) whenever a native streaming app isn't installed.
+- **Clearer Letterboxd 50-Item RSS Notice & Direct ZIP/CSV Import**: Added plain-English guidance in Onboarding, Settings, and the Letterboxd Sync dialog explaining that live RSS feeds only include the 50 most recent diary entries, along with a direct **Import Full Letterboxd ZIP / CSV** button right inside onboarding.
+
 ## [2.2.0] - 2026-11-21
 
 ### Redesigned (Apple TV+ / Plex / MUBI Cinema-Grade TV UI Overhaul)

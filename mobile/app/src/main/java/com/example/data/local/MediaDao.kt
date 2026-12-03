@@ -45,6 +45,15 @@ interface MediaDao {
     @Query("UPDATE media_items SET isStarred = :isStarred, updatedAt = :updatedAt WHERE id = :id")
     suspend fun updateStarredStatus(id: Long, isStarred: Boolean, updatedAt: Long = System.currentTimeMillis())
 
+    @Query("SELECT * FROM media_items WHERE newlyArrivedAt > 0 AND status != 'WATCHED' ORDER BY newlyArrivedAt DESC")
+    fun getNewlyArrivedWatchlistItems(): Flow<List<MediaItem>>
+
+    @Query("UPDATE media_items SET newlyArrivedAt = 0 WHERE id = :id")
+    suspend fun acknowledgeNewlyArrived(id: Long)
+
+    @Query("UPDATE media_items SET newlyArrivedAt = 0 WHERE newlyArrivedAt > 0")
+    suspend fun acknowledgeAllNewlyArrived()
+
     @Query("SELECT COUNT(*) FROM media_items WHERE isStarred = 1 AND status != 'WATCHED'")
     suspend fun getStarredWatchlistCount(): Int
 
@@ -113,6 +122,10 @@ interface MediaDao {
                 .distinct()
             val mergedSource = if (allSources.isNotEmpty()) allSources.joinToString(", ").take(200) else primary.importSource
 
+            val mergedPreviousProviders = group.firstOrNull { it.previousProviderIds.isNotBlank() }?.previousProviderIds
+                ?: primary.previousProviderIds
+            val mergedNewlyArrivedAt = group.maxOfOrNull { it.newlyArrivedAt } ?: primary.newlyArrivedAt
+
             val merged = primary.copy(
                 title = canonicalTitle,
                 status = if (isWatched) MediaStatus.WATCHED.name else primary.status,
@@ -127,6 +140,8 @@ interface MediaDao {
                 userNotes = mergedNotes,
                 importSource = mergedSource,
                 isStarred = isStarred,
+                previousProviderIds = mergedPreviousProviders,
+                newlyArrivedAt = if (isWatched) 0L else mergedNewlyArrivedAt,
                 updatedAt = System.currentTimeMillis()
             )
 

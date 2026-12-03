@@ -920,7 +920,7 @@
       <a href="streamwise.html" class="brand-chip">
         <span class="brand-dot"></span>
         <span>StreamWise</span>
-        <span class="brand-badge">v2.4</span>
+        <span class="brand-badge">v2.5</span>
       </a>
       <nav class="topbar-links" aria-label="Streamwise Navigation">
         <a href="https://github.com/good-enough-productions/Streamwise/releases/latest" target="_blank" rel="noopener" class="topbar-link" title="Download the native Android &amp; Google TV APK (Obtainium-ready)">📱 Android App</a>
@@ -1019,6 +1019,8 @@
         <div id="sw-stream-alerts-banner" class="card" style="display:none; padding:14px 16px; border-color:rgba(56,189,248,0.42); background:linear-gradient(135deg, rgba(14,165,233,0.12), rgba(16,185,129,0.08));" data-review-section="stream-alerts"></div>
 
         <div id="spin-result-container" style="display:none;"></div>
+
+        <div id="tonight-cold-start-card" class="card" style="display:none; border-color:rgba(56,189,248,0.38); background:linear-gradient(135deg, rgba(14,165,233,0.10), rgba(16,185,129,0.06));" data-review-section="starter-packs"></div>
 
         <div class="card">
           <div class="section-head" style="margin-bottom:12px;">
@@ -1209,6 +1211,9 @@
                 <input id="tc-add-label" class="input" style="flex:1 1 130px; padding:6px 10px; font-size:12px;" placeholder="Label (optional)" />
                 <button type="submit" id="tc-add-btn" class="btn btn-sm btn-green" title="Fetch public RSS feed and compute Taste Match %">➕ Match</button>
               </form>
+              <p style="font-size:11.5px; color:var(--muted); margin-top:6px; line-height:1.45;">
+                Heads up: Letterboxd's live feed only includes your 50 most recent diary entries. For your full history, export your data in Letterboxd (Settings → Import &amp; Export → Export your data) and use <strong>📥 Import CSV</strong> in Library → Watched &amp; Diary.
+              </p>
             </details>
           </div>
 
@@ -1605,6 +1610,9 @@
         <div>
           <label style="font-size:12px; font-weight:700; color:var(--muted);">Letterboxd Username</label>
           <input id="set-lb-user" class="input" type="text" style="margin-top:4px;" placeholder="e.g. your_username" />
+          <p style="font-size:11.5px; color:var(--muted); margin-top:5px; line-height:1.45;">
+            Heads up: Letterboxd's live feed only includes your 50 most recent diary entries. For your full history, export your data in Letterboxd (Settings → Import &amp; Export → Export your data) and use <strong>📥 Import CSV</strong> in Library → Watched &amp; Diary.
+          </p>
         </div>
         <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px; border:1px solid var(--border); border-radius:10px;">
           <span>
@@ -1617,15 +1625,15 @@
         <!-- Version pill: tap 5 times to toggle hidden Developer Mode -->
         <div id="sw-version-trigger" onclick="handleVersionTap()" style="padding:10px 12px; border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; user-select:none;">
           <div>
-            <strong style="font-size:13px;">StreamWise v2.4.0</strong>
+            <strong style="font-size:13px;">StreamWise v2.5.0</strong>
             <div id="sw-dev-tap-hint" style="font-size:11.5px; color:var(--muted);">Clean Movie-Night Edition</div>
           </div>
-          <span class="badge" id="sw-dev-mode-badge">v2.4</span>
+          <span class="badge" id="sw-dev-mode-badge">v2.5</span>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button type="button" class="btn btn-sm" onclick="closeModal('settings-modal'); openSwTourModal();" title="Replay the 3-step StreamWise welcome walkthrough">🎓 Replay 3-Step Tour</button>
-          <button type="button" class="btn btn-sm" onclick="closeModal('settings-modal'); openSwWhatsNewModal();" title="See what's new in StreamWise v2.4">🚀 What's New (v2.4)</button>
+          <button type="button" class="btn btn-sm" onclick="closeModal('settings-modal'); openSwWhatsNewModal();" title="See what's new in StreamWise v2.5">🚀 What's New (v2.5)</button>
         </div>
 
         <!-- Hidden Developer Tools (unlocked via 5x version tap) -->
@@ -1678,10 +1686,14 @@
   <div id="sw-whatsnew-modal" class="modal-backdrop" onclick="if(event.target===this) closeSwWhatsNewModal()">
     <div class="modal-box" style="max-width:540px;">
       <div class="modal-head">
-        <span class="badge badge-watchlist">🚀 What's New in StreamWise v2.4</span>
+        <span class="badge badge-watchlist">🚀 What's New in StreamWise v2.5</span>
         <button type="button" class="btn btn-sm" onclick="closeSwWhatsNewModal()" title="Close What's New">✕</button>
       </div>
       <div style="display:flex; flex-direction:column; gap:10px; font-size:13px; color:#cbd5e1; margin:10px 0 16px;">
+        <div style="padding:10px 12px; border-radius:10px; background:rgba(245,158,11,0.10); border:1px solid rgba(245,158,11,0.34);">
+          <strong>🍿 Instant Cold-Start Starter Packs &amp; 💳 Big-5 Quick-Pick</strong><br/>
+          No Letterboxd account needed! Tap any of 4 offline Starter Packs (<em>Rewatchables</em>, <em>Recent Heat</em>, <em>Essential Classics</em>, or <em>Under 2 Hours</em>) to fill your queue in 1 second—and pick your apps fast with Big-5 quick toggles plus free Tubi &amp; Pluto TV on by default.
+        </div>
         <div style="padding:10px 12px; border-radius:10px; background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.28);">
           <strong>🤝 Taste Twins &amp; 🧬 Cinema DNA in Top-Level Nav</strong><br/>
           Jump straight to your 3-Movie Taste Matcher, cinephile twins, and genre/decade/director analytics from the left sidebar.
@@ -1689,10 +1701,6 @@
         <div style="padding:10px 12px; border-radius:10px; background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.28);">
           <strong>📱 Full 4-Platform Ecosystem Showcase</strong><br/>
           Web, Native Android &amp; Google TV APK, Chrome Companion Extension, and 10-foot Couch Mode are now unified across both private and public views.
-        </div>
-        <div style="padding:10px 12px; border-radius:10px; background:rgba(168,85,247,0.08); border:1px solid rgba(168,85,247,0.28);">
-          <strong>📖 Instant Explore Synopses (Zero API Key Needed)</strong><br/>
-          Clicking any Explore or Playlist movie now loads rich local metadata + free Wikipedia synopses even without a browser TMDB key.
         </div>
       </div>
       <div style="display:flex; justify-content:flex-end;">
@@ -1789,17 +1797,91 @@
       });
     }
 
+    const BIG_FIVE_SERVICE_IDS = ["netflix", "prime", "max", "hulu", "disney"];
+
     const DEFAULT_SERVICES = [
       { id: "netflix", name: "Netflix", monthlyPrice: 17.99, active: true, color: "#ef4444" },
+      { id: "prime", name: "Prime Video", monthlyPrice: 8.99, active: true, color: "#06b6d4" },
       { id: "max", name: "Max", monthlyPrice: 16.99, active: true, color: "#3b82f6" },
       { id: "hulu", name: "Hulu", monthlyPrice: 9.99, active: true, color: "#22c55e" },
-      { id: "prime", name: "Prime Video", monthlyPrice: 8.99, active: true, color: "#06b6d4" },
+      { id: "disney", name: "Disney+", monthlyPrice: 13.99, active: false, color: "#6366f1" },
       { id: "tubi", name: "Tubi (Free)", monthlyPrice: 0, active: true, free: true, color: "#f97316" },
+      { id: "pluto", name: "Pluto TV (Free)", monthlyPrice: 0, active: true, free: true, color: "#facc15" },
       { id: "criterion", name: "Criterion Channel", monthlyPrice: 10.99, active: false, color: "#f59e0b" },
       { id: "apple", name: "Apple TV+", monthlyPrice: 9.99, active: false, color: "#cbd5e1" },
       { id: "peacock", name: "Peacock", monthlyPrice: 7.99, active: false, color: "#eab308" },
-      { id: "disney", name: "Disney+", monthlyPrice: 13.99, active: false, color: "#6366f1" },
       { id: "paramount", name: "Paramount+", monthlyPrice: 7.99, active: false, color: "#0284c7" }
+    ];
+
+    // Seeded Dynamic Builder: default offline Starter Packs (overridable via LS_KEYS.starterPacks)
+    const DEFAULT_STARTER_PACKS = [
+      {
+        id: "crowd_rewatchables",
+        emoji: "🍿",
+        title: "Crowd-Pleasing Rewatchables",
+        subtitle: "Instant classics you can throw on any night",
+        sourcePlaylistId: "the_rewatchables",
+        limit: 20,
+        fallbackItems: [
+          { title: "Heat", year: 1995, tmdbId: 949, posterUrl: "https://image.tmdb.org/t/p/w342/umSVjVdbVwtx5ryCA2QXL44Durm.jpg" },
+          { title: "The Departed", year: 2006, tmdbId: 1422, posterUrl: "https://image.tmdb.org/t/p/w342/nT97ifVT2J1yMQmeq20Qblg61T.jpg" },
+          { title: "Goodfellas", year: 1990, tmdbId: 769, posterUrl: "https://image.tmdb.org/t/p/w342/9OkCLM73MIU2CrKZbqiT8Ln1wY2.jpg" },
+          { title: "Die Hard", year: 1988, tmdbId: 562, posterUrl: "https://image.tmdb.org/t/p/w342/7Bjd8kfmDSOzpmhySpEhkUyK2oH.jpg" },
+          { title: "The Fugitive", year: 1993, tmdbId: 5503, posterUrl: "https://image.tmdb.org/t/p/w342/b3rEtLKyOnF89mcK75GXDXdmOEf.jpg" }
+        ]
+      },
+      {
+        id: "recent_heat",
+        emoji: "🔥",
+        title: "Recent Heat (2024–2026)",
+        subtitle: "Festival winners & modern buzz picks",
+        sourcePlaylistId: "festival_heat_2025_2026",
+        limit: 14,
+        fallbackItems: [
+          { title: "Anora", year: 2024, tmdbId: 1064213, posterUrl: "https://image.tmdb.org/t/p/w342/cgXk2tNYhJZLXdBDO5DidAVzQ82.jpg" },
+          { title: "Conclave", year: 2024, tmdbId: 974576, posterUrl: "https://image.tmdb.org/t/p/w342/m5x8D0bZ3eKqIVWZ5y7TnZ2oTVg.jpg" },
+          { title: "Challengers", year: 2024, tmdbId: 937287, posterUrl: "https://image.tmdb.org/t/p/w342/H6vke7zGiuLsz4v4RPeReb9rsv.jpg" },
+          { title: "Civil War", year: 2024, tmdbId: 929590, posterUrl: "https://image.tmdb.org/t/p/w342/sh7Rg8Er3tFcN9BpKIPOMvALgZd.jpg" },
+          { title: "Dune: Part Two", year: 2024, tmdbId: 693134, posterUrl: "" }
+        ]
+      },
+      {
+        id: "essential_classics",
+        emoji: "🏛️",
+        title: "Essential Classics",
+        subtitle: "Undisputed masterpieces from the IMDb Top 50",
+        sourcePlaylistId: "imdb_top_50",
+        limit: 20,
+        fallbackItems: [
+          { title: "The Shawshank Redemption", year: 1994, tmdbId: 278, posterUrl: "https://image.tmdb.org/t/p/w342/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg" },
+          { title: "The Godfather", year: 1972, tmdbId: 238, posterUrl: "https://image.tmdb.org/t/p/w342/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" },
+          { title: "The Dark Knight", year: 2008, tmdbId: 155, posterUrl: "https://image.tmdb.org/t/p/w342/qJ2tW6WMUDux911r6m7haRef0WH.jpg" },
+          { title: "12 Angry Men", year: 1957, tmdbId: 389, posterUrl: "https://image.tmdb.org/t/p/w342/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg" },
+          { title: "Schindler's List", year: 1993, tmdbId: 424, posterUrl: "https://image.tmdb.org/t/p/w342/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg" }
+        ]
+      },
+      {
+        id: "friday_under_2h",
+        emoji: "⏱️",
+        title: "Friday Night Under 2 Hours",
+        subtitle: "Fast, tight gems under 115 minutes",
+        sourcePlaylistIds: ["nineties_thrillers_heists", "mind_bending_scifi", "festival_heat_2025_2026"],
+        curatedTitles: [
+          "Unstoppable", "Ex Machina", "Children of Men", "Coherence", "Primer",
+          "Edge of Tomorrow", "Eternal Sunshine of the Spotless Mind", "Dark City",
+          "Source Code", "Upgrade", "Predestination", "A Real Pain",
+          "Civil War", "Sing Sing", "Moonlight", "Onward",
+          "Three Billboards Outside Ebbing, Missouri"
+        ],
+        limit: 15,
+        fallbackItems: [
+          { title: "Ex Machina", year: 2014, tmdbId: 264660, posterUrl: "https://image.tmdb.org/t/p/w342/dmJW8IAKHKxFNiUnoDR7JfsK7Rp.jpg" },
+          { title: "Children of Men", year: 2006, tmdbId: 9693, posterUrl: "https://image.tmdb.org/t/p/w342/k9IAS4TehZFcKi4HVByxZNPfqex.jpg" },
+          { title: "Coherence", year: 2013, tmdbId: 220289, posterUrl: "https://image.tmdb.org/t/p/w342/ezUtb9m5DeLwL2gxi4gktzNCvQv.jpg" },
+          { title: "Source Code", year: 2011, tmdbId: 45612, posterUrl: "" },
+          { title: "Upgrade", year: 2018, tmdbId: 500664, posterUrl: "" }
+        ]
+      }
     ];
 
     const FALLBACK_STARTER_RECS = [
@@ -1885,7 +1967,8 @@
       tasteEdits: LS_PREFIX + "sw_taste_edits_v2",
       cinemaDna: LS_PREFIX + "sw_cinema_dna_v2",
       seedMeta: LS_PREFIX + "sw_seed_meta_v2",
-      movieAlerts: LS_PREFIX + "sw_web_movie_alerts_v1"
+      movieAlerts: LS_PREFIX + "sw_web_movie_alerts_v1",
+      starterPacks: LS_PREFIX + "sw_web_starter_packs_v1"
     };
 
     let appState = {
@@ -1896,6 +1979,8 @@
       builtInPlaylists: [],
       customPlaylists: [],
       services: [],
+      showMoreServices: false,
+      tourShowMoreServices: false,
       tasteCircle: { members: [], recommendations: [] },
       tasteRecFilter: "ALL",
       tastePoolScope: "FOLLOWING",
@@ -2145,7 +2230,7 @@
       if (location.protocol.startsWith("http")) {
         if (IS_PUBLIC_VISITOR) {
           try {
-            const pubRes = await fetch("./assets/streamwise_public_demo.json", { cache: "no-cache" });
+            const pubRes = await fetch("./assets/streamwise_seed.json", { cache: "no-cache" });
             if (pubRes.ok) {
               const pubSeed = await pubRes.json();
               if (Array.isArray(pubSeed.playlists) && pubSeed.playlists.length) {
@@ -2472,7 +2557,8 @@
       peacock: "https://www.peacocktv.com/account",
       disney: "https://www.disneyplus.com/account",
       paramount: "https://www.paramountplus.com/account/",
-      tubi: "https://tubitv.com/account"
+      tubi: "https://tubitv.com/account",
+      pluto: "https://pluto.tv/"
     };
 
     function getBillingUrl(service) {
@@ -3015,7 +3101,171 @@
       return pool;
     }
 
+    // =========================================================================
+    // Cold-Start Starter Packs (Seeded Dynamic Builder)
+    // =========================================================================
+    function getStarterPacks() {
+      const stored = readLS(LS_KEYS.starterPacks, null);
+      if (Array.isArray(stored) && stored.length) return stored;
+      return DEFAULT_STARTER_PACKS;
+    }
+
+    function resetStarterPacksToDefault() {
+      try { localStorage.removeItem(LS_KEYS.starterPacks); } catch {}
+      renderAll();
+      if (document.getElementById("sw-tour-modal")?.classList.contains("open")) renderSwTourStep();
+      showToast("↺ Reset Starter Packs to defaults");
+    }
+
+    function resolveStarterPackItems(pack) {
+      if (!pack) return [];
+      const collected = [];
+      const seen = new Set();
+      const pushUnique = (it) => {
+        if (!it || !it.title) return;
+        const k = normTitle(it.title);
+        if (!k || seen.has(k)) return;
+        seen.add(k);
+        const posterUrl = it.posterUrl || (it.posterPath ? tmdbImg(it.posterPath, "w342") : "");
+        collected.push({
+          title: it.title,
+          year: it.year || null,
+          tmdbId: it.tmdbId || null,
+          posterUrl,
+          services: Array.isArray(it.services) ? [...it.services] : []
+        });
+      };
+
+      const playlists = appState.builtInPlaylists || [];
+      if (Array.isArray(pack.curatedTitles) && pack.curatedTitles.length) {
+        const lookup = new Map();
+        const sourceIds = Array.isArray(pack.sourcePlaylistIds) ? pack.sourcePlaylistIds : [];
+        playlists.forEach(pl => {
+          if (!sourceIds.length || sourceIds.includes(pl.id)) {
+            (pl.items || []).forEach(it => {
+              const nk = normTitle(it.title);
+              if (nk && !lookup.has(nk)) lookup.set(nk, it);
+            });
+          }
+        });
+        FALLBACK_STARTER_RECS.forEach(r => {
+          const nk = normTitle(r.title);
+          if (nk && !lookup.has(nk)) lookup.set(nk, r);
+        });
+        pack.curatedTitles.forEach(t => {
+          const hit = lookup.get(normTitle(t));
+          if (hit) pushUnique(hit);
+        });
+      } else if (pack.sourcePlaylistId) {
+        const pl = playlists.find(p => p.id === pack.sourcePlaylistId);
+        if (pl && Array.isArray(pl.items)) {
+          pl.items.forEach(pushUnique);
+        }
+      }
+
+      if (!collected.length && Array.isArray(pack.fallbackItems)) {
+        pack.fallbackItems.forEach(pushUnique);
+      }
+
+      const cap = Number(pack.limit || 20);
+      return collected.slice(0, cap);
+    }
+
+    function applyStarterPack(packId, { fromTour = false, stayOnView = false } = {}) {
+      const packs = getStarterPacks();
+      const pack = packs.find(p => p.id === packId);
+      if (!pack) return;
+      const items = resolveStarterPackItems(pack);
+      const today = new Date().toISOString().slice(0, 10);
+      let added = 0;
+      const toAdd = [];
+      items.forEach((it, idx) => {
+        if (isMovieOnWatchlist(it.title, it.year) || isMovieWatched(it.title, it.year)) return;
+        toAdd.push({
+          id: `wl_sp_${Date.now()}_${idx}`,
+          title: it.title,
+          year: it.year || null,
+          tmdbId: it.tmdbId || null,
+          posterUrl: it.posterUrl || "",
+          addedDate: today,
+          status: "WATCHLIST",
+          services: Array.isArray(it.services) ? [...it.services] : []
+        });
+        added++;
+      });
+
+      if (toAdd.length) {
+        appState.watchlist = [...toAdd, ...appState.watchlist];
+        writeLS(LS_KEYS.watchlist, appState.watchlist);
+      }
+      rebuildSets();
+      renderAll();
+
+      if (fromTour) {
+        closeSwTourModal();
+      }
+      if (!stayOnView) {
+        switchView("next-watch");
+      }
+
+      if (added > 0) {
+        showToast(`${pack.emoji || "🍿"} Added ${added} ${added === 1 ? "title" : "titles"} from ${pack.title}!`);
+      } else {
+        showToast(`${pack.emoji || "🍿"} All titles from ${pack.title} are already in your library!`);
+      }
+    }
+
+    function renderStarterPacksHtml({ fromTour = false, stayOnView = false, compact = false } = {}) {
+      const packs = getStarterPacks();
+      const isCustom = Array.isArray(readLS(LS_KEYS.starterPacks, null));
+      const cards = packs.map(pack => {
+        const items = resolveStarterPackItems(pack);
+        const count = items.length;
+        const preview = items.slice(0, 3).map(i => i.title).join(" · ");
+        return `
+          <button type="button" onclick="applyStarterPack('${esc(pack.id)}', { fromTour: ${fromTour ? "true" : "false"}, stayOnView: ${stayOnView ? "true" : "false"} })"
+            style="text-align:left; padding:${compact ? "10px 12px" : "12px 14px"}; border-radius:12px; border:1px solid rgba(56,189,248,0.28); background:rgba(15,23,42,0.72); color:#f8fafc; cursor:pointer; display:flex; flex-direction:column; gap:4px; transition:border-color .15s ease, transform .15s ease;"
+            onmouseover="this.style.borderColor='rgba(56,189,248,0.75)'" onmouseout="this.style.borderColor='rgba(56,189,248,0.28)'"
+            title="Add ${count} movies from ${esc(pack.title)} to your Watchlist">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong style="font-size:${compact ? "13px" : "13.5px"}; color:#fff;">${esc(pack.emoji || "🍿")} ${esc(pack.title)}</strong>
+              <span class="badge badge-watchlist" style="font-size:10.5px; white-space:nowrap;">+${count}</span>
+            </div>
+            <span style="font-size:12px; color:var(--muted); line-height:1.35;">${esc(pack.subtitle || "")}</span>
+            ${preview ? `<span style="font-size:11px; color:#94a3b8; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(preview)}</span>` : ""}
+          </button>
+        `;
+      }).join("");
+      return `
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(${compact ? "210px" : "230px"}, 1fr)); gap:10px;">
+          ${cards}
+        </div>
+        ${isCustom ? `<div style="margin-top:8px; display:flex; justify-content:flex-end;"><button type="button" class="btn btn-sm" onclick="resetStarterPacksToDefault()">↺ Reset Starter Packs</button></div>` : ""}
+      `;
+    }
+
+    function renderTonightColdStart() {
+      const box = document.getElementById("tonight-cold-start-card");
+      if (!box) return;
+      if (appState.watchlist.length > 0) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="section-head" style="margin-bottom:10px;">
+          <div>
+            <h2 class="section-title">🍿 No Watchlist Yet? Pick a 1-Tap Starter Pack</h2>
+            <p class="section-sub">No Letterboxd needed — tap any bundle to fill your queue instantly and spin tonight's movie.</p>
+          </div>
+        </div>
+        ${renderStarterPacksHtml({ fromTour: false, stayOnView: true })}
+      `;
+    }
+
     function renderTonightPicks() {
+      renderTonightColdStart();
       const spunNorm = appState.currentSpinPick ? normTitle(appState.currentSpinPick.title) : "";
       const pool = collectCandidatePool(appState.activeVibeFilter)
         .filter(m => !spunNorm || normTitle(m.title) !== spunNorm)
@@ -3024,7 +3274,12 @@
       if (spunNorm) appState.shownTonightTitles.add(spunNorm);
       const grid = document.getElementById("tonight-picks-grid");
       if (!pool.length) {
-        grid.innerHTML = `<div class="section-sub">All movies in this filter are watched! Try another mood or search for something new.</div>`;
+        grid.innerHTML = `
+          <div style="grid-column:1/-1; display:flex; flex-direction:column; gap:12px;">
+            <div class="section-sub">No unwatched matches in this filter yet — grab a 1-tap Starter Pack or try another mood!</div>
+            ${renderStarterPacksHtml({ fromTour: false, stayOnView: true })}
+          </div>
+        `;
         return;
       }
       grid.innerHTML = pool.map(m => renderMovieCardHtml(m)).join("");
@@ -5343,7 +5598,19 @@
 
       const area = document.getElementById("watchlist-content-area");
       if (!items.length) {
-        area.innerHTML = `<div class="card"><p class="section-sub">No matching watchlist movies yet. Search or add a title above!</p></div>`;
+        if (!appState.watchlist.length) {
+          area.innerHTML = `
+            <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+              <div>
+                <h2 class="section-title">🍿 Your Watchlist is Empty — Pick a 1-Tap Starter Pack</h2>
+                <p class="section-sub">Skip the blank screen. Tap any curated offline pack below to populate your queue instantly, or search and add movies above.</p>
+              </div>
+              ${renderStarterPacksHtml({ fromTour: false, stayOnView: true })}
+            </div>
+          `;
+        } else {
+          area.innerHTML = `<div class="card"><p class="section-sub">No matching watchlist movies for this filter. Clear your search or pick another service chip above!</p></div>`;
+        }
         return;
       }
 
@@ -6639,11 +6906,18 @@
       }
 
       const ordered = [...rankedActive, ...rankedPaused];
-      document.getElementById("services-list-area").innerHTML = ordered.map(s => {
+      const isPrimarySvc = (s) => {
+        const sid = String(s.id || "").toLowerCase();
+        return s.active || s.free || Number(s.monthlyPrice || 0) === 0 || BIG_FIVE_SERVICE_IDS.includes(sid);
+      };
+      const primaryServices = ordered.filter(isPrimarySvc);
+      const extraServices = ordered.filter(s => !isPrimarySvc(s));
+      const renderServiceRow = (s) => {
         const idx = appState.services.indexOf(s);
         const queuedCount = countFor(s);
         const isBestSwap = !s.active && bestSwap && bestSwap.id === s.id && queuedCount > 0;
         const isSafePause = s.active && Number(s.monthlyPrice || 0) > 0 && queuedCount <= 1;
+        const isFree = Boolean(s.free || Number(s.monthlyPrice || 0) === 0);
         const billingUrl = getBillingUrl(s);
         return `
           <div class="list-row">
@@ -6652,6 +6926,7 @@
               <div>
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                   <strong style="font-size:14px;">${esc(s.name)}</strong>
+                  ${isFree ? `<span class="badge" style="color:#86efac; border-color:rgba(34,197,94,0.4);">Free $0/mo</span>` : ""}
                   ${s.active ? (isSafePause ? `<span class="badge" style="color:#fda4af; border-color:rgba(244,63,94,0.4);">Safe to Pause</span>` : `<span class="badge badge-watched">Active</span>`) : (isBestSwap ? `<span class="badge badge-watchlist">🔥 Best Swap</span>` : `<span class="badge">Paused</span>`)}
                 </div>
                 <div class="section-sub">
@@ -6666,8 +6941,29 @@
             </div>
           </div>
         `;
-      }).join("");
+      };
+      const moreToggleHtml = extraServices.length ? `
+        <div style="margin-top:8px;">
+          <button type="button" class="btn btn-sm" onclick="toggleMoreServices()" aria-expanded="${appState.showMoreServices ? "true" : "false"}">
+            ${appState.showMoreServices ? `▴ Hide More Services (${extraServices.length})` : `+ More Services (${extraServices.length})`}
+          </button>
+        </div>
+        ${appState.showMoreServices ? `<div class="row-list" style="margin-top:8px;">${extraServices.map(renderServiceRow).join("")}</div>` : ""}
+      ` : "";
+      document.getElementById("services-list-area").innerHTML = primaryServices.map(renderServiceRow).join("") + moreToggleHtml;
       updateTonightSavingsNudge();
+    }
+
+    function toggleMoreServices() {
+      appState.showMoreServices = !appState.showMoreServices;
+      renderServicesView();
+    }
+
+    function toggleServiceById(id, { rerenderTour = false } = {}) {
+      const idx = appState.services.findIndex(s => String(s.id || "").toLowerCase() === String(id || "").toLowerCase());
+      if (idx === -1) return;
+      toggleService(idx);
+      if (rerenderTour) renderSwTourStep();
     }
 
     function mergeRemoteServices(remoteServices) {
@@ -7043,37 +7339,82 @@
         }
       }
       const badge = document.getElementById("sw-dev-mode-badge");
-      if (badge) badge.textContent = isDev ? "DEV ON" : "v2.4.0";
+      if (badge) badge.textContent = isDev ? "DEV ON" : "v2.5.0";
       const hint = document.getElementById("sw-dev-tap-hint");
       if (hint && !swVersionTaps) hint.textContent = isDev ? "Developer Mode active (API keys & Jules unlocked)" : "Clean Movie-Night Edition";
     }
 
     // First-Visit-Only Walkthrough & Version-Gated What's New
-    const SW_CURRENT_VERSION = "2.4.0";
+    const SW_CURRENT_VERSION = "2.5.0";
     const SW_TOUR_SEEN_KEY = `${IS_PUBLIC_VISITOR ? "sw_visitor_" : "sw_"}first_launch_tour_seen_v1`;
     const SW_LAST_VER_KEY = `${IS_PUBLIC_VISITOR ? "sw_visitor_" : "sw_"}last_seen_version`;
     const SW_TOUR_STEPS = [
       {
-        title: "1. Pick Tonight's Movie in One Tap 🎬",
-        body: "Tap <strong>Pick Tonight's Movie</strong> on the front door to spin a guaranteed match from your active streaming services—or filter by mood, podcast list, and quick shortlist."
+        id: "services",
+        title: "1. Pick Your Streaming Services 💳",
+        body: "Tap the services you pay for right now. Free ad-supported apps (<strong>Tubi</strong> &amp; <strong>Pluto TV</strong>) are already on at $0/mo."
       },
       {
-        title: "2. Discover Your Taste Twins & Cinema DNA 🤝🧬",
-        body: "Use <strong>Taste Twins</strong> in the left sidebar (even with zero followers via the 3-Movie Picker) and open <strong>Cinema DNA</strong> to inspect your favorite genres, decades, directors, and podcast matches."
+        id: "starter-packs",
+        title: "2. Grab an Instant Starter Pack 🍿",
+        body: "No Letterboxd account needed! Tap any offline pack below to fill your watchlist in 1 second and jump straight to Tonight's picks."
       },
       {
-        title: "3. Web, Android App, Chrome Extension & Couch TV 📱📺",
-        body: "Everything stays in sync across Web, the native <strong>Android &amp; Google TV APK</strong>, the <strong>Chrome Extension</strong>, and <strong>10-foot Couch Mode</strong>. Replay this tour anytime in ⚙️ Settings."
+        id: "magic-moment",
+        title: "3. Pick Tonight's Movie in One Tap 🎬",
+        body: "Hit <strong>Pick Tonight's Movie</strong> on the front door to spin a guaranteed match—or explore <strong>Taste Twins</strong> &amp; <strong>Cinema DNA</strong> in the left sidebar. Replay this tour anytime in ⚙️ Settings."
       }
     ];
     let swTourIdx = 0;
+
+    function renderTourServicePickerHtml() {
+      const svcs = appState.services || [];
+      const bigFive = BIG_FIVE_SERVICE_IDS
+        .map(id => svcs.find(s => String(s.id || "").toLowerCase() === id))
+        .filter(Boolean);
+      const others = svcs.filter(s => !BIG_FIVE_SERVICE_IDS.includes(String(s.id || "").toLowerCase()));
+      const renderChip = (s) => {
+        const isFree = Boolean(s.free || Number(s.monthlyPrice || 0) === 0);
+        return `
+          <button type="button" class="chip ${s.active ? "active" : ""}" onclick="toggleServiceById('${esc(s.id)}', { rerenderTour: true })"
+            style="padding:7px 12px; font-size:12.5px;">
+            ${s.active ? "✓ " : "+ "}${esc(s.name)}${isFree ? " · $0" : ""}
+          </button>
+        `;
+      };
+      return `
+        <div style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+          <div style="font-size:11.5px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.6px;">The Big 5</div>
+          <div class="chip-row">${bigFive.map(renderChip).join("")}</div>
+          ${others.length ? `
+            <div>
+              <button type="button" class="btn btn-sm" onclick="appState.tourShowMoreServices = !appState.tourShowMoreServices; renderSwTourStep();">
+                ${appState.tourShowMoreServices ? `▴ Hide More Services` : `+ More Services (${others.length})`}
+              </button>
+            </div>
+            ${appState.tourShowMoreServices ? `<div class="chip-row">${others.map(renderChip).join("")}</div>` : ""}
+          ` : ""}
+        </div>
+      `;
+    }
 
     function renderSwTourStep() {
       const s = SW_TOUR_STEPS[swTourIdx] || SW_TOUR_STEPS[0];
       const body = document.getElementById("sw-tour-body");
       const lbl = document.getElementById("sw-tour-step-lbl");
       const btn = document.getElementById("sw-tour-next-btn");
-      if (body) body.innerHTML = `<h3 style="font-size:17px; font-weight:800; color:#fff; margin-bottom:8px;">${s.title}</h3><p style="font-size:13.5px; color:#cbd5e1; line-height:1.55;">${s.body}</p>`;
+      let extraHtml = "";
+      if (s.id === "services") {
+        extraHtml = renderTourServicePickerHtml();
+      } else if (s.id === "starter-packs") {
+        extraHtml = `
+          <div style="margin-top:12px;">
+            ${renderStarterPacksHtml({ fromTour: true, stayOnView: false, compact: true })}
+            <p style="font-size:11.5px; color:var(--muted); margin-top:8px;">Or tap <strong>Next →</strong> to keep exploring without adding a pack.</p>
+          </div>
+        `;
+      }
+      if (body) body.innerHTML = `<h3 style="font-size:17px; font-weight:800; color:#fff; margin-bottom:8px;">${s.title}</h3><p style="font-size:13.5px; color:#cbd5e1; line-height:1.55;">${s.body}</p>${extraHtml}`;
       if (lbl) lbl.textContent = `Step ${swTourIdx + 1} of ${SW_TOUR_STEPS.length}`;
       if (btn) btn.textContent = swTourIdx === SW_TOUR_STEPS.length - 1 ? "Start Exploring →" : "Next →";
     }

@@ -102,6 +102,22 @@ class StreamViewModel(
         .map { items -> items.filter { it.status == MediaStatus.WATCHED.name } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    // Watchlist items that newly arrived on the user's active streaming services
+    val newlyArrivedItems: StateFlow<List<MediaItem>> = repository.newlyArrivedWatchlistItems
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    fun acknowledgeNewlyArrived(id: Long) {
+        viewModelScope.launch {
+            repository.acknowledgeNewlyArrived(id)
+        }
+    }
+
+    fun acknowledgeAllNewlyArrived() {
+        viewModelScope.launch {
+            repository.acknowledgeAllNewlyArrived()
+        }
+    }
+
     // All streaming providers
     val allProviders: StateFlow<List<StreamingProvider>> = repository.allStreamingProviders
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
@@ -1543,7 +1559,8 @@ class StreamViewModel(
             val result = com.example.data.util.StreamingAppLauncher.launchStreamingApp(
                 context = context,
                 providerId = primaryProviderId,
-                movieTitle = item.title
+                movieTitle = item.title,
+                fallbackWebUrl = item.sharedUrl
             )
             _statusMessage.value = result.message
         }

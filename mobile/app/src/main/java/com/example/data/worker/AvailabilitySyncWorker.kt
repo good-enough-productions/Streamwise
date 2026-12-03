@@ -103,6 +103,15 @@ class AvailabilitySyncWorker(
             val watchmodeKey = userPrefs?.watchmodeApiKey ?: ""
             val isWatchmodeConfigured = watchmodeKey.isNotEmpty()
 
+            // Snapshot active streaming services once for "Now Streaming" diff alerts
+            val allProvidersList = repository.allStreamingProviders.first()
+            val activeProviderIds = allProvidersList
+                .filter { it.isActive }
+                .map { it.id.trim().lowercase() }
+                .toSet()
+            val providerNameMap = allProvidersList.associate { it.id.trim().lowercase() to it.name }
+            val newlyArrivedAlerts = mutableListOf<Pair<String, String>>()
+
             for (item in pendingOrActiveItems) {
                 // Rate Limiting Optimization: Wait 1 second between calls to protect TMDB API rate-limit of 40 reqs/10s.
                 delay(1000)
@@ -121,6 +130,10 @@ class AvailabilitySyncWorker(
                 var syncedTmdbId: String? = item.tmdbId
                 var syncedTrivia: String? = item.trivia
                 var syncedGenres: String? = item.genres
+                var arrivedAtTimestamp: Long = 0L
+
+                val oldProviderIdsSnapshot = item.providerIds ?: ""
+                val oldProvidersSet = item.providersList.map { it.lowercase() }.toSet()
 
                 try {
                     Log.d(TAG, "Syncing metadata for: \"${item.title}\" (Current TMDB ID: $syncedTmdbId)")
@@ -226,27 +239,28 @@ class AvailabilitySyncWorker(
                         
                         Log.d(TAG, "Mapped Local Providers for \"${item.title}\": $syncedProviders")
 
-                        // 2.1 Availability Notification Logic: Check if it's now available on an accessible service
-                        // Trigger if newly available on any ACTIVE subscription OR any FREE service (Tubi, Freevee, etc.)
-                        if (syncedProviders != null) {
-                            val allProvidersList = repository.allStreamingProviders.first()
-                            // Accessibile = Paid & Active OR Cost is 0.0
-                            val accessibleProviders = allProvidersList.filter { it.isActive || it.costPerMonth == 0.0 }
-                            val oldProviders = item.providersList.toSet()
-                            val newProviders = syncedProviders.split(",").map { it.trim() }.toSet()
-                            
-                            val newlyAvailableOn = newProviders.filter { pId ->
-                                !oldProviders.contains(pId) && accessibleProviders.any { it.id == pId }
+                        // 2.1 "Now Streaming" Diff Logic: Compute newly added providers restricted to user's active services
+                        val isWatchlistItem = item.status == MediaStatus.WATCHLIST.name ||
+                            item.status == MediaStatus.PENDING_METADATA.name ||
+                            item.status == MediaStatus.INTENDING_TO_WATCH.name
+                        if (isWatchlistItem && !syncedProviders.isNullOrBlank() && syncedProviders != "none") {
+                            val newProvidersSet = syncedProviders
+                                .split(",")
+                                .map { it.trim().lowercase() }
+                                .filter { it.isNotEmpty() && it != "none" }
+                                .toSet()
+
+                            val newlyAvailableOnActive = newProvidersSet.filter { pId ->
+                                pId !in oldProvidersSet && pId in activeProviderIds
                             }
 
-                            if (newlyAvailableOn.isNotEmpty()) {
-                                val firstProv = accessibleProviders.find { it.id == newlyAvailableOn.first() }
-                                com.example.ui.NotificationHelper.showAvailabilityNotification(
-                                    applicationContext,
-                                    item.title,
-                                    firstProv?.name ?: newlyAvailableOn.first()
-                                )
-                                Log.d(TAG, "Triggered availability notification for: \"${item.title}\" on ${firstProv?.name} (Free/Active check)")
+                            if (newlyAvailableOnActive.isNotEmpty()) {
+                                arrivedAtTimestamp = System.currentTimeMillis()
+                                val firstProvId = newlyAvailableOnActive.first()
+                                val firstProvName = providerNameMap[firstProvId]
+                                    ?: firstProvId.replaceFirstChar { it.uppercase() }
+                                newlyArrivedAlerts.add(syncedTitle to firstProvName)
+                                Log.d(TAG, "Detected newly arrived watchlist title: \"$syncedTitle\" on $firstProvName")
                             }
                         }
 
@@ -305,12 +319,15 @@ class AvailabilitySyncWorker(
                     continue
                 }
 
-                // Update the Room database record with retrieved availability IDs and promote state
+                // Update the Room database record with retrieved availability IDs, previous snapshot, and arrival timestamp
+                val providersChanged = syncedProviders != item.providerIds
                 val updatedItem = item.copy(
                     title = syncedTitle,
                     releaseDate = syncedReleaseDate,
                     status = if (item.status == MediaStatus.PENDING_METADATA.name) MediaStatus.WATCHLIST.name else item.status,
                     providerIds = syncedProviders,
+                    previousProviderIds = if (providersChanged) oldProviderIdsSnapshot else item.previousProviderIds,
+                    newlyArrivedAt = if (arrivedAtTimestamp > 0L) arrivedAtTimestamp else item.newlyArrivedAt,
                     overview = syncedOverview,
                     rating = syncedRating,
                     imageUrl = syncedPosterUrl,
@@ -322,6 +339,15 @@ class AvailabilitySyncWorker(
 
                 repository.updateMediaItem(updatedItem)
                 Log.d(TAG, "Successfully synced availability for \"$syncedTitle\": $syncedProviders")
+            }
+
+            // Post a single grouped notification for all newly arrived watchlist titles on active services
+            if (newlyArrivedAlerts.isNotEmpty()) {
+                com.example.ui.NotificationHelper.showGroupedAvailabilityNotification(
+                    applicationContext,
+                    newlyArrivedAlerts
+                )
+                Log.d(TAG, "Posted grouped availability notification for ${newlyArrivedAlerts.size} newly arrived titles.")
             }
 
             // Deduplicate to clean up any twin records or duplicate TMDB IDs
