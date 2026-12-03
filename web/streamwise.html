@@ -4840,7 +4840,7 @@
                 ${plBuilderState.busy ? "⏳ Building via TMDB &amp; AI…" : "✨ Build Movie List (TMDB + AI)"}
               </button>
               <select class="select" style="width:auto; padding:6px 10px; font-size:12px;" title="Choose AI engine for custom vibes" onchange="setStreamwiseAiProvider(this.value)">
-                <option value="auto" ${getStreamwiseAiProvider() === "auto" ? "selected" : ""}>🧠 Auto (Gemma 4 → Gemini)</option>
+                <option value="auto" ${getStreamwiseAiProvider() === "auto" ? "selected" : ""}>🧠 Auto (Gemini → Gemma 4)</option>
                 <option value="gemma4" ${getStreamwiseAiProvider() === "gemma4" ? "selected" : ""}>🖥️ Local Gemma 4</option>
                 <option value="gemini" ${getStreamwiseAiProvider() === "gemini" ? "selected" : ""}>✨ Gemini API</option>
               </select>
@@ -5009,7 +5009,7 @@
       let sharedGKey = "";
       try { sharedGKey = (localStorage.getItem("gep_gemini_api_key") || "").trim(); } catch {}
       const gKey = (appState.config.geminiKey || sharedGKey || "").trim();
-      const order = pref === "gemini" ? ["gemini"] : (pref === "gemma4" ? ["gemma4"] : ["gemma4", "gemini"]);
+      const order = pref === "gemini" ? ["gemini"] : (pref === "gemma4" ? ["gemma4"] : ["gemini", "gemma4"]);
 
       for (const choice of order) {
         if (choice === "gemini" && gKey) {
