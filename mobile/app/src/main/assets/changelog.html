@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Changelog</title>
+  <style>
+    :root {
+      --bg: #0f111a;
+      --card-bg: rgba(26, 29, 45, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-border-glow: rgba(137, 180, 250, 0.25);
+      --accent: #89b4fa;
+      --accent-green: #a6e3a1;
+      --accent-yellow: #f9e2af;
+      --accent-purple: #cba6f7;
+      --accent-red: #f38ba8;
+      --text: #cdd6f4;
+      --text-muted: #a6adc8;
+      --code-bg: #1e1e2e;
+      --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      padding: 24px;
+      line-height: 1.6;
+      background-image: radial-gradient(circle at 10% 20%, rgba(137, 180, 250, 0.04) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(166, 227, 161, 0.04) 0%, transparent 40%);
+      min-height: 100vh;
+    }
+    .nav-bar {
+      max-width: 900px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(137, 180, 250, 0.1);
+      border: 1px solid var(--card-border-glow);
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover {
+      background: rgba(137, 180, 250, 0.2);
+      transform: translateX(-2px);
+    }
+    .doc-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 36px 44px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+    h1, h2, h3, h4, h5, h6 {
+      color: #fff;
+      margin-top: 1.5em;
+      margin-bottom: 0.6em;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    h1 {
+      font-size: 28px;
+      margin-top: 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+      color: var(--accent);
+    }
+    h2 {
+      font-size: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 8px;
+    }
+    h3 { font-size: 18px; }
+    p { margin-bottom: 1em; }
+    ul, ol {
+      margin-bottom: 1.2em;
+      padding-left: 24px;
+    }
+    li { margin-bottom: 0.4em; }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      background: rgba(137, 180, 250, 0.08);
+      padding: 12px 18px;
+      margin: 1.2em 0;
+      border-radius: 0 8px 8px 0;
+      color: var(--text);
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--accent-yellow);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      margin: 1.2em 0;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      border: none;
+      color: #f8f8f2;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5em 0;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 14px;
+      border: 1px solid var(--card-border);
+      text-align: left;
+    }
+    th {
+      background: rgba(137, 180, 250, 0.12);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    hr {
+      border: none;
+      height: 1px;
+      background: var(--card-border);
+      margin: 2em 0;
+    }
+    .mermaid {
+      background: rgba(15, 17, 26, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 1.5em 0;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    footer {
+      max-width: 900px;
+      margin: 24px auto 0 auto;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+    @media (max-width: 860px) {
+      html, body {
+        overflow-x: hidden;
+        max-width: 100%;
+        padding: 12px;
+      }
+      .nav-bar {
+        padding: 10px 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .container {
+        padding: 18px 14px;
+        overflow-wrap: anywhere;
+      }
+      table {
+        display: block;
+        overflow-x: auto;
+        max-width: 100%;
+      }
+      code, a {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+    });
+  </script>
+</head>
+<body>
+  <div class="nav-bar">
+    <a href="../agent_dashboard.html" class="back-btn">← Back to Cockpit</a>
+    <div class="doc-meta">Generated from <code>CHANGELOG.md</code></div>
+  </div>
+
+  <main class="container" data-review-section="Document Body">
+    <h1 id="changelog">Changelog</h1>
+<p>All notable changes to Streamwise will be documented in this file.</p>
+<h2 id="220-2026-11-21">[2.2.0] - 2026-11-21</h2>
+<h3 id="redesigned-apple-tv-plex-mubi-cinema-grade-tv-ui-overhaul">Redesigned (Apple TV+ / Plex / MUBI Cinema-Grade TV UI Overhaul)</h3>
+<ul>
+<li><strong>Full-Bleed 16:9 Cinema Backdrop Canvas (<code>TvBackdropCatalog</code>)</strong>: Replaced the boxed hero card with an edge-to-edge widescreen film backdrop (<code>w1280</code> TMDB stills across all 33 watchlist titles) that crossfades smoothly as your TV remote moves, layered with dual OLED horizontal/vertical vignettes.</li>
+<li><strong>Floating Glass Quick-Filter Pill Bar</strong>: Replaced the heavy top bar with an Apple TV+-style translucent floating pill rail (<code>All Tonight</code>, <code>🎙️ Podcasts</code>, <code>Netflix</code>, <code>Max</code>, <code>Hulu</code>, <code>Prime</code>, <code>Free</code>) plus a compact <strong><code>🎲 Surprise Me</code></strong> spinner.</li>
+<li><strong>Gallery-Clean Poster Rails &amp; Spring Focus Pop</strong>: Removed visual badge clutter from poster art, added <code>.focusGroup()</code> spatial traversal and instant first-poster auto-focus on launch, and upgraded D-pad focus to a crisp <code>1.10x</code> spring pop + luminous white/amber halo + brand-colored service dots underneath.</li>
+<li><strong>Full-Bleed Theatrical Movie Showcase + Trailer Launch (Screen 2)</strong>: Replaced the modal card with a full-screen atmospheric backdrop showcase featuring runtime (<code>2h 50m</code>), italic tagline, companion podcast callout, auto-focused primary <strong><code>▶ Open in [Service]</code></strong> CTA, and 1-click <strong><code>🎬 Trailer</code></strong> launch into YouTube / Fire TV YouTube.</li>
+<li><strong>Web TV Parity (<code>dannyschmidgall.com/streamwise-tv.html</code>)</strong>: Mirrored the exact same full-bleed widescreen cinema overhaul online using <code>assets/streamwise_tv_backdrops.json</code>.</li>
+</ul>
+<h2 id="210-2026-11-21">[2.1.0] - 2026-11-21</h2>
+<h3 id="added-thin-couch-companion-for-tv-android-tv-fire-tv-web-tv-mode">Added (Thin Couch Companion for TV — Android TV / Fire TV + Web TV Mode)</h3>
+<ul>
+<li><strong>Universal Phone + TV APK (<code>TvCompanionActivity</code> + Leanback Launcher)</strong>: Added optional <code>android.software.leanback</code> support, a 320×180 vector <code>tv_banner</code>, and a dedicated <code>TvCompanionActivity</code> so installing the exact same APK on Google TV, Android TV, or Amazon Fire TV launches straight into a 10-foot D-pad living-room companion while phones stay on the mobile UI.</li>
+<li><strong>2-Screen 10-Foot Couch Companion (<code>TvCouchCompanionScreen</code>)</strong>:</li>
+<li><strong>Screen 1 (Couch Browse)</strong>: Slim top bar (<code>Active Subs · Ready Tonight</code>, <code>🎲 Pick For Us</code>, <code>🔄 Sync</code>), live Hero Spotlight reacting to D-pad focus, and horizontal poster rails strictly filtered to movies ready TONIGHT (<code>📲 Sent to TV</code>, <code>⭐ Up Next Tonight</code>, <code>🎙️ Podcast Picks Ready Now</code>, per-active-service rows, and <code>🍿 Free to Stream Tonight</code>).</li>
+<li><strong>Screen 2 (Movie Detail &amp; Direct Launch Overlay)</strong>: Giant poster, podcast badge callout, synopsis, and one auto-focused primary CTA (<code>▶ Open in [Service]</code>) powered by TV-aware Leanback intent resolution (<code>StreamingAppLauncher</code> living-room package table for Netflix, Prime Video, Max, Hulu, Disney+, Peacock, Paramount+, Tubi, Apple TV+, Criterion, Plex, and YouTube).</li>
+<li><strong>Live TV Bridge Integration (<code>TvQueueBridgeClient</code>)</strong>: Polls <code>scripts/tv_watch_monitor.py</code> (<code>/tv-queue</code>) over local Wi-Fi so films thrown from the Chrome Companion Extension or Phone appear automatically in the TV's <code>📲 Sent to TV</code> rail.</li>
+<li><strong>Zero-Install Web TV Couch Mode (<code>dannyschmidgall.com/streamwise-tv.html</code>)</strong>: Full keyboard/D-pad remote-navigable 10-foot Web Couch Companion synced with <code>streamwise_seed.json</code>, <code>podcast_titles.json</code>, and <code>streamwise.html</code> active services (plus a <code>📺 Open TV Couch Mode</code> preview button inside Android Settings → About &amp; Guides).</li>
+</ul>
+<h2 id="201-2026-11-21">[2.0.1] - 2026-11-21</h2>
+<h3 id="fixed-polished-fresh-eyes-consumer-pass">Fixed &amp; Polished (Fresh-Eyes Consumer Pass)</h3>
+<ul>
+<li><strong>Unified Rotation Savings Math (<code>Tonight</code> + <code>My Subs</code>)</strong>: Consolidated both tabs (and the Web Companion) onto one shared <code>ServiceValueCalculator.calculateRotationPlan</code> engine so the monthly savings pill on <strong>Tonight</strong> always matches the <strong>Next Month's Swap</strong> banner in <strong>My Subs</strong> to the exact dollar.</li>
+<li><strong>Clean Split Between <code>Tonight</code> and <code>Explore</code></strong>: <strong>Tonight</strong> now exclusively owns the <strong>Pick Tonight's Movie</strong> spinner, while <strong>Explore</strong> opens directly into <strong>Playlists &amp; Podcasts</strong>, <strong>Search Movies &amp; Actors</strong>, and <strong>Because You Watched…</strong> with zero duplicate hero cards.</li>
+<li><strong>Consumer-Clean Web Companion (<code>dannyschmidgall.com/streamwise.html</code>)</strong>: Stripped internal hub links (<code>Portal</code>, <code>Studio</code>, <code>Atlas</code>, <code>Digest</code>, <code>Point &amp; Review</code>) from the public view (tucked behind Developer Mode / <code>?review=true</code>), unified branding to <strong>Streamwise</strong>, eliminated duplicate <code>Saved</code> card badges, and added streaming service pills (<code>▶ Netflix</code>, <code>▶ Max</code>, <code>▶ Hulu</code>) + <code>🎙️ Podcast</code> badges across desktop movie cards.</li>
+<li><strong>Decluttered Watchlist &amp; Service Detail Sheets</strong>: Removed redundant <code>Spotlight: Ready to Stream</code> and duplicate <code>My Subs</code> filter chip inside <strong>Library → Watchlist</strong>; collapsed <code>Subscription Tenure &amp; Value Metrics</code> and <code>Live Deal Finder</code> into an optional expandable row (<code>More: Tenure, ROI &amp; Deal Finder</code>) inside Service Details.</li>
+<li><strong>Full-Height Movie Details &amp; Copy Polish</strong>: <strong>Movie Details</strong> now opens fully expanded (<code>skipPartiallyExpanded = true</code>) so <code>🎂 Age at Release</code> badges are immediately visible; removed the misplaced <code>Check for Updates</code> box from <code>Send Feedback</code> (keeping it in Settings → About), renamed <code>Issue Title</code> → <code>Subject</code>, <code>+ to Home</code> → <code>Pin to Tonight</code>, <code>CINEMATIC VAULT &amp; DIARY</code> → <code>WATCHED DIARY</code>, fixed <code>1 film</code> pluralization in Analytics, and grounded savings copy to <code>$20–$50/mo</code>.</li>
+</ul>
+<h2 id="200-2026-11-20">[2.0.0] - 2026-11-20</h2>
+<h3 id="changed-redesigned-unified-movie-night-flywheel">Changed &amp; Redesigned (Unified Movie-Night Flywheel)</h3>
+<ul>
+<li><strong>Unified 4-Tab Architecture (Android + Web Parity)</strong>:</li>
+<li>Streamlined navigation into <strong>Tonight</strong>, <strong>Explore</strong>, <strong>My Subs</strong>, and <strong>Library</strong> (Watchlist · Watched · Stats).</li>
+<li><strong>Tonight</strong> opens directly on a single above-the-fold <strong>"Pick Tonight's Movie"</strong> CTA (defaulted to active subscriptions), paired with a 1-line <strong>Next Month's Swap</strong> savings pill, <strong>Up Next</strong> shortlist rail, and per-service rails.</li>
+<li><strong>Zero-Math "Next Month's Swap" Subscription Advisor</strong>:</li>
+<li><strong>My Subs</strong> now leads with watchlist depth across active and paused services (<em>Keep Netflix · Safe to Pause · Best Swap Next Month</em>), with direct <strong>Manage / Pause Billing ↗</strong> links to each streaming service's account settings and an optional collapsible <em>Detailed Spend &amp; Pace</em> drawer.</li>
+<li><strong>60-Second Quick Shortlist (Replaces Backlog Triage)</strong>:</li>
+<li>Rebuilt as a breezy 5-card visual couch picker with 3 clean decisions (<strong>Cut</strong>, <strong>Later</strong>, <strong>⭐ Up Next</strong>) plus a quiet <em>"Already seen it"</em> option and <em>"Deal 5 More"</em>.</li>
+<li><strong>Plain-English Polish &amp; Hidden Developer Mode</strong>:</li>
+<li>Retired Agile/tech jargon across the consumer UI (<em>Backlog Triage → Quick Shortlist</em>, <em>Focus Queue → Up Next</em>, <em>Velocity → Monthly Pace</em>, <em>Top Auteurs → Top Directors</em>, <em>Canons → Playlists &amp; Podcast Lists</em>).</li>
+<li>Tucked all developer tools (TMDB/Gemini/Watchmode API keys, Google Sheet webhook, AI Mesh/Ollama, Backfill IDs, GitHub PAT, Architecture Atlas, and Feedback's GitHub/Jules options) behind a hidden <strong>Developer Mode</strong> (tap the app version 5× in Settings).</li>
+<li><strong>Passive Podcast Badges &amp; Deduplicated Recommendations</strong>:</li>
+<li>Movie posters, cards, Quick Shortlist cards, and Movie Details now passively surface <code>🎙️ The Rewatchables</code>, <code>🎙️ The Big Picture</code>, <code>🎙️ Blank Check</code>, <code>🎙️ What Went Wrong</code>, <code>🎙️ Unspooled</code>, and <code>🎙️ HDTGM</code> badges offline.</li>
+<li>Eliminated duplicate titles appearing across Spin, Because You Watched, and List Matches simultaneously.</li>
+<li><strong>Frictionless 30-Second Onboarding &amp; 1-Tap Check-In</strong>:</li>
+<li>Onboarding now welcomes Letterboxd and movie-podcast fans with starter podcast/mood packs and zero API-key wall on first launch.</li>
+<li>Simplified return check-in to a 2-second 1-tap <em>"Yes, Mark Watched"</em> / <em>"Not Yet"</em> prompt and updated Watch buttons to honest <code>Open in [Service]</code> / <code>Search on [Service]</code> labels.</li>
+</ul>
+<h2 id="166-2026-11-14">[1.6.6] - 2026-11-14</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Interactive SeeCode Visual Architecture Atlas (<code>architecture_atlas.html</code>)</strong>:</li>
+<li>Bundled 5 high-DPI vector system diagrams directly into <strong>Settings (<code>⚙️</code>) → Guides &amp; Docs</strong>:<ol>
+<li><strong>End-to-End Data Flow</strong>: Voice/Share intake → TMDB + Watchmode cache → Room v14 DB → 30-Day Rotation Advisor.</li>
+<li><strong>Room v14 Database ERD</strong>: Visual entity-relationship schema of <code>media_items</code>, <code>streaming_providers</code>, and <code>watch_sessions</code>.</li>
+<li><strong>30-Day Rotation Loop</strong>: Single-service binge and cancellation flywheel saving $50–$70/month.</li>
+<li><strong>Cloud &amp; API Sync Sequence</strong>: Step-by-step sequence from share/add intent to non-destructive provider unioning and Google Sheet webhook sync.</li>
+<li><strong>Service Volume Breakdown</strong>: Comparative catalog distribution across streaming services.</li>
+</ol>
+</li>
+<li><strong>Post-Update What's New Changelog Dialog (<code>WhatsNewDialog</code>)</strong>:</li>
+<li>Automatically displays once per version upgrade (<code>lastSeenVersionCode</code> in <code>UserPreferencesManager</code>) summarizing plain-English release highlights with a single "Got It" CTA and a "📐 View Visual Atlas" shortcut, plus a persistent trigger in Settings → Guides &amp; Docs.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Beta Feedback Watched Vault Count &amp; Version Telemetry</strong>:</li>
+<li>Fixed a bug in <code>HomeScreen.kt</code> where <code>watchedCount</code> passed to <code>FeedbackDialog</code> was filtering <code>watchlistItems</code> (which already excluded <code>WATCHED</code> items, always reporting <code>0</code>) instead of using <code>watchedItems.size</code>.</li>
+<li>Replaced hardcoded <code>"v1.6.2 (Current)"</code> in <code>FeedbackDialog.kt</code> with dynamic <code>"v${BuildConfig.VERSION_NAME} (Current)"</code>.</li>
+</ul>
+<h2 id="165-2026-09-25">[1.6.5] - 2026-09-25</h2>
+<h3 id="added_1">Added</h3>
+<ul>
+<li><strong>First-Launch 3-Step Onboarding Wizard (<code>OnboardingDialog</code>)</strong>:</li>
+<li>Automatically greets new users on cold launch with a clean, friendly 3-step setup walkthrough:<ul>
+<li><strong>Step 1 (Welcome &amp; Profile)</strong>: Explains the app's $0/month serverless cinema mission and sets the user's display name.</li>
+<li><strong>Step 2 (Movie Accounts)</strong>: Direct input for Letterboxd username (triggers initial diary RSS sync) and TMDB API key with a 1-tap browser link to create a free API key.</li>
+<li><strong>Step 3 (Services)</strong>: Fast selection of active streaming subscriptions from 19+ supported platforms.</li>
+</ul>
+</li>
+<li>Can be revisited anytime from Settings → Guides tab ("First-Run Setup Wizard") or Watchlist empty state.</li>
+<li><strong>Welcoming Empty States &amp; Direct Action CTAs</strong>:</li>
+<li><strong>Watchlist Tab</strong>: If the watchlist is empty, replaced the generic "No titles found" text with a warm cinephile welcome card featuring 1-tap actions: "📥 Import Letterboxd Watchlist", "➕ Add Movie Manually", "🔑 Add Free TMDB Key", and "✨ Open 1-Minute Setup Guide".</li>
+<li><strong>Watched Tab</strong>: When the vault has no logged history, displays an inviting card with direct buttons to import Letterboxd CSV/ZIP archives or trigger a live RSS diary sync.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Reorganized Settings into Essential vs. Advanced</strong>:</li>
+<li><strong>System Tab</strong>: Separated basic setup (TMDB key, Gemini AI key) from power-user developer tools. Placed Watchmode direct launcher, Google Sheet webhook, multi-machine AI mesh coordinator, and GitHub PAT token behind an expandable "Advanced &amp; Developer Settings" card.</li>
+<li><strong>Profile Tab</strong>: Moved developer-facing Google Apps Script Webhook configuration out of the Profile tab to keep Profile dedicated to cinephile identity and Letterboxd integration.</li>
+<li><strong>Direct Key Signup Links</strong>: Added 1-tap "Get Key" buttons beneath TMDB, Gemini, and Watchmode fields that directly open developer consoles in the user's browser.</li>
+<li><strong>Dynamic App Versioning</strong>:</li>
+<li>Replaced hardcoded version strings in the Settings OTA updater with dynamic <code>BuildConfig.VERSION_NAME</code> and <code>BuildConfig.VERSION_CODE</code>.</li>
+</ul>
+<h2 id="164-2026-09-21">[1.6.4] - 2026-09-21</h2>
+<h3 id="fixed_1">Fixed</h3>
+<ul>
+<li><strong>Zero-Data Loss &amp; User-Protected Watchlist Integrity</strong>:</li>
+<li>Eliminated the aggressive purge bug where unlinked or rate-limited custom titles (e.g. <em>Pressure</em>) were silently deleted from the database during startup sweeps (<code>scrubAndEnrichUnmatchedTitles</code>) and background metadata updates (<code>syncWatchlistMetadata</code>).</li>
+<li>Added <code>MediaItem.isUserProtected</code>: user-curated items (with personal notes, custom streaming provider tags, or added manually via the Add dialog) are strictly immune from automated scrubbing or deletion.</li>
+<li>Replaced unmatchable purge branches with non-destructive fallback state updates (<code>status = WATCHLIST</code>, standard movie poster placeholder), guaranteeing that every film the user logs stays permanently in the library.</li>
+<li><strong>Provider Preservation &amp; Union Merging</strong>:</li>
+<li>Fixed an issue where TMDB sync returning no US availability (<code>providers = "none"</code>) overwrote the user's manual provider checkboxes (e.g. Criterion Channel).</li>
+<li>TMDB sync now non-destructively merges detected streaming platforms with existing user provider tags, preserving manual service assignments across all background sync runs.</li>
+<li><strong>Smart Year Extraction in Title Matching</strong>:</li>
+<li>Upgraded <code>TmdbMatchingHelper.searchMovieSmart</code> and <code>searchTvSmart</code> to automatically detect and extract release years from title queries containing years in parentheses (e.g., <code>Pressure (2015)</code>).</li>
+</ul>
+<h2 id="163-2026-09-15">[1.6.3] - 2026-09-15</h2>
+<h3 id="fixed_2">Fixed</h3>
+<ul>
+<li><strong>Awkward Text Wrapping Everywhere</strong>:</li>
+<li>Restructured the bottom action bar in <code>MovieDetailsBottomSheet</code> into a spacious 2-row layout: a prominent full-width <strong>Watch Now</strong> button on top, with <strong>Watched / Watchlist</strong>, <strong>Letterboxd</strong>, and <strong>Delete</strong> evenly spaced below.</li>
+<li>Enforced <code>maxLines = 1</code>, <code>softWrap = false</code>, and <code>TextOverflow.Ellipsis</code> across all buttons, filter chips, navigation labels, and badges throughout the app so text never breaks awkwardly into single-letter vertical columns.</li>
+<li><strong>Immediate Watchlist-to-Watched Move</strong>:</li>
+<li>Fixed a race condition in <code>MovieDetailsBottomSheet</code> where <code>onDismiss()</code> was called before the mark-as-watched callback, setting the selected movie reference to <code>null</code> and preventing the move from executing.</li>
+<li>Clicking "Watched" anywhere (bottom sheet, watchlist card, or removal confirmation) now immediately transitions the movie out of the Watchlist and into the Watched Vault in Room DB.</li>
+</ul>
+<h3 id="added_2">Added</h3>
+<ul>
+<li><strong>Interactive Mark Watched &amp; Custom Date Dialog (<code>MarkWatchedDialog</code>)</strong>:</li>
+<li>Tapping "Watched" or "Change Date" now launches a dedicated dialog with flexible date options:<ul>
+<li><strong>No Date (Default)</strong>: Leaves <code>watchedAt = null</code>, grouping under "Undated Logs" without artificially falling back to the import timestamp.</li>
+<li><strong>April 2025</strong>: 1-tap option matching the bulk of back-catalog diary history (~55% of watched titles).</li>
+<li><strong>Today</strong>: Instant current timestamp logging.</li>
+<li><strong>Pick Date...</strong>: Launches native Android <code>DatePickerDialog</code> to select any custom calendar date.</li>
+</ul>
+</li>
+<li>Optional star rating (1–5 stars) and viewing method/service selector (Netflix, Max, Theater, Blu-ray, etc.).</li>
+<li>Added "Change Date" editor banner directly inside <code>MovieDetailsBottomSheet</code> for movies already in the Watched Vault.</li>
+</ul>
+<h2 id="160-2026-09-09">[1.6.0] - 2026-09-09</h2>
+<h3 id="added_3">Added</h3>
+<ul>
+<li><strong>Share &amp; Multi-Format Export Suite (Resolves Issue #18)</strong>:</li>
+<li>Top app bar Share icon now launches an interactive <code>ShareAndExportDialog</code> with 4 clear export options:<ul>
+<li>📤 <strong>Share Recommendations</strong>: Opens the native Android share chooser with formatted titles and streaming platform availability for easy sharing via SMS, Discord, Slack, etc.</li>
+<li>📝 <strong>Export Markdown (Obsidian)</strong>: Generates linked Markdown notes directly into <code>Downloads/StreamwiseVault</code> for personal knowledge management and Obsidian vaults.</li>
+<li>📊 <strong>Export Letterboxd CSV</strong>: Generates standard diary import CSV files for seamless Letterboxd sync.</li>
+<li>📋 <strong>Copy Picks to Clipboard</strong>: Instantly copies a clean list of top recommendations to the system clipboard.</li>
+</ul>
+</li>
+<li><strong>Card Removal, 1-Tap Watched &amp; Vault Destination Controls (Resolves Issue #20)</strong>:</li>
+<li>Tapping the <code>X</code> button on any movie card now opens a <code>RemoveOrWatchedConfirmationDialog</code> clarifying the exact action:<ul>
+<li>For Watchlist items: choice between <code>Mark as Watched</code> (moves to Watched Vault) vs <code>Delete</code> (permanently removes item).</li>
+<li>For Watched items: choice between <code>Move to Watchlist</code> (restores to active queue) vs <code>Delete</code>.</li>
+</ul>
+</li>
+<li>Added dedicated 1-tap <code>[✓]</code> Watched button on <code>MediaItemCard</code> right beside the "Watch" button.</li>
+<li>Added <code>[✓ Mark as Watched]</code> / <code>[↶ Move to Watchlist]</code> actions inside <code>MovieDetailsBottomSheet</code>.</li>
+<li>Upgraded <code>AddMediaDialog</code> with a destination toggle allowing users to directly catalog films straight into the <strong>Watched Vault</strong> (with automatic watch session logging) or the <strong>Watchlist</strong>.</li>
+</ul>
+<h3 id="fixed-improved">Fixed &amp; Improved</h3>
+<ul>
+<li><strong>UI Responsiveness &amp; Sync Throttling (Resolves Issue #19)</strong>:</li>
+<li>Eliminated UI lag and recomposition stutter caused by unthrottled sync operations on app resume.</li>
+<li>Implemented 30-minute persistent cooldown throttling on <code>triggerImmediateSync()</code> and Letterboxd live RSS background fetches.</li>
+<li>Optimized <code>PosterGridItem</code> rendering from $O(N)$ allocations to $O(1)$ set lookups using precomputed <code>remember</code> provider sets.</li>
+<li>Removed redundant network thrashes when switching to the Watched Vault tab.</li>
+</ul>
+<h2 id="153-2026-09-06">[1.5.3] - 2026-09-06</h2>
+<h3 id="added_4">Added</h3>
+<ul>
+<li><strong>Cinema Podcast Catalog &amp; RSS Scraper (<code>scrape_feeds.py</code>)</strong>:</li>
+<li>Standalone zero-dependency script parsing, normalizing, and extracting film titles across 5 premier film podcasts (2,516 total episodes):<ul>
+<li><em>The Rewatchables</em> (479 episodes)</li>
+<li><em>The Big Picture</em> (968 episodes)</li>
+<li><em>Unspooled</em> (468 episodes)</li>
+<li><em>How Did This Get Made?</em> (393 episodes)</li>
+<li><em>What Went Wrong</em> (208 episodes)</li>
+</ul>
+</li>
+<li>Exports standard catalog to <code>podcast_catalog.csv</code> and <code>podcast_catalog.json</code> with air dates, clean film titles, formats, verdicts, and show context.</li>
+<li><strong>Gemini Spark Sheet Tracker Completion</strong>:</li>
+<li>Synchronized 2,233 newly discovered podcast episodes directly into the living Google Sheet (<code>1Eo-SVac12qRs8Z5DtYKUGqyC54xgDtm8584CFCyRr18</code>) with automatic deduplication.</li>
+<li><strong>Dynamic In-App Podcast Filtering</strong>:</li>
+<li>Bundled <code>podcast_titles.json</code> into assets for offline, zero-latency lookup of 2,300+ movie titles across podcasts.</li>
+<li>Added <em>Unspooled</em> (<code>📽️</code>) to <code>AVAILABLE_PODCASTS</code> in <code>PodcastEpisodeCatalog</code>.</li>
+<li>Upgraded <code>isCoveredOnPodcast</code> to check both dynamic asset catalogs and movie <code>importSource</code>/<code>userNotes</code> metadata tags.</li>
+<li>Fixed filter modal showing <code>Show 0 Titles</code> for <em>The Rewatchables</em> (now matches 350+ queued titles).</li>
+</ul>
+<h2 id="152-2026-09-06">[1.5.2] - 2026-09-06</h2>
+<h3 id="added_5">Added</h3>
+<ul>
+<li><strong>My Services Watchlist Volume &amp; Queue Tracking (Issue #11)</strong>:</li>
+<li>Streaming service cards in the <em>My Services</em> tab now display live counts of how many titles on your active watchlist are available to stream on that provider (e.g. <code>🎬 10 Watchlist Titles</code>).</li>
+<li>Inactive streaming services also display queued counts (e.g. <code>🎬 3 Queued</code>), providing instant signal on whether an inactive subscription is worth activating.</li>
+<li>Overall monthly spend summary card displays total ready-to-stream watchlist titles across all currently active services.</li>
+<li>In the <code>ServiceDetailBottomSheet</code>, a dedicated <strong>Watchlist on [Service]</strong> card lists all queued titles on that provider with 1-tap navigation to open movie details.</li>
+</ul>
+<h3 id="fixed-improved_1">Fixed &amp; Improved</h3>
+<ul>
+<li><strong>Multi-Tier Resilient Feedback Pipeline</strong>:</li>
+<li>Re-authenticated the Cloud Run <code>feedback-proxy</code> service (<code>https://feedback-proxy-rljydlcchq-uc.a.run.app</code>) with updated GitHub credentials, resolving HTTP 401 submission failures.</li>
+<li>Added automated fallback to Google Apps Script Web App (<code>https://script.google.com/macros/s/AKfycbzsbZfiDbXXGJunAmJX2xb9OtpnigwVl69M6qbBQ5bNBuyAdj6TtkW-LflbSxSFJJoI0w/exec</code>) with HTTP 302 redirect following.</li>
+<li>Feedback dialog now features a sticky error banner directly above the submit button (outside the scrollable area) with full Android Toast alerts on success and failure.</li>
+</ul>
+<h2 id="140-2026-09-06">[1.4.0] - 2026-09-06</h2>
+<h3 id="added_6">Added</h3>
+<ul>
+<li><strong>Watchlist &amp; Vault Live Title Count Clarity</strong>:</li>
+<li>Top App Bar dynamically displays live counts: <code>Watchlist • X Titles</code>, <code>Watched Vault • Y Movies</code>, <code>My Services • Z Active</code>.</li>
+<li>Bottom Navigation items feature real-time badge counters (<code>Badge { 33 }</code> on Watchlist, <code>Badge { 1104 }</code> on Watched).</li>
+<li>Sticky list header provides clear queue tracking: <code>Showing X of Y titles • Z hidden by filters</code>.</li>
+<li>Removed redundant Top Bar refresh icon in favor of inline pull/sync and sticky bar status.</li>
+<li><strong>Cinema Podcasts &amp; Media Mentions Filter</strong>:</li>
+<li>Dedicated "Podcasts &amp; Media Mentions" section in <code>AdvancedFilterBottomSheet</code>.</li>
+<li>Filter by premier film podcasts: <em>What Went Wrong</em>, <em>The Rewatchables</em>, <em>The Big Picture</em>, <em>Blank Check</em>, and <em>How Did This Get Made?</em>.</li>
+<li>Sub-filter toggle: "Main Film / Featured Topic" vs "Any Mention (Inclusive)".</li>
+<li>Backed by offline <code>PodcastEpisodeCatalog</code> matching normalized movie titles.</li>
+<li><strong>My Services Management &amp; Live Deal Finder</strong>:</li>
+<li>Clickable provider cards in <code>MonthlyRoiContent</code> open <code>ServiceDetailBottomSheet</code>.</li>
+<li>View and customize monthly subscription cost, plan tier (e.g. <em>Standard with Ads</em>), and billing renewal day of month (1-31).</li>
+<li>Accurate tenure tracking: view total months and days subscribed (<code>Tenure: 12 months (365 days) • Since Sep 6, 2025</code>) with quick-set chips (<em>This Month</em>, <em>3 Mos</em>, <em>6 Mos</em>, <em>1 Year</em>, <em>2+ Years</em>).</li>
+<li>Live return on investment metrics: total hours watched, minutes streamed, and effective cost-per-hour.</li>
+<li>1-tap live deal finder search queries targeting <em>The Streamable Deals</em>, <em>Slickdeals</em>, <em>Doctor of Credit</em>, and <em>Google Deals</em> to discover discounts, bundles, and student offers beyond standard provider pricing.</li>
+<li><strong>Letterboxd Live RSS Diary Sync</strong>:</li>
+<li>Direct RSS parser (<code>LetterboxdSyncManager.kt</code>) fetching <code>https://letterboxd.com/$username/rss/</code> directly without API keys.</li>
+<li>Automatically scales 5-star ratings to 10-scale and parses watch dates into the offline Room database.</li>
+<li>Interactive <code>LetterboxdSyncDialog</code> with live status indicator and summary results.</li>
+<li><strong>Unified 4-Tab Settings Hub</strong>:</li>
+<li>Modernized <code>SettingsDialog</code> into 4 dedicated tabs:<ol>
+<li><em>Profile &amp; Accounts</em>: Display name, Letterboxd username, live RSS sync trigger, and Google Sheet ledger webhook URL.</li>
+<li><em>Streaming Services (19)</em>: Toggle switches and monthly pricing for all 19 tracked providers.</li>
+<li><em>Guides &amp; Docs</em>: 1-tap in-app HTML asset viewers (<code>HtmlAssetViewerDialog</code>) for <code>user_guide.html</code> and <code>changelog.html</code>.</li>
+<li><em>Updates &amp; System</em>: GitHub OTA Auto-Updater and API key management (TMDB, Gemini Pro, Watchmode, Ollama host, GitHub token).</li>
+</ol>
+</li>
+<li><strong>GitHub OTA Auto-Updater &amp; Third-Party Aggregator Support</strong>:</li>
+<li><code>GitHubUpdateManager.kt</code> checks GitHub Releases API for new releases (<code>v1.4.0</code>, etc.).</li>
+<li>Shows update status, release notes, and download progress bar.</li>
+<li>Uses <code>FileProvider</code> (<code>com.goodenoughproductions.streamwise.fileprovider</code>) and <code>REQUEST_INSTALL_PACKAGES</code> permission to hand off APKs directly to Android's <code>PackageInstaller</code>.</li>
+<li>Releases are ready for public third-party sideloading tools like Obtainium.</li>
+<li><strong>Expanded 19 Streaming Providers Coverage</strong>:</li>
+<li>Full catalog and DB support across AMC+, Apple TV+, BritBox, Criterion Channel, Disney+, Fandango at Home, Freevee, Hoopla, Hulu, Kanopy, Max (HBO), MGM+, Netflix, Paramount+, Peacock, Pluto TV, Prime Video, Starz, and Tubi.</li>
+<li>Seeded in <code>AppDatabase.kt</code> via <code>MIGRATION_6_7</code>.</li>
+</ul>
+<h2 id="131-2026-09-06">[1.3.1] - 2026-09-06</h2>
+<h3 id="improved">Improved</h3>
+<ul>
+<li><strong>Natural Scrolling Spotlight &amp; Sticky Search Bar</strong>:</li>
+<li>Spotlight "Ready to Stream" now scrolls naturally with the feed instead of requiring manual collapse interaction.</li>
+<li>When scrolling down, Spotlight scrolls cleanly offscreen while the Search &amp; Filter bar sticks firmly to the top (<code>stickyHeader</code>).</li>
+<li>Scrolling back to the top smoothly brings the Spotlight carousel back into view.</li>
+<li><strong>Multi-Select Filter Widening (OR Logic)</strong>:</li>
+<li>Advanced Filters modal now supports selecting multiple chips within any category (Streaming Platforms, Genres, Release Eras) to broaden/widen searches using OR logic.</li>
+<li>Active filters display as individual 1-tap dismissible pills in the sticky filter ribbon.</li>
+<li>Dynamic "Show N Titles" badge reflects the cumulative match count in real time.</li>
+</ul>
+<h2 id="130-2026-09-06">[1.3.0] - 2026-09-06</h2>
+<h3 id="added_7">Added</h3>
+<ul>
+<li><strong>Collapsible &amp; Non-Sticky Spotlight (Issue #7)</strong>: Added persistent collapse/expand toggle on the "Spotlight: Ready to Stream" carousel with animated chevron, freeing up the top 1/3 of the screen for denser watchlist browsing.</li>
+<li><strong>Advanced Multi-Dimensional Filters Sheet (Issue #8)</strong>: Replaced cramped horizontal filter chip rows with a clean top ribbon ("My Services", "Free w/ Ads", quick dismiss tags) and an expandable "Filters" modal sheet supporting streaming provider checkboxes, genre chips, minimum rating thresholds (6.0+ to 8.5+), release era filters, and sorting.</li>
+<li><strong>Reworked Watched Cinephile Vault &amp; Diary (Issue #9)</strong>:</li>
+<li>Added Cinephile Vault statistics card displaying total logged movies, estimated watch hours, average rating, and top 4 favorite genres.</li>
+<li>Grouped watch diary entries chronologically by Year-Month (<code>September 2026</code>, etc.).</li>
+<li>Added dedicated <code>WatchedMediaCard</code> featuring formatted watch dates (<code>Watched Sep 4, 2026</code>), user notes/Letterboxd excerpts, and 1-tap re-watch intent triggers.</li>
+<li>Added view mode toggle between chronological Diary Timeline and visual Poster Wall Grid (<code>WatchedGridPosterCard</code>).</li>
+<li><strong>1-Tap Letterboxd Google Sheet Sync (Issue #10)</strong>:</li>
+<li>Added "Sync to Google Sheet" button in Watched tab that exports watched history and watchlist items into structured JSON payloads sent directly to a Google Apps Script webhook ($0/month architecture).</li>
+<li>Configurable Google Sheet Webhook URL in Settings -&gt; APIs tab.</li>
+<li>Fallback Letterboxd web search action directly inside Movie Details Bottom Sheet.</li>
+<li><strong>Global Backlog &amp; Jules Opt-In Standard</strong>: Feedback issues now land directly on the living GitHub backlog by default, reserving the <code>jules</code> / <code>jules-triage</code> autonomous AI labels for when the user explicitly checks "Assign to Jules (Autonomous AI)".</li>
+</ul>
+<h2 id="122-2026-09-06">[1.2.2] - 2026-09-06</h2>
+<h3 id="fixed_3">Fixed</h3>
+<ul>
+<li><strong>Feedback Webhook 404 Resolution</strong>: Updated the Jules feedback proxy URL in <code>FeedbackDialog.kt</code> to the live Cloud Run endpoint (<code>https://feedback-proxy-rljydlcchq-uc.a.run.app</code>), restoring $0/month tokenless feedback submissions with attached screenshots directly into GitHub Issues.</li>
+<li><strong>Duplicate Titles Elimination</strong>:</li>
+<li>Fixed concurrent database seeding between <code>onCreate</code> and <code>onOpen</code> in <code>AppDatabase.kt</code> using atomic synchronization and normalized title caching.</li>
+<li>Implemented automatic database deduplication in <code>MediaDao.kt</code> (<code>deduplicateMediaItems</code>) that preserves the richest record (with TMDB poster, metadata, and provider links) and purges twin entries.</li>
+<li>Added Flow-level deduplication in <code>MediaRepository.kt</code> and UI-level guardrails across Spotlight, Watchlist, and Watched Vault in <code>HomeScreen.kt</code>.</li>
+</ul>
+<h2 id="121-2026-09-06">[1.2.1] - 2026-09-06</h2>
+<h3 id="restored">Restored</h3>
+<ul>
+<li><strong>Global Beta Feedback FAB &amp; Jules Triage Pipeline</strong>: Restored the floating action button (<code>FloatingFeedbackButton</code>) across all screens and the in-app <code>FeedbackDialog</code> modal that was lost during the AI Studio alignment commit <code>6a57283</code>.</li>
+<li><strong>Automatic Screen Capture &amp; Diagnostics</strong>: Feedback dialog captures the current screen bitmap, system diagnostics (OS version, device model, watchlist &amp; vault counts), and dispatches issues directly to GitHub labeled <code>jules</code> and <code>jules-triage</code> via the shared Cloud Function feedback proxy.</li>
+<li><strong>Settings Beta Toggle</strong>: Added "Enable Beta Feedback FAB" toggle under Settings -&gt; AI/Local tab backed by <code>UserPreferencesManager</code>.</li>
+</ul>
+<h2 id="120-2026-09-06">[1.2.0] - 2026-09-06</h2>
+<h3 id="fixed-modernized">Fixed &amp; Modernized</h3>
+<ul>
+<li><strong>Navigation Renamed to "My Services"</strong>: Restored "My Services" tab naming (with <code>Icons.Default.Subscriptions</code>) and updated headers across spend cards and empty states, recovering edits from commit <code>710a6ed</code>.</li>
+<li><strong>Movie Details Markdown Transformation</strong>: Replaced raw monospace YAML frontmatter and markdown in <code>MovieDetailsBottomSheet</code> with rich <code>SynthesizedMovieInsights</code> (theme pills, cast badges, and styled insight cards).</li>
+<li><strong>Direct Explore AI Bridge</strong>: Added "Discuss with AI in Explore" action directly inside the movie details sheet.</li>
+</ul>
+<h3 id="added_8">Added</h3>
+<ul>
+<li><strong>Cinephile Taste Matrix</strong>: Multi-segment visual taste distribution bar in the Explore tab calculated dynamically from the user's watched vault.</li>
+<li><strong>Gemini API Integration</strong>: Connected live Gemini API key with runtime preference management in Settings.</li>
+<li><strong>1-Tap Recommendation Watchlist Addition</strong>: Added instant <code>+ Watchlist</code> buttons on all Gemini recommendations in Explore.</li>
+</ul>
+<h2 id="110-2026-09-06">[1.1.0] - 2026-09-06</h2>
+<h3 id="fixed_4">Fixed</h3>
+<ul>
+<li><strong>Watchlist Filter Default</strong>: Restored default selection of the "My Services" filter chip (<code>filterOnlyMyServices = true</code>) on startup.</li>
+<li><strong>TMDB Metadata &amp; Availability Sync</strong>: Fixed API secrets resolution, endpoints, and data parsing so movie and TV posters, release years, ratings, and streaming provider mappings populate live in SQLite and the Compose UI.</li>
+<li><strong>WorkManager Name Collision</strong>: Separated periodic background work name from immediate one-time work name and applied <code>ExistingWorkPolicy.REPLACE</code> to ensure manual sync requests execute without dropping.</li>
+</ul>
+<h3 id="added_9">Added</h3>
+<ul>
+<li><strong>Direct Coroutine Sync</strong>: Added <code>syncWatchlistMetadata</code> in <code>StreamViewModel</code> to populate pending items immediately upon app launch and UI refresh button clicks.</li>
+<li><strong>Extended Provider Mappings</strong>: Supported Criterion Channel, Peacock, Paramount+, Mubi, Shudder, Starz, BritBox, Tubi, Freevee, and Pluto TV.</li>
+<li><strong>In-App User Guide &amp; Changelog</strong>: Added <code>user_guide.html</code> and <code>changelog.html</code> assets for offline documentation access.</li>
+</ul>
+<h2 id="100-2026-09-04">[1.0.0] - 2026-09-04</h2>
+<h3 id="added_10">Added</h3>
+<ul>
+<li>Initial Material 3 UI with dark mode support.</li>
+<li>Room database for offline-first title and watch history storage.</li>
+<li>Streaming ROI analytics and subscription cost tracker.</li>
+</ul>
+  </main>
+
+  <footer>
+    Master Hub Living Documentation System • Standalone Companion View
+  </footer>
+</body>
+</html>

@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Streamwise Companion Extension — Personal Film Lens</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2842;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --green: #22c55e;
+      --sky: #38bdf8;
+      --purple: #a855f7;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: all 0.15s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    /* Layout with Collapsible Left Nav */
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 57px);
+    }
+
+    .sidebar {
+      width: 224px;
+      flex-shrink: 0;
+      background: #0f172a;
+      border-right: 1px solid var(--border);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: width 0.2s ease;
+    }
+
+    .sidebar.collapsed {
+      width: 62px;
+    }
+
+    .sidebar.collapsed .side-label {
+      display: none;
+    }
+
+    .side-toggle {
+      align-self: flex-end;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      cursor: pointer;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .side-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      position: relative;
+    }
+
+    .side-item:hover, .side-item.active {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .sidebar.collapsed .side-item:hover::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: 56px;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      font-size: 12px;
+      z-index: 60;
+    }
+
+    .content {
+      flex: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 55%),
+                  linear-gradient(145deg, #131c31 0%, #0f172a 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 3.6vw, 34px);
+      line-height: 1.18;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 0 20px;
+      font-size: 15px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .btn:hover {
+      border-color: rgba(245, 158, 11, 0.6);
+      background: #253455;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #0b1120;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      background: rgba(11, 17, 32, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Sections & Cards */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .section h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .feat-card {
+      background: rgba(11, 17, 32, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .feat-card h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .feat-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Live Playground */
+    .demo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .demo-tab {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .demo-tab.active {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--accent);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    textarea, input[type="text"], input[type="date"] {
+      width: 100%;
+      background: #0b1120;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    textarea:focus, input:focus {
+      border-color: var(--accent);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .movie-card {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #cbd5e1;
+      margin: 3px 4px 0 0;
+    }
+
+    .pill-green { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.45); }
+    .pill-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border-color: rgba(245, 158, 11, 0.45); }
+    .pill-sky { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }
+    .pill-purple { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.4); }
+
+    .code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #7dd3fc;
+      word-break: break-all;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .step-card {
+      background: rgba(11, 17, 32, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0b1120;
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-card {
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9.5;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .gallery-caption {
+      padding: 12px 14px;
+    }
+
+    .gallery-caption strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+
+    .gallery-caption span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 860px) {
+      .sidebar { display: none; }
+      .content { padding: 18px 14px 64px; }
+      .hero { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" data-consolidated-header="true">
+    <div class="topbar-left">
+      <a class="brand" href="streamwise.html"><span class="brand-dot"></span> Streamwise Companion</a>
+      <a class="nav-link" href="streamwise.html">🎬 Organizer</a>
+      <a class="nav-link" href="streamwise-tv.html">📺 Couch / TV Mode</a>
+      <a class="nav-link active" href="streamwise-extension.html">🧩 Extension</a>
+      <a class="nav-link" href="index.html#digest">← Portal</a>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn btn-sm" onclick="window.__MH_REVIEW__?.startElementPicker()" title="Point Review">🎯 Point &amp; Review</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Section Navigation">
+      <button id="side-toggle" class="side-toggle" title="Toggle sidebar (Ctrl+B)">◀</button>
+      <a class="side-item active" href="#hero" data-tooltip="Install Extension"><span>🧩</span><span class="side-label">Install</span></a>
+      <a class="side-item" href="#showcase" data-tooltip="See It In Action"><span>👀</span><span class="side-label">In Action</span></a>
+      <a class="side-item" href="#sandbox" data-tooltip="Live Film Lens Demo"><span>⚡</span><span class="side-label">Live Sandbox</span></a>
+      <a class="side-item" href="#features" data-tooltip="All 7 Superpowers"><span>✨</span><span class="side-label">7 Superpowers</span></a>
+      <a class="side-item" href="#setup" data-tooltip="15-Second Load Unpacked"><span>🚀</span><span class="side-label">Chrome Setup</span></a>
+      <a class="side-item" href="streamwise.html" data-tooltip="Open Streamwise Organizer"><span>🎬</span><span class="side-label">Organizer App</span></a>
+      <a class="side-item" href="streamwise-tv.html" data-tooltip="Open Couch / TV Mode"><span>📺</span><span class="side-label">Couch / TV Mode</span></a>
+    </aside>
+
+    <main class="content">
+      <!-- HERO: 1 Primary CTA Above The Fold -->
+      <section id="hero" class="hero" data-review-section="ext-hero">
+        <div class="eyebrow">🧩 Chrome Manifest V3 · Side Panel · $0/mo Local Graph</div>
+        <h1>Your Personal Movie Radar on Every Webpage</h1>
+        <p>
+          Reading a Reddit movie thread, Letterboxd list, IMDb cast, or Spotify podcast feed?
+          Streamwise Companion checks your <strong>1,148 watched films</strong>, <strong>14 subscribed lists</strong>,
+          <strong>2,500+ podcast episodes</strong>, and <strong>active vs. paused streaming subs</strong> in under 1 millisecond.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="assets/streamwise-companion-ext.zip" download title="Download Extension ZIP (115 KB)">⬇ Download Extension ZIP (115 KB)</a>
+          <button type="button" class="btn" id="btn-copy-path" title="Copy Local Folder Path">📋 Copy Local Folder Path</button>
+          <a class="btn" href="#sandbox" title="Try Live Engine Below">⚡ Try Live Engine Below</a>
+        </div>
+
+        <div class="stats-strip" id="vault-stats-strip">
+          <div class="stat-box"><div class="stat-num" id="stat-watched">1,148</div><div class="stat-lbl">Watched Vault Loaded</div></div>
+          <div class="stat-box"><div class="stat-num" id="stat-watchlist">33</div><div class="stat-lbl">Pure Watchlist Items</div></div>
+          <div class="stat-box"><div class="stat-num" id="stat-podcasts">2,500+</div><div class="stat-lbl">Podcast Episodes Indexed</div></div>
+          <div class="stat-box"><div class="stat-num">7 / 7</div><div class="stat-lbl">Automated Engine Tests</div></div>
+        </div>
+      </section>
+
+      <!-- VISUAL SHOWCASE: SEE IT IN ACTION -->
+      <section id="showcase" class="section" data-review-section="ext-showcase">
+        <h2>👀 See the Extension in Action</h2>
+        <p class="section-sub">Why install it alongside Streamwise? Because it travels with you to IMDb, Reddit, Letterboxd, Spotify Podcasts, and Netflix — letting you 1-click <strong>Send to TV</strong> without ever switching tabs.</p>
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <a href="assets/ext-screenshots/ext_01_imdb_ribbon_and_ages.png" target="_blank" rel="noopener">
+              <img src="assets/ext-screenshots/ext_01_imdb_ribbon_and_ages.png" alt="Streamwise Extension ribbon and Actor Age badges on IMDb" loading="lazy">
+            </a>
+            <figcaption class="gallery-caption">
+              <strong>1. Auto-Ribbon on IMDb &amp; Letterboxd</strong>
+              <span>Shows your Watchlist status, Active subscription match, Companion Podcast, Cast Age at Release, and 1-click Send to TV.</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <a href="assets/ext-screenshots/ext_02_reddit_sidepanel_scanner.png" target="_blank" rel="noopener">
+              <img src="assets/ext-screenshots/ext_02_reddit_sidepanel_scanner.png" alt="Streamwise Side Panel scanning a Reddit movies thread with Highlight-to-Peek" loading="lazy">
+            </a>
+            <figcaption class="gallery-caption">
+              <strong>2. Reddit Thread Scanner + Highlight-to-Peek</strong>
+              <span>Scans an entire thread in &lt;1ms, hides movies you've seen, saves the recommendation quote, and sends picks to your TV shelf.</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <a href="assets/ext-screenshots/ext_03_podcast_and_antiscroll.png" target="_blank" rel="noopener">
+              <img src="assets/ext-screenshots/ext_03_podcast_and_antiscroll.png" alt="Podcast Safe to Listen badges and Netflix Anti-Scroll overlay" loading="lazy">
+            </a>
+            <figcaption class="gallery-caption">
+              <strong>3. Podcast "Safe to Listen?" &amp; Anti-Scroll Pill</strong>
+              <span>Green-lights spoiler-free podcast episodes on Spotify/Apple Podcasts and cuts through Netflix/Max clutter with only your picks.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- LIVE INTERACTIVE PLAYGROUND (Exact same film_engine.js!) -->
+      <section id="sandbox" class="section" data-review-section="ext-sandbox">
+        <h2>⚡ Live Personal Film Lens Sandbox</h2>
+        <p class="section-sub">Runs the exact same <code>film_engine.js</code> powering the Chrome extension against your live <code>streamwise_seed.json</code> and <code>podcast_titles.json</code> right here.</p>
+
+        <div class="demo-tabs">
+          <button type="button" class="demo-tab active" data-demo="scanner" title="Page Reddit Scanner">🔍 Page &amp; Reddit Scanner</button>
+          <button type="button" class="demo-tab" data-demo="podcast" title="Podcast &quot;Safe to Listen?&quot;">🎙️ Podcast "Safe to Listen?"</button>
+          <button type="button" class="demo-tab" data-demo="age" title="Actor Age at Release">🎂 Actor Age at Release</button>
+        </div>
+
+        <!-- Demo 1: Page Scanner -->
+        <div id="demo-scanner">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+            <button type="button" class="btn btn-sm" id="preset-reddit" title="Load Sample r/movies Thread">Load Sample r/movies Thread</button>
+            <button type="button" class="btn btn-sm" id="preset-article" title="Load Sample &quot;Best 90s Thrillers&quot; Article">Load Sample "Best 90s Thrillers" Article</button>
+          </div>
+          <textarea id="scanner-input" rows="5" placeholder="Paste any Reddit thread, movie review, or Top 25 list…"></textarea>
+          <div style="margin-top:10px; display:flex; align-items:center; gap:10px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-run-scan" title="Scan Text Against My Vault">🔍 Scan Text Against My Vault</button>
+            <span id="scan-timing" style="font-size:12px; color:var(--muted);"></span>
+          </div>
+          <div id="scanner-output" class="results-grid"></div>
+        </div>
+
+        <!-- Demo 2: Podcast Safe-to-Listen -->
+        <div id="demo-podcast" class="hidden">
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <input type="text" id="pod-input" value="The Rewatchables: 'Whiplash' With Bill Simmons and Chris Ryan" placeholder="Paste any podcast episode title…">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-run-pod" title="Check">Check</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+            <button type="button" class="btn btn-sm pod-sample" title="The Rewatchables: &#x27;Whiplash&#x27; With Bill Simmons">The Rewatchables: 'Whiplash' With Bill Simmons</button>
+            <button type="button" class="btn btn-sm pod-sample" title="214 - Babygirl (2024) - The Big Picture">#214 - Babygirl (2024) - The Big Picture</button>
+            <button type="button" class="btn btn-sm pod-sample" title="Unspooled: Mulholland Drive (2001)">Unspooled: Mulholland Drive (2001)</button>
+          </div>
+          <div id="pod-output"></div>
+        </div>
+
+        <!-- Demo 3: Actor Age at Release -->
+        <div id="demo-age" class="hidden">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:12px;">
+            <label style="font-size:12px; color:var(--muted);">Actor Birthday
+              <input type="date" id="age-bday" value="1943-08-17" style="margin-top:4px;">
+            </label>
+            <label style="font-size:12px; color:var(--muted);">Movie Release Date
+              <input type="date" id="age-release" value="1995-12-15" style="margin-top:4px;">
+            </label>
+            <div style="display:flex; align-items:flex-end;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-calc-age" title="Calculate Age">Calculate Age</button>
+            </div>
+          </div>
+          <div id="age-output" class="movie-card">Robert De Niro in <em>Heat</em> (1995-12-15): <span class="pill pill-amber">🎂 Age 52</span></div>
+        </div>
+      </section>
+
+      <!-- ALL 7 SUPERPOWERS -->
+      <section id="features" class="section" data-review-section="ext-features">
+        <h2>✨ Everything Packed Into v1.0.0</h2>
+        <p class="section-sub">Borrowing the best UX patterns from LetterMarkd, Letterboxd Streaming Providers, Letterboxd Extras, and your own <code>apps/actor-age</code> — fused with your personal Streamwise flywheel.</p>
+        <div class="feature-grid">
+          <div class="feat-card">
+            <h3>1. Personal Film Ribbon + Letterboxd Grids</h3>
+            <p>Auto-injects your Watched date, Watchlist/Up Next status, subscribed Lists, Podcast matches, and Active vs. Paused streaming subs on IMDb, Letterboxd, Wikipedia, Rotten Tomatoes, TMDB, and YouTube trailers — plus corner badges on Letterboxd grids.</p>
+          </div>
+          <div class="feat-card">
+            <h3>2. "Scan This Page" Harvester</h3>
+            <p>Click the toolbar icon on any Reddit thread or "Best Of" listicle to extract every movie, hide what you’ve already seen, surface what’s streaming on your active subs tonight, or save the entire page as a Custom Playlist.</p>
+          </div>
+          <div class="feat-card">
+            <h3>3. Highlight-to-Peek + Quote Provenance</h3>
+            <p>Highlight any movie title anywhere on the web (or right-click → Check in Streamwise) to peek at your match and 1-click <strong>⭐ Up Next</strong> — automatically capturing the surrounding sentence &amp; URL straight to your Streamwise Ledger.</p>
+          </div>
+          <div class="feat-card">
+            <h3>4. Podcast "Safe to Listen?" Mode</h3>
+            <p>Browsing Spotify Web, Apple Podcasts, or YouTube movie podcast channels? Inline badges immediately tell you <code>✅ Safe (Seen It)</code> vs. <code>⚠️ Unseen — Watch First</code>.</p>
+          </div>
+          <div class="feat-card">
+            <h3>5. Streaming "Anti-Scroll" Overlay</h3>
+            <p>Open Netflix, Max, Hulu, Prime Video, Criterion, Peacock, Disney+, Apple TV+, or Tubi to get a floating pill showing only <em>your</em> picks on that service + Swap Nudge + 20-minute desktop check-in.</p>
+          </div>
+          <div class="feat-card">
+            <h3>6. Absorbed Actor Age + Blind Spots</h3>
+            <p>Upgrades <code>apps/actor-age</code> with zero proxy server: injects <code>🎂 Age XX</code> badges directly on IMDb &amp; Wikipedia cast lists, and adds <em>Seen Count + Top Blind Spots</em> on IMDb actor pages.</p>
+          </div>
+          <div class="feat-card">
+            <h3>7. 📺 Send to Living Room TV (Works Anywhere)</h3>
+            <p>One click queues any movie straight to your TV's auto-synced <strong>📲 Sent to TV</strong> shelf via our $0/mo Cloud TV Queue — no home PC required. (Optionally pairs with Home Assistant to auto-switch TV inputs too.)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15-SECOND CHROME INSTALL -->
+      <section id="setup" class="section" data-review-section="ext-setup">
+        <h2>🚀 Load in Chrome in 15 Seconds</h2>
+        <p class="section-sub">Zero build step required — load the unpacked folder directly or unzip the download above.</p>
+        <div style="margin-bottom:14px;">
+          <span class="code-pill" id="local-ext-path">c:\Users\dschm\.gemini\antigravity\scratch\master-hub\apps\streamwise-extension</span>
+        </div>
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <strong>Open <code>chrome://extensions</code></strong>
+            <p style="margin:6px 0 0; font-size:12.5px; color:var(--muted);">Flip <strong>Developer mode</strong> ON in the top-right corner.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <strong>Click "Load unpacked"</strong>
+            <p style="margin:6px 0 0; font-size:12.5px; color:var(--muted);">Paste the local folder path above (or select the unzipped folder).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <strong>Pin &amp; Open Side Panel</strong>
+            <p style="margin:6px 0 0; font-size:12.5px; color:var(--muted);">Click the Streamwise icon on any movie page, Reddit thread, or Netflix tab!</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/streamwise_film_engine.js"></script>
+  <script>
+    (function () {
+      const Engine = window.StreamwiseEngine;
+      let filmIndex = null;
+
+      // Collapsible sidebar (persisted + Ctrl+B)
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('side-toggle');
+      function setCollapsed(val) {
+        sidebar.classList.toggle('collapsed', val);
+        toggleBtn.textContent = val ? '▶' : '◀';
+        try { localStorage.setItem('sw_ext_sidebar_collapsed', val ? '1' : '0'); } catch {}
+      }
+      if (localStorage.getItem('sw_ext_sidebar_collapsed') === '1') setCollapsed(true);
+      toggleBtn.addEventListener('click', () => setCollapsed(!sidebar.classList.contains('collapsed')));
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+          e.preventDefault();
+          setCollapsed(!sidebar.classList.contains('collapsed'));
+        }
+      });
+
+      // Copy path CTA
+      document.getElementById('btn-copy-path').addEventListener('click', async (e) => {
+        const pathTxt = document.getElementById('local-ext-path').textContent.trim();
+        try {
+          await navigator.clipboard.writeText(pathTxt);
+          e.target.textContent = '✓ Path Copied!';
+          setTimeout(() => { e.target.textContent = '📋 Copy Local Folder Path'; }, 2000);
+        } catch {
+          prompt('Copy this path:', pathTxt);
+        }
+      });
+
+      // Demo tabs
+      document.querySelectorAll('.demo-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.demo-tab').forEach((b) => b.classList.toggle('active', b === btn));
+          ['scanner', 'podcast', 'age'].forEach((id) => {
+            document.getElementById('demo-' + id).classList.toggle('hidden', btn.dataset.demo !== id);
+          });
+        });
+      });
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      async function bootIndex() {
+        try {
+          const [seed, pods] = await Promise.all([
+            fetch('assets/streamwise_seed.json').then((r) => r.json()),
+            fetch('assets/podcast_titles.json').then((r) => r.json()),
+          ]);
+          filmIndex = Engine.buildFilmIndex(seed, pods, {});
+          document.getElementById('stat-watched').textContent = filmIndex.counts.watched.toLocaleString();
+          document.getElementById('stat-watchlist').textContent = filmIndex.counts.watchlist.toLocaleString();
+          document.getElementById('stat-podcasts').textContent = filmIndex.counts.podcastFilms.toLocaleString();
+          loadRedditPreset();
+          runScannerDemo();
+          runPodcastDemo();
+        } catch (err) {
+          document.getElementById('scanner-output').innerHTML = `<div class="movie-card">Could not load seed JSON: ${esc(err.message)}</div>`;
+        }
+      }
+
+      function loadRedditPreset() {
+        document.getElementById('scanner-input').value =
+          "What's your favorite tense late-night thriller? I stayed up late and rewatched Heat (1995) and Collateral, then someone recommended Thief (1981) and Sorcerer (1977). Also heard The Rewatchables did Whiplash and No Country for Old Men, and I keep seeing Babygirl (2024) and The Dead Don't Die on Letterboxd lists!";
+      }
+
+      function loadArticlePreset() {
+        document.getElementById('scanner-input').value =
+          "Top 90s & 2000s Essentials to Queue Tonight: 1. Mulholland Drive (2001) — peak Lynch. 2. Zodiac (2007) — Fincher's masterpiece. 3. Goodfellas (1990). 4. The Banshees of Inisherin (2022). 5. Michael Clayton (2007) — endless rewatch value. 6. Midnight Run (1988).";
+      }
+
+      function runScannerDemo() {
+        if (!filmIndex) return;
+        const text = document.getElementById('scanner-input').value;
+        const t0 = performance.now();
+        const scan = Engine.scanPageText(filmIndex, { text, titleHints: [], url: location.href, pageTitle: 'Live Demo' });
+        const dt = (performance.now() - t0).toFixed(1);
+        document.getElementById('scan-timing').textContent = `Matched ${scan.totalMatched} films in ${dt}ms (0 API calls)`;
+
+        const items = [...scan.upNextOrWatchlist, ...scan.onListsOrPodcasts, ...scan.watched];
+        document.getElementById('scanner-output').innerHTML = items.length
+          ? items.map((m) => `
+              <div class="movie-card">
+                <div style="font-weight:700; font-size:14px;">${esc(m.title)} ${m.year ? `<span style="color:var(--muted);">(${m.year})</span>` : ''}</div>
+                <div style="margin-top:4px;">
+                  ${m.status === 'WATCHED' ? `<span class="pill pill-green">✅ Watched${m.watchedEntry?.watchedDate ? ' ' + esc(m.watchedEntry.watchedDate) : ''}</span>` : m.status === 'WATCHLIST' ? '<span class="pill pill-sky">📋 Watchlist</span>' : '<span class="pill pill-amber">🆕 Unseen</span>'}
+                  ${(m.podcasts || []).slice(0, 3).map((p) => `<span class="pill pill-purple">${esc(p.icon)} ${esc(p.shortName)}</span>`).join('')}
+                  ${(m.playlists || []).slice(0, 2).map((pl) => `<span class="pill">${esc(pl.iconEmoji)} ${esc(pl.title)}</span>`).join('')}
+                </div>
+              </div>
+            `).join('')
+          : '<div class="movie-card">No catalog movies found in that text.</div>';
+      }
+
+      function runPodcastDemo() {
+        if (!filmIndex) return;
+        const title = document.getElementById('pod-input').value;
+        const m = Engine.matchPodcastEpisode(filmIndex, title);
+        const cls = m.verdict === 'SAFE_SEEN' ? 'pill-green' : m.verdict === 'WATCHLIST' || m.verdict === 'UP_NEXT' ? 'pill-amber' : 'pill-sky';
+        document.getElementById('pod-output').innerHTML = m.film
+          ? `<div class="movie-card">
+              <span class="pill ${cls}">${esc(m.shortLabel || m.label)}</span>
+              <div style="margin-top:6px; font-weight:700;">${esc(m.film.title)} ${m.film.year ? '(' + m.film.year + ')' : ''}</div>
+              <div style="font-size:12.5px; color:var(--muted); margin-top:3px;">${esc(m.label)}</div>
+            </div>`
+          : `<div class="movie-card">No film matched for that episode title.</div>`;
+      }
+
+      document.getElementById('preset-reddit').addEventListener('click', () => { loadRedditPreset(); runScannerDemo(); });
+      document.getElementById('preset-article').addEventListener('click', () => { loadArticlePreset(); runScannerDemo(); });
+      document.getElementById('btn-run-scan').addEventListener('click', runScannerDemo);
+      document.getElementById('btn-run-pod').addEventListener('click', runPodcastDemo);
+      document.querySelectorAll('.pod-sample').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.getElementById('pod-input').value = b.textContent;
+          runPodcastDemo();
+        });
+      });
+
+      document.getElementById('btn-calc-age').addEventListener('click', () => {
+        const res = Engine.calculateActorAgeAtRelease(
+          document.getElementById('age-bday').value,
+          document.getElementById('age-release').value
+        );
+        document.getElementById('age-output').innerHTML = res
+          ? `Calculated Actor Age at Release: <span class="pill pill-amber">🎂 ${esc(res.label)}</span>`
+          : 'Enter valid birthday & release dates.';
+      });
+
+      window.__MH_WALK_ITEMS__ = [
+        { id: 'ext-hero', selector: "[data-review-section='ext-hero']", title: '🧩 Streamwise Extension Install', summary: 'One-click ZIP download + local unpacked path with live vault counts.' },
+        { id: 'ext-sandbox', selector: "[data-review-section='ext-sandbox']", title: '⚡ Live Personal Film Lens Sandbox', summary: 'Interactive tester running the exact extension engine against your 1,148 watched films and 2,500+ podcast episodes.' },
+        { id: 'ext-features', selector: "[data-review-section='ext-features']", title: '✨ All 7 Companion Superpowers', summary: 'Auto-ribbon, Reddit scanner, quote provenance, podcast safe-to-listen, streaming anti-scroll, actor ages, and Throw-to-TV.' },
+        { id: 'ext-setup', selector: "[data-review-section='ext-setup']", title: '🚀 15-Second Chrome Setup', summary: 'Load unpacked in chrome://extensions with zero build steps.' }
+      ];
+
+      bootIndex();
+    })();
+  </script>
+  <script src="templates/review-overlay.js"></script>
+</body>
+</html>

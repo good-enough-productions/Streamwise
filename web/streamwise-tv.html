@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Streamwise TV — Cinema Couch Companion</title>
+  <style>
+    :root {
+      --bg: #07090e;
+      --glass: rgba(17, 22, 35, 0.72);
+      --glass-strong: rgba(17, 22, 35, 0.88);
+      --surface: #131926;
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f4f6fa;
+      --secondary: #b8c2d4;
+      --muted: #8390a7;
+      --amber: #f59e0b;
+      --amber-glow: #fbbf24;
+      --pod-bg: rgba(10, 45, 70, 0.82);
+      --pod-fg: #bae6fd;
+      --pod-border: rgba(56, 189, 248, 0.52);
+      --font: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; border: none; background: transparent; }
+
+    /* Full-Bleed Edge-to-Edge 16:9 Cinema Backdrop */
+    .cinema-backdrop-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 74vh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .cinema-backdrop-img {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 22%;
+      transition: background-image 0.4s ease, opacity 0.4s ease;
+      transform: scale(1.02);
+    }
+
+    .cinema-scrim-horiz {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(7, 9, 14, 0.96) 0%, rgba(7, 9, 14, 0.78) 34%, rgba(7, 9, 14, 0.22) 62%, rgba(7, 9, 14, 0.06) 100%);
+    }
+
+    .cinema-scrim-vert {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 9, 14, 0.68) 0%, rgba(7, 9, 14, 0.02) 22%, rgba(7, 9, 14, 0.34) 64%, rgba(7, 9, 14, 0.92) 88%, #07090e 100%);
+    }
+
+    /* Main Living-Room Stage */
+    .tv-stage {
+      position: relative;
+      z-index: 2;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 24px 48px 72px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Apple TV+ Style Floating Translucent Top Bar */
+    .tv-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tv-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .tv-wordmark-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.85);
+    }
+
+    .tv-wordmark-tag {
+      color: var(--amber);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    /* Glass Quick-Filter Pill Rail */
+    .tv-filter-rail {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 6px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tv-filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--secondary);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .tv-filter-pill:hover, .tv-filter-pill:focus-visible {
+      outline: none;
+      background: #ffffff;
+      color: #07090e;
+      transform: scale(1.05);
+    }
+
+    .tv-filter-pill.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .tv-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tv-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tv-pill-btn:hover, .tv-pill-btn:focus-visible {
+      outline: none;
+      background: #ffffff;
+      color: #07090e;
+      transform: scale(1.06);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      border-color: var(--amber-glow);
+    }
+
+    .tv-pill-btn-amber {
+      background: var(--amber);
+      color: #07090e;
+      border-color: transparent;
+    }
+
+    .tv-pill-btn-lg {
+      padding: 14px 28px;
+      font-size: 16px;
+    }
+
+    /* Unboxed Theatrical Hero Metadata Stage */
+    .tv-hero-stage {
+      margin-top: 34px;
+      margin-bottom: 26px;
+      max-width: 680px;
+      min-height: 205px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .tv-hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .svc-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .pod-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--pod-bg);
+      color: var(--pod-fg);
+      border: 1px solid var(--pod-border);
+    }
+
+    .sent-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      background: rgba(245, 158, 11, 0.22);
+      color: var(--amber-glow);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+    }
+
+    .tv-hero-title {
+      font-size: clamp(28px, 3.3vw, 44px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tv-hero-meta {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .tv-hero-overview {
+      font-size: 15px;
+      line-height: 1.52;
+      color: rgba(244, 246, 250, 0.84);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Gallery-Clean Horizontal Poster Rails */
+    .tv-rails {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .tv-rail-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tv-rail-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .tv-rail-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tv-rail-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 12px 10px 18px;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+    }
+
+    .tv-poster-card {
+      flex: 0 0 154px;
+      width: 154px;
+      max-width: 154px;
+      min-width: 154px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: left;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tv-poster-card.is-focused,
+    .tv-poster-card:hover,
+    .tv-poster-card:focus-visible {
+      outline: none;
+      transform: scale(1.09);
+      z-index: 4;
+    }
+
+    .tv-poster-frame {
+      position: relative;
+      width: 154px;
+      height: 228px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 2px solid rgba(255, 255, 255, 0.10);
+      opacity: 0.88;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .tv-poster-card.is-focused .tv-poster-frame,
+    .tv-poster-card:hover .tv-poster-frame,
+    .tv-poster-card:focus-visible .tv-poster-frame {
+      opacity: 1;
+      border: 3px solid #ffffff;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 0 3px rgba(245, 158, 11, 0.45);
+    }
+
+    .tv-poster-frame img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tv-poster-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 4px;
+      background: linear-gradient(155deg, #1e293b 0%, #111827 55%, #07090e 100%);
+    }
+
+    .tv-poster-fallback-yr {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .tv-poster-fallback-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.22;
+    }
+
+    .tv-poster-corner {
+      position: absolute;
+      z-index: 3;
+      top: 8px;
+      right: 8px;
+      display: flex;
+      gap: 4px;
+    }
+
+    .tv-corner-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      background: var(--pod-bg);
+      border: 1px solid var(--pod-border);
+      backdrop-filter: blur(6px);
+    }
+
+    .tv-card-caption {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .tv-poster-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(244, 246, 250, 0.85);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tv-poster-card.is-focused .tv-poster-title {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .tv-poster-svc-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .tv-poster-card.is-focused .tv-poster-svc-line {
+      color: var(--amber-glow);
+    }
+
+    .svc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Subtle Remote Footer */
+    .tv-remote-bar {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    /* Screen 2: Full-Bleed Theatrical Movie Showcase Overlay */
+    .tv-detail-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: var(--bg);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .tv-detail-backdrop.open {
+      display: flex;
+    }
+
+    .tv-detail-bg-img {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 22%;
+      opacity: 0.42;
+      transform: scale(1.04);
+      filter: blur(2px);
+    }
+
+    .tv-detail-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7, 9, 14, 0.96) 0%, rgba(7, 9, 14, 0.82) 55%, rgba(7, 9, 14, 0.56) 100%),
+        linear-gradient(180deg, rgba(7, 9, 14, 0.55) 0%, rgba(7, 9, 14, 0.92) 100%);
+    }
+
+    .tv-detail-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1180px;
+      padding: 44px 56px;
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .tv-detail-poster {
+      width: 248px;
+      height: 372px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.78);
+    }
+
+    .tv-detail-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tv-detail-info {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .tv-detail-title {
+      font-size: clamp(28px, 3.8vw, 48px);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+    }
+
+    .tv-detail-tagline {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--amber-glow);
+    }
+
+    .tv-detail-meta {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .tv-detail-pod {
+      align-self: flex-start;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: var(--pod-bg);
+      border: 1px solid var(--pod-border);
+      color: var(--pod-fg);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .tv-detail-overview {
+      font-size: 16px;
+      color: rgba(244, 246, 250, 0.88);
+      line-height: 1.58;
+      max-width: 680px;
+    }
+
+    .tv-detail-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .tv-detail-launch-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: -4px;
+    }
+
+    .tv-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--secondary);
+      background: rgba(17, 22, 35, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .tv-live-pill:hover, .tv-live-pill:focus-visible {
+      outline: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-color: var(--amber-glow);
+    }
+    .tv-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+    }
+    .tv-live-pill.syncing .tv-live-dot {
+      background: var(--amber);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.95);
+    }
+
+    .tv-mobile-organizer-bar {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.36);
+      font-size: 12px;
+      color: #fde68a;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tv-mobile-organizer-bar a {
+      font-weight: 800;
+      color: #ffffff;
+      background: rgba(245, 158, 11, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tv-alt-services {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    #tv-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 120;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: rgba(6, 78, 59, 0.94);
+      color: #a7f3d0;
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    #tv-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .tv-stage { padding: 16px 16px 96px; }
+      .tv-mobile-organizer-bar { display: flex; }
+      .tv-hero-stage { margin-top: 16px; min-height: 168px; }
+      .tv-filter-rail { border-radius: 16px; }
+      .tv-poster-card { flex: 0 0 132px; width: 132px; max-width: 132px; min-width: 132px; }
+      .tv-poster-frame { width: 132px; height: 196px; }
+      .tv-detail-content {
+        grid-template-columns: 1fr;
+        padding: 24px 18px;
+        gap: 18px;
+        max-height: 94vh;
+        overflow-y: auto;
+      }
+      .tv-detail-poster { width: 146px; height: 218px; }
+      .tv-remote-bar { border-radius: 16px; }
+    }
+  </style>
+</head>
+<body data-feedback-compact="true" data-feedback-mobile-pos="top-right" data-feedback-app="Streamwise TV">
+  <!-- Full-Bleed Edge-to-Edge 16:9 Cinema Backdrop -->
+  <div class="cinema-backdrop-layer" aria-hidden="true">
+    <div id="cinema-backdrop-img" class="cinema-backdrop-img"></div>
+    <div class="cinema-scrim-horiz"></div>
+    <div class="cinema-scrim-vert"></div>
+  </div>
+
+  <div class="tv-stage">
+    <!-- Floating Translucent Header + Apple TV+ Quick-Filter Pill Rail -->
+    <header class="tv-topbar" data-review-section="tv-topbar">
+      <a href="streamwise.html" class="tv-wordmark" title="Back to Streamwise Organizer">
+        <span class="tv-wordmark-dot"></span>
+        <span>Streamwise</span>
+        <span class="tv-wordmark-tag">COUCH</span>
+      </a>
+
+      <nav id="tv-filter-rail" class="tv-filter-rail" aria-label="Quick Couch Filters"></nav>
+
+      <div class="tv-top-actions">
+        <button type="button" id="btn-pick-for-us" class="tv-pill-btn tv-pill-btn-amber" title="Surprise Me">🎲 Surprise Me</button>
+        <button type="button" id="btn-sync-tv" class="tv-live-pill" title="Auto-syncs every 25s — click to refresh now">
+          <span class="tv-live-dot"></span>
+          <span id="tv-live-label">Auto-Synced</span>
+        </button>
+        <a href="streamwise.html" class="tv-pill-btn" title="Switch to Subscription Swaps, Watchlist & Stats">← Organizer</a>
+        <a href="index.html" class="tv-pill-btn" title="Return to apps.dannyschmidgall.com Home">🏠 Portal</a>
+      </div>
+    </header>
+
+    <div class="tv-mobile-organizer-bar" role="note">
+      <span>📺 <strong>Couch Mode Preview</strong> — built for your living-room TV browser.</span>
+      <a href="streamwise.html">Open Organizer →</a>
+    </div>
+
+    <!-- Unboxed Theatrical Hero Stage -->
+    <section id="tv-hero" class="tv-hero-stage" tabindex="0" data-review-section="tv-hero" aria-label="Focused Movie Spotlight">
+      <div id="tv-hero-badges" class="tv-hero-badges"></div>
+      <h1 id="tv-hero-title" class="tv-hero-title">Loading Tonight's Cinema…</h1>
+      <div id="tv-hero-meta" class="tv-hero-meta"></div>
+      <p id="tv-hero-overview" class="tv-hero-overview">Pulling your active subscriptions and wide cinema stills.</p>
+    </section>
+
+    <!-- Gallery-Clean Horizontal Poster Rails -->
+    <main id="tv-rails" class="tv-rails" data-review-section="tv-rails"></main>
+
+    <!-- Remote Legend Footer -->
+    <footer class="tv-remote-bar" data-review-section="tv-remote-hints">
+      <div>
+        <span class="kbd">↑ ↓ ← →</span> Browse ·
+        <span class="kbd">Enter</span> Showcase &amp; Watch ·
+        <span class="kbd">R</span> Surprise Me ·
+        <span class="kbd">Esc</span> Back
+      </div>
+      <div id="tv-bridge-status" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span id="tv-bridge-status-text">Standalone Web TV Mode</span>
+        <button type="button" class="tv-pill-btn" style="padding:4px 10px; font-size:11.5px;" onclick="window.__MH_FEEDBACK__?.open()" title="Feedback">💬 Feedback</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Screen 2: Full-Bleed Theatrical Movie Showcase -->
+  <div id="tv-detail-backdrop" class="tv-detail-backdrop" role="dialog" aria-modal="true" aria-label="Movie Showcase" data-review-section="tv-detail-overlay">
+    <div id="tv-detail-bg-img" class="tv-detail-bg-img"></div>
+    <div class="tv-detail-bg-scrim"></div>
+    <div class="tv-detail-content">
+      <div id="tv-detail-poster" class="tv-detail-poster"></div>
+      <div class="tv-detail-info">
+        <div id="tv-detail-badges" class="tv-hero-badges"></div>
+        <h2 id="tv-detail-title" class="tv-detail-title"></h2>
+        <div id="tv-detail-tagline" class="tv-detail-tagline" style="display:none;"></div>
+        <div id="tv-detail-meta" class="tv-detail-meta"></div>
+        <div id="tv-detail-pod" class="tv-detail-pod" style="display:none;"></div>
+        <p id="tv-detail-overview" class="tv-detail-overview"></p>
+        <div class="tv-detail-cta-row">
+          <button type="button" id="tv-detail-primary-watch" class="tv-pill-btn tv-pill-btn-amber tv-pill-btn-lg" title="Watch Now">▶ Watch Now</button>
+          <button type="button" id="tv-detail-trailer" class="tv-pill-btn tv-pill-btn-lg" title="Trailer">🎬 Trailer</button>
+          <button type="button" id="tv-detail-throw" class="tv-pill-btn tv-pill-btn-lg" style="display:none;" title="Queue for Living Room">📲 Queue for Living Room</button>
+          <button type="button" id="tv-detail-spin" class="tv-pill-btn tv-pill-btn-lg" style="display:none;" title="Spin Another">🎲 Spin Another</button>
+          <button type="button" id="tv-detail-close" class="tv-pill-btn tv-pill-btn-lg" title="Back">← Back</button>
+        </div>
+        <div id="tv-detail-launch-hint" class="tv-detail-launch-hint"></div>
+        <div id="tv-detail-alts" class="tv-alt-services" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tv-toast"></div>
+
+  <script>
+    const LS_SERVICES_KEY = "sw_web_services_v2";
+    const LS_WATCHLIST_KEY = "sw_web_watchlist_v2";
+    const LS_CONFIG_KEY = "sw_web_config_v2";
+    const LS_TV_QUEUE_KEY = "sw_tv_queue_v1";
+    const LS_TV_PREV_SEEN_KEY = "sw_tv_prev_ready_v1";
+    const LS_TASTE_CIRCLE_KEY = "sw_taste_circle_v1";
+    const DEFAULT_CLOUD_QUEUE_URL =
+      "https://script.google.com/macros/s/AKfycbzsbZfiDbXXGJunAmJX2xb9OtpnigwVl69M6qbBQ5bNBuyAdj6TtkW-LflbSxSFJJoI0w/exec";
+
+    function getCloudQueueUrl() {
+      const cfg = readLS(LS_CONFIG_KEY, null);
+      return (cfg && cfg.webhookUrl) || DEFAULT_CLOUD_QUEUE_URL;
+    }
+
+    function isLikelyCouchScreen() {
+      const ua = (navigator.userAgent || "").toLowerCase();
+      if (/aft|firetv|googletv|smarttv|tizen|web0s|silk/.test(ua)) return true;
+      if (new URLSearchParams(location.search).get("mode") === "tv") return true;
+      return window.innerWidth >= 1024;
+    }
+
+    const DEFAULT_SERVICES = [
+      { id: "netflix", name: "Netflix", monthlyPrice: 17.99, active: true },
+      { id: "max", name: "Max", monthlyPrice: 16.99, active: true },
+      { id: "hulu", name: "Hulu", monthlyPrice: 9.99, active: true },
+      { id: "prime", name: "Prime Video", monthlyPrice: 8.99, active: true },
+      { id: "apple", name: "Apple TV+", monthlyPrice: 9.99, active: false },
+      { id: "criterion", name: "Criterion Channel", monthlyPrice: 10.99, active: false },
+      { id: "peacock", name: "Peacock", monthlyPrice: 7.99, active: false },
+      { id: "disney", name: "Disney+", monthlyPrice: 13.99, active: false }
+    ];
+
+    const FREE_SERVICE_NAMES = ["Tubi", "Kanopy", "Hoopla", "Pluto TV", "Freevee", "Plex"];
+
+    const SERVICE_COLORS = {
+      "netflix": { bg: "#e50914", fg: "#ffffff" },
+      "max": { bg: "#2563eb", fg: "#ffffff" },
+      "hulu": { bg: "#1ce783", fg: "#07090e" },
+      "prime video": { bg: "#00a8e1", fg: "#ffffff" },
+      "prime": { bg: "#00a8e1", fg: "#ffffff" },
+      "disney+": { bg: "#4f46e5", fg: "#ffffff" },
+      "apple tv+": { bg: "#e2e8f0", fg: "#07090e" },
+      "peacock": { bg: "#eab308", fg: "#07090e" },
+      "criterion channel": { bg: "#f59e0b", fg: "#07090e" },
+      "tubi": { bg: "#fa382f", fg: "#ffffff" },
+      "kanopy": { bg: "#f97316", fg: "#ffffff" }
+    };
+
+    const PODCAST_META = {
+      the_rewatchables: { emoji: "🍿", name: "The Rewatchables" },
+      the_big_picture: { emoji: "🎬", name: "The Big Picture" },
+      blank_check: { emoji: "🎟️", name: "Blank Check" },
+      what_went_wrong: { emoji: "💥", name: "What Went Wrong" },
+      unspooled: { emoji: "📽️", name: "Unspooled" },
+      hdtgm: { emoji: "🎙️", name: "How Did This Get Made?" }
+    };
+
+    const PROVIDER_URLS = {
+      "netflix": q => `https://www.netflix.com/search?q=${encodeURIComponent(q)}`,
+      "max": q => `https://play.max.com/search?q=${encodeURIComponent(q)}`,
+      "hulu": q => `https://www.hulu.com/search?q=${encodeURIComponent(q)}`,
+      "prime video": q => `https://app.primevideo.com/watch?phrase=${encodeURIComponent(q)}`,
+      "prime": q => `https://app.primevideo.com/watch?phrase=${encodeURIComponent(q)}`,
+      "disney+": q => `https://www.disneyplus.com/search?q=${encodeURIComponent(q)}`,
+      "apple tv+": q => `https://tv.apple.com/search?term=${encodeURIComponent(q)}`,
+      "criterion channel": q => `https://www.criterionchannel.com/search?q=${encodeURIComponent(q)}`,
+      "peacock": q => `https://www.peacocktv.com/watch/search?q=${encodeURIComponent(q)}`,
+      "paramount+": q => `https://www.paramountplus.com/search/?q=${encodeURIComponent(q)}`,
+      "tubi": q => `https://tubitv.com/search/${encodeURIComponent(q)}`,
+      "kanopy": q => `https://www.kanopy.com/en/search?query=${encodeURIComponent(q)}`,
+      "hoopla": q => `https://www.hoopladigital.com/search?q=${encodeURIComponent(q)}`,
+      "mubi": q => `https://mubi.com/en/search/films?query=${encodeURIComponent(q)}`
+    };
+
+    const state = {
+      services: [],
+      watchlist: [],
+      backdrops: {},
+      podcastIndex: {},
+      tasteMap: {}, // normTitle -> { supporterCount, avgRating, supporters }
+      prevReadyKeys: null,
+      thrownQueue: [],
+      bridgeOnline: false,
+      selectedFilter: "all",
+      rows: [],
+      allReady: [],
+      focusRow: 0,
+      focusCol: 0,
+      detailCard: null,
+      openedFromSpin: false
+    };
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function normTitle(t) {
+      return String(t || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
+    }
+
+    function fmtRuntime(mins) {
+      const m = Number(mins) || 0;
+      if (m <= 0) return "";
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      return h > 0 ? (rem > 0 ? `${h}h ${rem}m` : `${h}h`) : `${rem}m`;
+    }
+
+    function svcColors(name) {
+      return SERVICE_COLORS[String(name || "").trim().toLowerCase()] || { bg: "#f59e0b", fg: "#07090e" };
+    }
+
+    function readLS(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("tv-toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__tvToastTimer);
+      window.__tvToastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function getPodcastMatches(title) {
+      const n = normTitle(title);
+      if (!n) return [];
+      const noThe = n.startsWith("the ") ? n.slice(4) : n;
+      const hits = [];
+      for (const [podId, titles] of Object.entries(state.podcastIndex)) {
+        if (titles.has(n) || titles.has(noThe)) {
+          hits.push(PODCAST_META[podId] || { emoji: "🎙️", name: podId });
+        }
+      }
+      return hits;
+    }
+
+    function serviceSearchUrl(serviceName, title) {
+      const key = String(serviceName || "").trim().toLowerCase();
+      const fn = PROVIDER_URLS[key];
+      if (fn) return fn(title);
+      return `https://www.google.com/search?q=${encodeURIComponent(`watch ${title} on ${serviceName}`)}`;
+    }
+
+    function trailerUrl(title, year) {
+      const q = `${title} ${year || ""} official trailer`.trim();
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+    }
+
+    async function loadData() {
+      const savedServices = readLS(LS_SERVICES_KEY, null);
+      state.services = Array.isArray(savedServices) && savedServices.length ? savedServices : DEFAULT_SERVICES;
+
+      const savedWl = readLS(LS_WATCHLIST_KEY, null);
+      if (Array.isArray(savedWl) && savedWl.length) {
+        state.watchlist = savedWl;
+      } else {
+        try {
+          const res = await fetch("./assets/streamwise_seed.json", { cache: "no-cache" });
+          if (res.ok) {
+            const data = await res.json();
+            state.watchlist = Array.isArray(data.watchlist) ? data.watchlist : [];
+          }
+        } catch {
+          state.watchlist = [];
+        }
+      }
+
+      try {
+        const res = await fetch("./assets/streamwise_tv_backdrops.json", { cache: "no-cache" });
+        if (res.ok) {
+          state.backdrops = await res.json();
+        }
+      } catch {
+        state.backdrops = {};
+      }
+
+      try {
+        const res = await fetch("./assets/podcast_titles.json", { cache: "no-cache" });
+        if (res.ok) {
+          const raw = await res.json();
+          const parsed = {};
+          for (const [podId, arr] of Object.entries(raw)) {
+            parsed[podId] = new Set((arr || []).map(normTitle));
+          }
+          state.podcastIndex = parsed;
+        }
+      } catch {
+        state.podcastIndex = {};
+      }
+
+      // Load Letterboxd Taste Circle (localStorage overrides if user customized in Organizer, else bundled taste_circle.json)
+      try {
+        const localTc = readLS(LS_TASTE_CIRCLE_KEY, null);
+        let tcData = localTc;
+        if (!tcData) {
+          const res = await fetch("./assets/taste_circle.json", { cache: "no-cache" });
+          if (res.ok) tcData = await res.json();
+        }
+        const map = {};
+        for (const rec of (tcData?.recommendations || [])) {
+          const k = normTitle(rec.title);
+          if (k) map[k] = rec;
+        }
+        state.tasteMap = map;
+      } catch {
+        state.tasteMap = {};
+      }
+
+      // Capture previously seen ready keys ONCE per session so "What's New" highlights genuine additions
+      if (state.prevReadyKeys === null) {
+        const savedPrev = readLS(LS_TV_PREV_SEEN_KEY, null);
+        state.prevReadyKeys = Array.isArray(savedPrev) ? new Set(savedPrev) : new Set();
+      }
+
+      await pollTvBridge();
+      buildRowsAndRender();
+    }
+
+    function mergeQueueItems(...lists) {
+      const seen = new Set();
+      const out = [];
+      for (const list of lists) {
+        if (!Array.isArray(list)) continue;
+        for (const item of list) {
+          const title = String(item?.title || "").trim();
+          if (!title) continue;
+          const key = normTitle(title);
+          if (!key || seen.has(key)) continue;
+          seen.add(key);
+          out.push(item);
+        }
+      }
+      return out.slice(0, 20);
+    }
+
+    async function pollTvBridge(silent = false) {
+      const bridgeLabel = document.getElementById("tv-bridge-status-text") || document.getElementById("tv-bridge-status");
+      const liveBtn = document.getElementById("btn-sync-tv");
+      const liveLabel = document.getElementById("tv-live-label");
+      if (liveBtn && !silent) liveBtn.classList.add("syncing");
+
+      const prevKey = state.thrownQueue.map(x => normTitle(x.title)).join("|");
+      const localItems = readLS(LS_TV_QUEUE_KEY, []);
+      let cloudItems = [];
+      let lanItems = [];
+      let cloudOnline = false;
+      let lanOnline = false;
+
+      // 1. Primary: $0/mo Cloud TV Queue (works on any TV, phone, or browser with zero home PC setup)
+      const cloudUrl = getCloudQueueUrl();
+      if (cloudUrl) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 3500);
+          const res = await fetch(`${cloudUrl}?action=getTvQueue`, { signal: ctrl.signal, cache: "no-store" });
+          clearTimeout(t);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.success && Array.isArray(data.items)) {
+              cloudItems = data.items;
+              cloudOnline = true;
+            }
+          }
+        } catch {}
+      }
+
+      // 2. Optional Smart Home power-up: local LAN TV Bridge (Home Assistant auto-source switching)
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 900);
+        const res = await fetch("http://127.0.0.1:8787/tv-queue", { signal: ctrl.signal });
+        clearTimeout(t);
+        if (res.ok) {
+          const data = await res.json();
+          lanItems = Array.isArray(data.items) ? data.items : [];
+          lanOnline = true;
+        }
+      } catch {}
+
+      state.thrownQueue = mergeQueueItems(lanItems, cloudItems, localItems);
+      state.bridgeOnline = cloudOnline || lanOnline;
+
+      const countTxt = state.thrownQueue.length ? ` · ${state.thrownQueue.length} sent to TV` : "";
+      if (lanOnline && cloudOnline) {
+        bridgeLabel.textContent = `Auto-Synced (Cloud + Smart Home TV)${countTxt}`;
+      } else if (cloudOnline) {
+        bridgeLabel.textContent = `Auto-Synced · Cloud Sent-to-TV Ready${countTxt}`;
+      } else if (lanOnline) {
+        bridgeLabel.textContent = `Auto-Synced · Smart Home TV Connected${countTxt}`;
+      } else {
+        bridgeLabel.textContent = `Auto-Synced with Streamwise${countTxt}`;
+      }
+
+      if (liveLabel) {
+        liveLabel.textContent = state.thrownQueue.length ? `Live · ${state.thrownQueue.length} Queued` : "Auto-Synced";
+      }
+      if (liveBtn) liveBtn.classList.remove("syncing");
+
+      const nextKey = state.thrownQueue.map(x => normTitle(x.title)).join("|");
+      return nextKey !== prevKey;
+    }
+
+    function parseGenresList(genreStr) {
+      return String(genreStr || "")
+        .split(/[,·/|]/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function formatTasteBadge(tasteRec) {
+      if (!tasteRec || !tasteRec.supporterCount) return "";
+      const names = (tasteRec.supporters || []).map(s => s.displayName || `@${s.username}`).slice(0, 2);
+      const starTxt = tasteRec.avgRating ? ` (${Number(tasteRec.avgRating).toFixed(1)}★)` : "";
+      if (tasteRec.supporterCount >= 2) {
+        return `🤝 Loved by ${tasteRec.supporterCount} Taste Matches${starTxt}`;
+      }
+      const matchPct = tasteRec.supporters?.[0]?.tasteMatchPct;
+      return `🤝 ${names[0]}${matchPct ? ` · ${matchPct}% match` : ""}${starTxt}`;
+    }
+
+    function buildRowsAndRender() {
+      const activePaid = state.services.filter(s => s.active);
+      const activePaidNames = activePaid.map(s => s.name);
+      const allowedLower = new Set([...activePaidNames, ...FREE_SERVICE_NAMES].map(n => n.toLowerCase()));
+      const paidLower = new Set(activePaidNames.map(n => n.toLowerCase()));
+      const sentNorms = new Set(state.thrownQueue.map(q => normTitle(q.title)));
+
+      const toCard = (item, sentToTv = false) => {
+        const rawServices = Array.isArray(item.services) ? item.services : [];
+        const matched = rawServices
+          .filter(s => allowedLower.has(String(s).toLowerCase()))
+          .sort((a, b) => (paidLower.has(a.toLowerCase()) ? 0 : 1) - (paidLower.has(b.toLowerCase()) ? 0 : 1));
+        const activeServices = matched.length ? matched : rawServices;
+        const meta = state.backdrops[String(item.title || "").trim().toLowerCase()] || {};
+        const key = normTitle(item.title);
+        const runtimeMins = Number(meta.runtimeMins || item.runtimeMins || 0);
+        const genresStr = meta.genres || item.genres || "";
+        const addedDate = String(item.addedDate || "");
+        const isRecentAdd = addedDate >= "2026-09-01";
+        const isNewSinceVisit = sentToTv || sentNorms.has(key) || (state.prevReadyKeys.size > 0 && !state.prevReadyKeys.has(key)) || isRecentAdd;
+        const tasteRec = state.tasteMap[key] || null;
+        return {
+          id: item.id || item.title,
+          key,
+          title: item.title,
+          year: item.year || "",
+          posterUrl: meta.posterUrl || item.posterUrl || "",
+          backdropUrl: meta.backdropUrl || meta.posterUrl || item.posterUrl || "",
+          overview: meta.overview || item.overview || "",
+          rating: meta.rating || item.rating || 0,
+          runtimeMins,
+          runtime: fmtRuntime(runtimeMins),
+          genres: genresStr,
+          genreList: parseGenresList(genresStr),
+          tagline: meta.tagline || "",
+          starred: Boolean(item.starred || item.isStarred),
+          primaryService: activeServices[0] || "Streaming",
+          activeServices,
+          podcasts: getPodcastMatches(item.title),
+          tasteRec,
+          tasteBadge: formatTasteBadge(tasteRec),
+          isNew: isNewSinceVisit,
+          sentToTv
+        };
+      };
+
+      const readyCards = state.watchlist
+        .filter(item => (item.status || "WATCHLIST") !== "WATCHED")
+        .filter(item => (item.services || []).some(s => allowedLower.has(String(s).toLowerCase())))
+        .map(item => toCard(item))
+        .sort((a, b) => Number(b.starred) - Number(a.starred) || (Number(b.rating) || 0) - (Number(a.rating) || 0));
+
+      // Persist current ready keys for next visit's "What's New" diff
+      if (readyCards.length) {
+        try {
+          localStorage.setItem(LS_TV_PREV_SEEN_KEY, JSON.stringify(readyCards.map(c => c.key)));
+        } catch {}
+      }
+
+      const byNorm = new Map(state.watchlist.map(w => [normTitle(w.title), w]));
+      const sentCards = state.thrownQueue.map(q => {
+        const hit = byNorm.get(normTitle(q.title));
+        return hit ? toCard(hit, true) : toCard({ id: `sent_${q.title}`, title: q.title, services: [q.provider || "Streaming"] }, true);
+      });
+
+      const newCards = [...sentCards, ...readyCards.filter(c => c.isNew && !sentNorms.has(c.key))];
+      const under100Cards = readyCards.filter(c => c.runtimeMins > 0 && c.runtimeMins <= 105).sort((a, b) => a.runtimeMins - b.runtimeMins);
+      const podAll = readyCards.filter(c => c.podcasts.length > 0);
+      const tasteReadyCards = readyCards.filter(c => Boolean(c.tasteRec)).sort((a, b) => (b.tasteRec?.weightedScore || 0) - (a.tasteRec?.weightedScore || 0));
+
+      // Compute top real genres from ready movies (replaces unhelpful provider pills!)
+      const GENRE_GROUPS = [
+        { id: "genre_thriller", label: "Thriller", title: "🔪 Thrillers & Crime", match: g => /thriller|crime|mystery|noir/i.test(g) },
+        { id: "genre_comedy", label: "Comedy", title: "😂 Comedy & Good Vibes", match: g => /comedy/i.test(g) },
+        { id: "genre_scifi", label: "Sci-Fi", title: "🚀 Sci-Fi & Mind-Benders", match: g => /sci|science fiction|fantasy/i.test(g) },
+        { id: "genre_drama", label: "Drama", title: "🎭 Acclaimed Drama", match: g => /drama|history|war/i.test(g) },
+        { id: "genre_action", label: "Action", title: "⚡ Action & Adventure", match: g => /action|adventure/i.test(g) },
+        { id: "genre_horror", label: "Horror", title: "🌙 Late-Night Horror", match: g => /horror/i.test(g) }
+      ].map(g => ({
+        ...g,
+        cards: readyCards.filter(c => c.genreList.some(g.match))
+      })).filter(g => g.cards.length > 0).sort((a, b) => b.cards.length - a.cards.length);
+
+      // Build High-Intent Living-Room Filter Pills (No provider clutter!)
+      const filters = [{ id: "all", label: `All Tonight (${readyCards.length})` }];
+      if (newCards.length) filters.push({ id: "whats_new", label: `✨ What's New` });
+      if (under100Cards.length) filters.push({ id: "under_100", label: `⏱️ Under 100m` });
+      if (podAll.length) filters.push({ id: "podcasts", label: `🎙️ Podcasts` });
+      if (tasteReadyCards.length) filters.push({ id: "taste", label: `🤝 Taste Matches` });
+      for (const g of GENRE_GROUPS.slice(0, 3)) {
+        filters.push({ id: g.id, label: g.label });
+      }
+      renderFilterRail(filters);
+
+      const rows = [];
+      const f = state.selectedFilter;
+
+      if (f === "all" && sentCards.length) {
+        rows.push({ id: "sent_to_tv", title: "📲 Sent to TV", subtitle: "Queued from your phone or Chrome", cards: sentCards });
+      }
+
+      if (f === "whats_new") {
+        if (newCards.length) rows.push({ id: "whats_new", title: "✨ What's New Since Last Visit", subtitle: `${newCards.length} newly queued or recently added picks`, cards: newCards });
+      } else if (f === "under_100") {
+        if (under100Cards.length) rows.push({ id: "under_100", title: "⏱️ Quick Weeknight Watches (Under 100m)", subtitle: "Tight runtimes when you don't want a 3-hour epic", cards: under100Cards });
+      } else if (f === "podcasts") {
+        if (podAll.length) rows.push({ id: "podcasts", title: "🎙️ Podcast Picks Ready Now", subtitle: "Watch tonight, listen on tomorrow's drive", cards: podAll });
+      } else if (f === "taste") {
+        if (tasteReadyCards.length) rows.push({ id: "taste", title: "🤝 Loved by Your Letterboxd Taste Circle", subtitle: "Weighted by Taste Match % with people you follow", cards: tasteReadyCards });
+      } else if (f.startsWith("genre_")) {
+        const hitG = GENRE_GROUPS.find(g => g.id === f);
+        if (hitG && hitG.cards.length) {
+          rows.push({ id: hitG.id, title: hitG.title, subtitle: `${hitG.cards.length} films included in your active plans`, cards: hitG.cards });
+        }
+      } else {
+        // Default Living-Room Browse: Alive mood/time/freshness/social rails (service dot stays clean under each poster)
+        if (newCards.length && !sentCards.length) {
+          rows.push({ id: "whats_new", title: "✨ What's New Tonight", subtitle: "Fresh picks ready on your active plans", cards: newCards.slice(0, 20) });
+        }
+        const upNext = readyCards.filter(c => c.starred);
+        if (upNext.length) rows.push({ id: "up_next", title: "⭐ Up Next Tonight", subtitle: `${upNext.length} starred priority picks`, cards: upNext.slice(0, 24) });
+        if (tasteReadyCards.length) rows.push({ id: "taste", title: "🤝 Loved by Your Taste Circle", subtitle: "Top picks from people you follow on Letterboxd", cards: tasteReadyCards.slice(0, 20) });
+        if (podAll.length) rows.push({ id: "podcasts", title: "🎙️ Podcast Picks Ready Now", subtitle: "Watch tonight, listen on tomorrow's drive", cards: podAll.slice(0, 24) });
+        if (under100Cards.length) rows.push({ id: "under_100", title: "⏱️ Quick Weeknight Watches", subtitle: "Under 100 minutes — easy to finish tonight", cards: under100Cards.slice(0, 24) });
+        for (const g of GENRE_GROUPS.slice(0, 4)) {
+          rows.push({ id: g.id, title: g.title, subtitle: `${g.cards.length} films ready on your active subs`, cards: g.cards.slice(0, 24) });
+        }
+      }
+
+      state.rows = rows;
+      state.allReady = readyCards;
+      renderRails();
+
+      if (state.rows.length) {
+        setFocus(0, 0, false);
+      } else {
+        document.getElementById("tv-hero-title").textContent = "No Movies Ready on Active Services";
+        document.getElementById("tv-hero-overview").textContent = "Toggle a subscription in Streamwise Organizer to fill your living-room rails.";
+      }
+    }
+
+    function renderFilterRail(filters) {
+      const el = document.getElementById("tv-filter-rail");
+      el.innerHTML = filters.map(f => `
+        <button
+          type="button"
+          class="tv-filter-pill ${state.selectedFilter === f.id ? "active" : ""}"
+          data-filter-id="${esc(f.id)}"
+        >${esc(f.label)}</button>
+      `).join("");
+      el.querySelectorAll(".tv-filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedFilter = btn.dataset.filterId;
+          buildRowsAndRender();
+        });
+      });
+    }
+
+    function renderRails() {
+      const container = document.getElementById("tv-rails");
+      container.innerHTML = state.rows.map((row, rIdx) => `
+        <section class="tv-rail" data-row-idx="${rIdx}">
+          <div class="tv-rail-head">
+            <h2 class="tv-rail-title">${esc(row.title)}</h2>
+            <span class="tv-rail-sub">${esc(row.subtitle)}</span>
+          </div>
+          <div class="tv-rail-track">
+            ${row.cards.map((card, cIdx) => {
+              const dot = svcColors(card.primaryService).bg;
+              return `
+                <button
+                  type="button"
+                  class="tv-poster-card"
+                  id="card-${rIdx}-${cIdx}"
+                  data-row="${rIdx}"
+                  data-col="${cIdx}"
+                  aria-label="${esc(card.title)} on ${esc(card.primaryService)}"
+                >
+                  <div class="tv-poster-frame">
+                    <div class="tv-poster-fallback">
+                      ${card.year ? `<span class="tv-poster-fallback-yr">${esc(card.year)}</span>` : ""}
+                      <span class="tv-poster-fallback-title">${esc(card.title)}</span>
+                    </div>
+                    ${card.posterUrl
+                      ? `<img src="${esc(card.posterUrl)}" alt="${esc(card.title)}" loading="${cIdx < 10 ? "eager" : "lazy"}" onerror="this.style.display='none'" />`
+                      : ""
+                    }
+                    ${card.podcasts.length
+                      ? `<div class="tv-poster-corner"><span class="tv-corner-dot" title="${esc(card.podcasts[0].name)}">🎙️</span></div>`
+                      : ""
+                    }
+                  </div>
+                  <div class="tv-card-caption">
+                    <div class="tv-poster-title">${esc(card.title)}</div>
+                    <div class="tv-poster-svc-line">
+                      <span class="svc-dot" style="background:${dot};"></span>
+                      <span>${esc(card.primaryService)}</span>
+                    </div>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `).join("");
+
+      container.querySelectorAll(".tv-poster-card").forEach(btn => {
+        const r = Number(btn.dataset.row);
+        const c = Number(btn.dataset.col);
+        btn.addEventListener("mouseenter", () => setFocus(r, c, false));
+        btn.addEventListener("focus", () => setFocus(r, c, false));
+        btn.addEventListener("click", () => {
+          setFocus(r, c, false);
+          openDetail(state.rows[r].cards[c], false);
+        });
+      });
+    }
+
+    function setFocus(rIdx, cIdx, scrollIntoView = true) {
+      if (!state.rows.length) return;
+      const clampedRow = Math.max(0, Math.min(rIdx, state.rows.length - 1));
+      const row = state.rows[clampedRow];
+      const clampedCol = Math.max(0, Math.min(cIdx, row.cards.length - 1));
+
+      document.querySelectorAll(".tv-poster-card.is-focused").forEach(el => el.classList.remove("is-focused"));
+
+      state.focusRow = clampedRow;
+      state.focusCol = clampedCol;
+
+      const cardEl = document.getElementById(`card-${clampedRow}-${clampedCol}`);
+      if (cardEl) {
+        cardEl.classList.add("is-focused");
+        if (scrollIntoView) {
+          cardEl.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      }
+      updateHero(row.cards[clampedCol]);
+    }
+
+    function buildMetaLine(card) {
+      const parts = [];
+      if (card.year) parts.push(card.year);
+      if (card.runtime) parts.push(card.runtime);
+      if (card.rating > 0) parts.push(`★ ${Number(card.rating).toFixed(1)}`);
+      if (card.genres) parts.push(card.genres);
+      return parts.join("   ·   ");
+    }
+
+    function updateHero(card) {
+      if (!card) return;
+      const sc = svcColors(card.primaryService);
+      const badges = [];
+      if (card.sentToTv) badges.push(`<span class="sent-pill">📲 SENT TO TV</span>`);
+      badges.push(`<span class="svc-brand-pill" style="background:${sc.bg}; color:${sc.fg};">${esc(card.primaryService)}</span>`);
+      if (card.podcasts.length) {
+        const pod = card.podcasts[0];
+        badges.push(`<span class="pod-pill">${pod.emoji} ${esc(pod.name)}</span>`);
+      }
+      if (card.tasteBadge) {
+        badges.push(`<span class="sent-pill">${esc(card.tasteBadge)}</span>`);
+      }
+
+      document.getElementById("tv-hero-badges").innerHTML = badges.join("");
+      document.getElementById("tv-hero-title").textContent = card.title;
+      document.getElementById("tv-hero-meta").textContent = buildMetaLine(card);
+      document.getElementById("tv-hero-overview").textContent =
+        card.overview || `Included in your ${card.primaryService} plan and ready to stream tonight.`;
+
+      const bg = document.getElementById("cinema-backdrop-img");
+      bg.style.backgroundImage = card.backdropUrl ? `url('${card.backdropUrl}')` : "none";
+    }
+
+    function openDetail(card, fromSpin = false) {
+      if (!card) return;
+      state.detailCard = card;
+      state.openedFromSpin = fromSpin;
+
+      const bg = document.getElementById("tv-detail-bg-img");
+      bg.style.backgroundImage = card.backdropUrl ? `url('${card.backdropUrl}')` : "none";
+
+      document.getElementById("tv-detail-poster").innerHTML = card.posterUrl
+        ? `<img src="${esc(card.posterUrl)}" alt="${esc(card.title)}" />`
+        : `<div class="tv-poster-fallback"><span class="tv-poster-fallback-title">${esc(card.title)}</span></div>`;
+
+      const sc = svcColors(card.primaryService);
+      const badges = [];
+      if (fromSpin) badges.push(`<span class="sent-pill">🎲 TONIGHT'S PICK</span>`);
+      if (card.sentToTv) badges.push(`<span class="sent-pill">📲 SENT TO TV</span>`);
+      badges.push(`<span class="svc-brand-pill" style="background:${sc.bg}; color:${sc.fg};">${esc(card.primaryService)}</span>`);
+      if (card.tasteBadge) badges.push(`<span class="sent-pill">${esc(card.tasteBadge)}</span>`);
+      document.getElementById("tv-detail-badges").innerHTML = badges.join("");
+
+      document.getElementById("tv-detail-title").textContent = card.title;
+
+      const tagEl = document.getElementById("tv-detail-tagline");
+      if (card.tagline) {
+        tagEl.style.display = "block";
+        tagEl.textContent = `"${card.tagline}"`;
+      } else {
+        tagEl.style.display = "none";
+      }
+
+      document.getElementById("tv-detail-meta").textContent = buildMetaLine(card);
+      document.getElementById("tv-detail-overview").textContent =
+        card.overview || `Queued in your Streamwise watchlist and ready on ${card.primaryService} tonight.`;
+
+      const podEl = document.getElementById("tv-detail-pod");
+      if (card.podcasts.length) {
+        podEl.style.display = "block";
+        podEl.textContent = "Companion Podcast Ready: " + card.podcasts.map(p => `${p.emoji} ${p.name}`).join(" · ");
+      } else {
+        podEl.style.display = "none";
+      }
+
+      const primaryBtn = document.getElementById("tv-detail-primary-watch");
+      primaryBtn.textContent = `▶ Watch on ${card.primaryService}`;
+      primaryBtn.onclick = () => launchService(card.primaryService, card.title);
+
+      const hintEl = document.getElementById("tv-detail-launch-hint");
+      if (hintEl) {
+        hintEl.textContent = `Opens ${card.primaryService} right to "${card.title}" search so you can hit Play in one click.`;
+      }
+
+      document.getElementById("tv-detail-trailer").onclick = () => {
+        window.open(trailerUrl(card.title, card.year), "_blank", "noopener");
+        showToast(`Opening trailer for "${card.title}"…`);
+      };
+
+      const throwBtn = document.getElementById("tv-detail-throw");
+      if (throwBtn) {
+        // Only show "Queue for Living Room" when browsing Couch Mode from a phone/tablet preview — never on a TV screen itself
+        throwBtn.style.display = isLikelyCouchScreen() ? "none" : "inline-flex";
+        throwBtn.onclick = () => throwToTv(card);
+      }
+
+      const spinBtn = document.getElementById("tv-detail-spin");
+      spinBtn.style.display = fromSpin && state.allReady.length > 1 ? "inline-flex" : "none";
+      spinBtn.onclick = () => pickForUs(card.title);
+
+      const alts = card.activeServices.slice(1);
+      const altsEl = document.getElementById("tv-detail-alts");
+      if (alts.length) {
+        altsEl.style.display = "flex";
+        altsEl.innerHTML = `<span>Also streaming on:</span>` + alts.map(svc =>
+          `<button type="button" class="tv-pill-btn" onclick="launchService('${esc(svc).replace(/'/g, "\\'")}', '${esc(card.title).replace(/'/g, "\\'")}')">▶ ${esc(svc)}</button>`
+        ).join("");
+      } else {
+        altsEl.style.display = "none";
+      }
+
+      document.getElementById("tv-detail-backdrop").classList.add("open");
+      setTimeout(() => primaryBtn.focus(), 40);
+    }
+
+    function closeDetail() {
+      document.getElementById("tv-detail-backdrop").classList.remove("open");
+      state.detailCard = null;
+      const cardEl = document.getElementById(`card-${state.focusRow}-${state.focusCol}`);
+      if (cardEl) cardEl.focus();
+    }
+
+    function launchService(serviceName, title) {
+      window.open(serviceSearchUrl(serviceName, title), "_blank", "noopener");
+      showToast(`Opening ${serviceName} for "${title}"…`);
+    }
+
+    async function throwToTv(card) {
+      const payload = {
+        timestamp: new Date().toISOString(),
+        title: card.title,
+        year: card.year || "",
+        provider: card.primaryService,
+        url: serviceSearchUrl(card.primaryService, card.title),
+        target_tv: "living_room",
+        source: "couch-preview"
+      };
+
+      // Instant local cache so same-browser tabs reflect immediately
+      const existing = readLS(LS_TV_QUEUE_KEY, []);
+      const updated = [payload, ...existing.filter(x => normTitle(x.title) !== normTitle(card.title))].slice(0, 20);
+      try { localStorage.setItem(LS_TV_QUEUE_KEY, JSON.stringify(updated)); } catch {}
+
+      let cloudOk = false;
+      let lanOk = false;
+      const cloudUrl = getCloudQueueUrl();
+      if (cloudUrl) {
+        try {
+          const res = await fetch(cloudUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "enqueueTv", item: payload })
+          });
+          cloudOk = res.ok;
+        } catch {}
+      }
+      try {
+        const res = await fetch("http://127.0.0.1:8787/throw-to-tv", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        lanOk = res.ok;
+      } catch {}
+
+      showToast(
+        lanOk
+          ? `📲 Sent "${card.title}" to Living Room TV!`
+          : cloudOk
+            ? `📲 Queued "${card.title}" for your TV's Sent-to-TV shelf!`
+            : `📲 Saved "${card.title}" to your Sent-to-TV shelf.`
+      );
+      await pollTvBridge(true);
+      buildRowsAndRender();
+    }
+
+    function pickForUs(excludeTitle = "") {
+      const poolSource = state.selectedFilter === "all"
+        ? state.allReady
+        : state.rows.flatMap(r => r.cards);
+      if (!poolSource.length) {
+        showToast("No ready movies found for this filter.");
+        return;
+      }
+      const pool = poolSource.filter(c => c.title !== excludeTitle);
+      const candidates = pool.length ? pool : poolSource;
+      openDetail(candidates[Math.floor(Math.random() * candidates.length)], true);
+    }
+
+    document.addEventListener("keydown", e => {
+      const detailOpen = Boolean(state.detailCard);
+      if (e.key === "Escape" || e.key === "Backspace") {
+        if (detailOpen) {
+          e.preventDefault();
+          closeDetail();
+        }
+        return;
+      }
+      if (detailOpen) return;
+
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setFocus(state.focusRow, state.focusCol + 1, true);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setFocus(state.focusRow, state.focusCol - 1, true);
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setFocus(state.focusRow + 1, state.focusCol, true);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setFocus(state.focusRow - 1, state.focusCol, true);
+      } else if (e.key === "Enter") {
+        const activeTag = document.activeElement?.tagName;
+        if (activeTag !== "BUTTON" && activeTag !== "A") {
+          e.preventDefault();
+          const card = state.rows[state.focusRow]?.cards[state.focusCol];
+          if (card) openDetail(card, false);
+        }
+      } else if (e.key.toLowerCase() === "r") {
+        e.preventDefault();
+        pickForUs();
+      }
+    });
+
+    document.getElementById("btn-pick-for-us").addEventListener("click", () => pickForUs());
+    document.getElementById("btn-sync-tv").addEventListener("click", async () => {
+      await loadData();
+      showToast("Watchlist, cinema backdrops & TV bridge refreshed!");
+    });
+    document.getElementById("tv-hero").addEventListener("click", () => {
+      const card = state.rows[state.focusRow]?.cards[state.focusCol];
+      if (card) openDetail(card, false);
+    });
+    document.getElementById("tv-detail-close").addEventListener("click", closeDetail);
+    document.getElementById("tv-detail-backdrop").addEventListener("click", e => {
+      if (e.target.id === "tv-detail-backdrop") closeDetail();
+    });
+
+    window.__MH_WALK_ITEMS__ = [
+      { id: "tv-topbar", title: "Apple TV+ Floating Filter Rail", note: "Translucent top navigation pill bar with 1-click couch filters and Surprise Me." },
+      { id: "tv-hero", title: "Full-Bleed 16:9 Cinema Hero", note: "Edge-to-edge widescreen film backdrop that crossfades smoothly with D-pad focus." },
+      { id: "tv-rails", title: "Gallery-Clean Poster Rails", note: "Unobstructed 2:3 artwork with brand-color dots and dramatic spring focus glow." },
+      { id: "tv-remote-hints", title: "5-Button Remote Ergonomics", note: "Full D-pad arrow navigation, Trailer launch, and Sent-to-TV bridge." }
+    ];
+
+    window.__MH_FEEDBACK_CONTEXT__ = () => ({
+      app: "Streamwise Couch / TV Mode v2.3.0",
+      filter: state.selectedFilter,
+      readyCount: state.allReady.length,
+      rowCount: state.rows.length
+    });
+
+    // Silent background auto-sync so movies sent from Chrome or phone just appear without hitting Sync
+    setInterval(async () => {
+      if (document.hidden || state.detailCard) return;
+      const changed = await pollTvBridge(true);
+      if (changed) buildRowsAndRender();
+    }, 25000);
+
+    document.addEventListener("visibilitychange", async () => {
+      if (!document.hidden && !state.detailCard) {
+        const changed = await pollTvBridge(true);
+        if (changed) buildRowsAndRender();
+      }
+    });
+
+    window.addEventListener("storage", async (e) => {
+      if (e.key === LS_TV_QUEUE_KEY || e.key === LS_SERVICES_KEY || e.key === LS_WATCHLIST_KEY) {
+        await loadData();
+      }
+    });
+
+    loadData();
+  </script>
+  <script src="/templates/review-overlay.js" defer></script>
+</body>
+</html>

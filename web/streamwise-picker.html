@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>StreamWise Night Picker Lite</title>
+    <style>
+        :root {
+            --bg: #080b14;
+            --surface: #0f1628;
+            --surface-light: #1e293b;
+            --primary: #38bdf8;
+            --primary-hover: #0ea5e9;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --radius: 12px;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Layout */
+        header {
+            padding: 1rem;
+            background: var(--surface);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e293b;
+            z-index: 10;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        main {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        /* Card Styles */
+        .card-container {
+            width: 100%;
+            max-width: 400px;
+            perspective: 1000px;
+            position: relative;
+            height: 500px;
+        }
+
+        .movie-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow);
+            border: 1px solid #1e293b;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .movie-card.exit-left { transform: translateX(-150%) rotate(-20deg); opacity: 0; }
+        .movie-card.exit-right { transform: translateX(150%) rotate(20deg); opacity: 0; }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: var(--surface-light);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .movie-title { font-size: 1.75rem; margin: 0.5rem 0; line-height: 1.2; }
+        .movie-meta { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+        .movie-desc { font-size: 1rem; line-height: 1.5; color: #cbd5e1; flex: 1; overflow-y: auto; }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+        }
+
+        .btn-pass { background: #334155; color: white; }
+        .btn-maybe { background: var(--warning); color: #000; }
+        .btn-yes { background: var(--success); color: white; flex: 1; height: 60px; font-size: 1.1rem; }
+
+        button:active { transform: scale(0.95); }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Drawer */
+        .drawer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            border-top: 2px solid var(--primary);
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+        }
+
+        .drawer.open { transform: translateY(0); }
+        .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .drawer-content { overflow-y: auto; flex: 1; }
+
+        /* Forms */
+        input, textarea {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid #334155;
+            color: white;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-family: inherit;
+        }
+
+        .list-item {
+            background: var(--surface-light);
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Match Overlay */
+        #match-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 11, 20, 0.95);
+            z-index: 200;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            animation: fall 3s linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        /* Progress */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--primary);
+            transition: width 0.3s;
+            z-index: 1000;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Utility */
+        .icon-btn { background: transparent; color: var(--text-muted); padding: 8px; }
+        .icon-btn:hover { color: var(--primary); }
+
+        .share-box {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: 8px;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 0.8rem;
+            margin: 1rem 0;
+            border: 1px dashed var(--primary);
+        }
+    </style>
+<style id="mh-hybrid-style">
+
+  /* Canonical Master-Hub Hybrid Portal Bar */
+  html, body { max-width: 100vw; overflow-x: hidden; }
+  #mh-hybrid-bar {
+    position: sticky; top: 0; z-index: 900;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 16px;
+    background: rgba(12, 16, 26, 0.94);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    backdrop-filter: blur(10px);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px; color: #e2e8f0;
+  }
+  #mh-hybrid-bar .mh-left, #mh-hybrid-bar .mh-right, #mh-hybrid-bar .mh-chip-group {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  #mh-hybrid-bar a, #mh-hybrid-bar .mh-chip-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(30, 41, 59, 0.8);
+    color: #e2e8f0; text-decoration: none; cursor: pointer;
+    font-size: 12px; font-weight: 600; line-height: 1.2;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  #mh-hybrid-bar a:hover, #mh-hybrid-bar .mh-chip-btn:hover {
+    background: rgba(51, 65, 85, 0.95); border-color: rgba(56, 189, 248, 0.6);
+  }
+  #mh-hybrid-bar .mh-chip-accent {
+    background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.55); color: #bae6fd;
+  }
+  #mh-hybrid-bar .mh-badge {
+    padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35);
+  }
+  #mh-hybrid-bar .mh-chip-label { color: #94a3b8; font-weight: 600; }
+  #mh-hybrid-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px);
+    z-index: 950; padding: 8px 14px; border-radius: 999px;
+    background: #0f172a; color: #f8fafc; border: 1px solid rgba(56, 189, 248, 0.5);
+    font-family: system-ui, sans-serif; font-size: 12px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+  }
+  #mh-hybrid-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media print {
+    #mh-hybrid-bar, #mh-hybrid-toast { display: none !important; }
+  }
+
+</style>
+</head>
+<body>
+
+<nav id="mh-hybrid-bar" data-review-section="Portal & AI Studio Hybrid Bar" aria-label="Portal Navigation">
+  <div class="mh-left">
+    <a href="index.html" title="Back to apps.dannyschmidgall.com Portal Home">← apps.ds.com</a>
+    <span class="mh-badge">Hybrid · AI Studio + $0 Static</span>
+    <div class="mh-chip-group" role="group" aria-label="Household Bell Pings">
+            <span class="mh-chip-label">🔔 Household Bell:</span>
+            <button type="button" class="mh-chip-btn" onclick="window.__mhHybridPing('popcorn')" title="Play Popcorn ready chime">🍿 Popcorn</button>
+            <button type="button" class="mh-chip-btn" onclick="window.__mhHybridPing('five_mins')" title="Play 5 mins chime">⏱️ 5 mins</button>
+            <button type="button" class="mh-chip-btn" onclick="window.__mhHybridPing('pause')" title="Play Pause cue">⏸️ Pause!</button>
+            <button type="button" class="mh-chip-btn" onclick="window.__mhHybridPing('drinks')" title="Play Drinks poured chime">🥂 Drinks</button>
+            <button type="button" class="mh-chip-btn" onclick="window.__mhHybridPing('play')" title="Play Ready to start triad">🎬 Start</button>
+          </div>
+  </div>
+  <div class="mh-right">
+    <a href="streamwise.html" title="Open related portal app">Open StreamWise</a>
+    <a href="https://github.com/good-enough-productions/Streamwise-Night-Picker" target="_blank" rel="noopener noreferrer" title="View AI Studio source repo on GitHub">GitHub Repo ↗</a>
+    <a href="?review=true" title="Launch interactive guided walkthrough">🧭 Walk Mode</a>
+  </div>
+</nav>
+<div id="mh-hybrid-toast" role="status" aria-live="polite"></div>
+
+
+    <div id="progress" class="progress-bar" style="width: 0%"></div>
+
+    <header data-review-section="Header & Controls">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            StreamWise
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <button class="icon-btn" onclick="toggleDrawer()" title="Settings & Watchlist">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </button>
+            <button class="icon-btn" onclick="resetApp()" title="Reset Session">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main data-review-section="Primary Workspace" id="app-root">
+        <!-- Dynamic Content -->
+        <div id="setup-screen" class="view">
+            <h2 style="text-align: center;">Ready for Movie Night?</h2>
+            <p style="color: var(--text-muted); text-align: center; margin-bottom: 2rem;">Choose how you want to pick.</p>
+            <div style="display: grid; gap: 1rem; width: 100%; max-width: 320px;">
+                <button class="btn-yes" onclick="startVoting('pass')" title="Vote on one device">Pass-and-Play</button>
+                <button class="btn-pass" style="height: 60px;" onclick="startVoting('share')" title="Send link to partner">Share-Code Party</button>
+            </div>
+        </div>
+
+        <div id="voting-screen" class="view hidden">
+            <div id="player-indicator" style="margin-bottom: 1rem; font-weight: bold; color: var(--primary);">Player 1's Turn</div>
+            <div class="card-container" id="card-stack">
+                <!-- Card injected here -->
+            </div>
+            <div class="controls">
+                <button class="btn-icon btn-pass" onclick="handleVote('pass')" title="Not interested">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <button class="btn-icon btn-maybe" onclick="handleVote('maybe')" title="Maybe / If you want">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                </button>
+                <button class="btn-yes" onclick="handleVote('yes')" title="I want to watch this!">
+                    YES!
+                </button>
+            </div>
+        </div>
+
+        <div id="transition-screen" class="view hidden" style="text-align: center;">
+            <h2 id="transition-title">Player 1 Finished!</h2>
+            <p id="transition-desc">Hand the device to Player 2.</p>
+            <button class="btn-yes" style="padding: 0 2rem;" onclick="nextPlayer()" title="Start next turn">Start Player 2 Turn</button>
+            <div id="share-link-container" class="hidden">
+                <p>Or send this link to Player 2:</p>
+                <div class="share-box" id="share-url"></div>
+                <button class="btn-pass" style="width: 100%;" onclick="copyShareLink()" title="Copy link to clipboard">Copy Link</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="match-overlay">
+        <div id="confetti-container"></div>
+        <h1 style="font-size: 3rem; margin: 0; color: var(--success);">MATCH!</h1>
+        <div id="match-card-result" style="margin: 2rem 0;"></div>
+        <button class="btn-yes" style="padding: 0 2rem;" onclick="resetApp()" title="Start over">Pick Another</button>
+    </div>
+
+    <div id="drawer" class="drawer">
+        <div class="drawer-header">
+            <h3>Customize Watchlist</h3>
+            <button class="icon-btn" onclick="toggleDrawer()" title="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="drawer-content">
+            <div style="margin-bottom: 1.5rem; border-bottom: 1px solid #334155; padding-bottom: 1rem;">
+                <h4>Add New Movie</h4>
+                <input type="text" id="new-title" placeholder="Title (e.g. Inception)">
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="text" id="new-year" placeholder="Year">
+                    <input type="text" id="new-genre" placeholder="Genre">
+                </div>
+                <textarea id="new-desc" placeholder="Short description..."></textarea>
+                <button class="btn-yes" style="width: 100%; height: 40px;" onclick="addMovie()" title="Add to list">Add to Watchlist</button>
+            </div>
+            
+            <h4>Current Deck (<span id="deck-count">0</span>)</h4>
+            <div id="deck-list"></div>
+
+            <div style="margin-top: 2rem; display: flex; gap: 0.5rem;">
+                <button class="btn-pass" style="flex: 1; font-size: 0.8rem;" onclick="exportJSON()" title="Download JSON">Export JSON</button>
+                <button class="btn-pass" style="flex: 1; font-size: 0.8rem;" onclick="importJSON()" title="Upload JSON">Import JSON</button>
+                <button class="btn-pass" style="flex: 1; font-size: 0.8rem; background: var(--danger);" onclick="clearDeck()" title="Delete all">Reset Default</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Data & State ---
+        const DEFAULT_DECK = [
+            { id: 1, title: "Dune: Part Two", year: "2024", genre: "Sci-Fi", desc: "Paul Atreides unites with Chani and the Fremen while on a warpath of revenge against the conspirators who destroyed his family." },
+            { id: 2, title: "The Bear", year: "2023", genre: "Drama", desc: "A young chef from the fine dining world returns to Chicago to run his family's sandwich shop." },
+            { id: 3, title: "Poor Things", year: "2023", genre: "Fantasy/Comedy", desc: "The incredible tale about the fantastical evolution of Bella Baxter, a young woman brought back to life by a scientist." },
+            { id: 4, title: "Everything Everywhere All At Once", year: "2022", genre: "Action/Sci-Fi", desc: "A middle-aged Chinese immigrant is swept up in an insane adventure, where she alone can save the world." },
+            { id: 5, title: "Glass Onion", year: "2022", genre: "Mystery", desc: "Famed Southern detective Benoit Blanc travels to Greece for his latest case." },
+            { id: 6, title: "Spider-Man: Across the Spider-Verse", year: "2023", genre: "Animation", desc: "Miles Morales catapults across the Multiverse, where he encounters a team of Spider-People charged with protecting its existence." }
+        ];
+
+        let state = {
+            deck: [],
+            currentIndex: 0,
+            player: 1,
+            votesP1: {}, // { id: 'yes'|'maybe'|'pass' }
+            votesP2: {},
+            mode: 'pass', // 'pass' or 'share'
+            isRemote: false
+        };
+
+        // --- Audio Engine ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playBell() {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + 0.5);
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.5);
+        }
+
+        // --- Core Logic ---
+        function init() {
+            const saved = localStorage.getItem('sw_deck');
+            state.deck = saved ? JSON.parse(saved) : [...DEFAULT_DECK];
+            
+            // Check for share code in URL
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                try {
+                    const decoded = JSON.parse(atob(hash));
+                    state.votesP1 = decoded;
+                    state.player = 2;
+                    state.mode = 'share';
+                    state.isRemote = true;
+                    startVoting('share');
+                } catch (e) {
+                    console.error("Invalid share code");
+                }
+            }
+            
+            renderDeckManager();
+        }
+
+        function startVoting(mode) {
+            state.mode = mode;
+            state.currentIndex = 0;
+            document.getElementById('setup-screen').classList.add('hidden');
+            document.getElementById('voting-screen').classList.remove('hidden');
+            updatePlayerIndicator();
+            renderCard();
+        }
+
+        function handleVote(type) {
+            const movie = state.deck[state.currentIndex];
+            if (state.player === 1) {
+                state.votesP1[movie.id] = type;
+            } else {
+                state.votesP2[movie.id] = type;
+            }
+
+            const card = document.querySelector('.movie-card');
+            card.classList.add(type === 'pass' ? 'exit-left' : 'exit-right');
+
+            setTimeout(() => {
+                state.currentIndex++;
+                if (state.currentIndex >= state.deck.length) {
+                    finishTurn();
+                } else {
+                    renderCard();
+                }
+            }, 300);
+        }
+
+        function finishTurn() {
+            if (state.player === 1) {
+                if (state.mode === 'pass') {
+                    showTransition("Player 1 Finished!", "Hand the device to Player 2.");
+                } else {
+                    const code = btoa(JSON.stringify(state.votesP1));
+                    const url = window.location.origin + window.location.pathname + '#' + code;
+                    document.getElementById('share-url').innerText = url;
+                    document.getElementById('share-link-container').classList.remove('hidden');
+                    showTransition("Link Generated!", "Send this to your partner to vote.");
+                }
+            } else {
+                calculateResults();
+            }
+        }
+
+        function showTransition(title, desc) {
+            document.getElementById('voting-screen').classList.add('hidden');
+            document.getElementById('transition-screen').classList.remove('hidden');
+            document.getElementById('transition-title').innerText = title;
+            document.getElementById('transition-desc').innerText = desc;
+            if (state.mode === 'share' && state.player === 1) {
+                document.querySelector('#transition-screen button').classList.add('hidden');
+            }
+        }
+
+        function nextPlayer() {
+            state.player = 2;
+            state.currentIndex = 0;
+            document.getElementById('transition-screen').classList.add('hidden');
+            document.getElementById('voting-screen').classList.remove('hidden');
+            updatePlayerIndicator();
+            renderCard();
+            playBell();
+        }
+
+        function calculateResults() {
+            const matches = [];
+            const maybes = [];
+
+            state.deck.forEach(m => {
+                const v1 = state.votesP1[m.id];
+                const v2 = state.votesP2[m.id];
+
+                if (v1 === 'yes' && v2 === 'yes') {
+                    matches.push(m);
+                } else if ((v1 === 'yes' || v1 === 'maybe') && (v2 === 'yes' || v2 === 'maybe')) {
+                    if (v1 !== 'pass' && v2 !== 'pass') maybes.push(m);
+                }
+            });
+
+            if (matches.length > 0) {
+                // If multiple matches, we could do a tie-breaker, but let's pick the first or trigger showdown
+                showMatch(matches[0]);
+            } else if (maybes.length > 0) {
+                showMatch(maybes[0], "It's a 'Maybe' Match!");
+            } else {
+                alert("No matches found! Try being less picky.");
+                resetApp();
+            }
+        }
+
+        function showMatch(movie, title = "IT'S A MATCH!") {
+            const overlay = document.getElementById('match-overlay');
+            const resultArea = document.getElementById('match-card-result');
+            overlay.style.display = 'flex';
+            overlay.querySelector('h1').innerText = title;
+            resultArea.innerHTML = `
+                <div class="movie-card" style="transform: none; opacity: 1; max-width: 320px; margin: auto;">
+                    <div class="badge">${movie.genre}</div>
+                    <div class="movie-title">${movie.title}</div>
+                    <div class="movie-meta">${movie.year}</div>
+                    <div class="movie-desc">${movie.desc}</div>
+                </div>
+            `;
+            triggerConfetti();
+            playBell();
+        }
+
+        // --- UI Rendering ---
+        function renderCard() {
+            const movie = state.deck[state.currentIndex];
+            const container = document.getElementById('card-stack');
+            const progress = ((state.currentIndex) / state.deck.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+
+            container.innerHTML = `
+                <div class="movie-card">
+                    <div class="badge">${movie.genre}</div>
+                    <div class="movie-title">${movie.title}</div>
+                    <div class="movie-meta">${movie.year}</div>
+                    <div class="movie-desc">${movie.desc}</div>
+                </div>
+            `;
+        }
+
+        function updatePlayerIndicator() {
+            document.getElementById('player-indicator').innerText = `Player ${state.player}'s Turn (${state.currentIndex + 1}/${state.deck.length})`;
+        }
+
+        function toggleDrawer() {
+            document.getElementById('drawer').classList.toggle('open');
+        }
+
+        function renderDeckManager() {
+            const list = document.getElementById('deck-list');
+            document.getElementById('deck-count').innerText = state.deck.length;
+            list.innerHTML = state.deck.map((m, i) => `
+                <div class="list-item">
+                    <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px;">
+                        <strong>${m.title}</strong> <span style="color: var(--text-muted)">(${m.year})</span>
+                    </div>
+                    <button class="icon-btn" onclick="deleteMovie(${i})" style="color: var(--danger)" title="Delete">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // --- Actions ---
+        function addMovie() {
+            const title = document.getElementById('new-title').value;
+            const year = document.getElementById('new-year').value;
+            const genre = document.getElementById('new-genre').value;
+            const desc = document.getElementById('new-desc').value;
+
+            if (!title) return alert("Title is required");
+
+            state.deck.push({
+                id: Date.now(),
+                title, year, genre, desc
+            });
+
+            saveDeck();
+            renderDeckManager();
+            
+            // Clear inputs
+            ['new-title', 'new-year', 'new-genre', 'new-desc'].forEach(id => document.getElementById(id).value = '');
+        }
+
+        function deleteMovie(index) {
+            state.deck.splice(index, 1);
+            saveDeck();
+            renderDeckManager();
+        }
+
+        function saveDeck() {
+            localStorage.setItem('sw_deck', JSON.stringify(state.deck));
+        }
+
+        function clearDeck() {
+            if (confirm("Reset to default sample deck?")) {
+                state.deck = [...DEFAULT_DECK];
+                saveDeck();
+                renderDeckManager();
+            }
+        }
+
+        function exportJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state.deck));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", "streamwise_deck.json");
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+        }
+
+        function importJSON() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.onchange = e => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.readAsText(file, 'UTF-8');
+                reader.onload = readerEvent => {
+                    try {
+                        const content = JSON.parse(readerEvent.target.result);
+                        state.deck = content;
+                        saveDeck();
+                        renderDeckManager();
+                    } catch (err) {
+                        alert("Invalid JSON file");
+                    }
+                }
+            }
+            input.click();
+        }
+
+        function resetApp() {
+            window.location.hash = '';
+            window.location.reload();
+        }
+
+        function copyShareLink() {
+            const url = document.getElementById('share-url').innerText;
+            navigator.clipboard.writeText(url).then(() => {
+                alert("Link copied to clipboard!");
+            });
+        }
+
+        function triggerConfetti() {
+            const container = document.getElementById('confetti-container');
+            for (let i = 0; i < 50; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.backgroundColor = ['#38bdf8', '#10b981', '#f59e0b', '#ef4444'][Math.floor(Math.random() * 4)];
+                c.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(c);
+            }
+        }
+
+        // Init on load
+        init();
+    </script>
+
+<script>
+  window.__MH_WALK_ITEMS__ = [{"selector": "#mh-hybrid-bar", "title": "Portal & Household Bell Bar", "note": "Jump back to apps.ds.com, open StreamWise, or trigger Web Audio household pings ported from Streamwise-Night-Picker."}, {"selector": "header", "title": "Watch-Party Deck Controls", "note": "Switch between Pass-and-Play or zero-server URL-hash sharing to vote on tonight's pick."}, {"selector": "main", "title": "Card Voting & Tie-Breaker", "note": "Vote Yes / Maybe / Pass on each title to trigger instant matches or a 2-option tie-breaker."}];
+  window.__MH_FEEDBACK_CONTEXT__ = function() {
+    return {
+      app_id: "streamwise-picker",
+      title: "StreamWise Night Picker",
+      source_build: "html-streamwise-night-picker-lite",
+      ai_studio_repo: "https://github.com/good-enough-productions/Streamwise-Night-Picker",
+      mode: 'hybrid_static_zero_cost'
+    };
+  };
+  window.__mhToast = function(msg) {
+    const el = document.getElementById('mh-hybrid-toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window.__mhToastTimer);
+    window.__mhToastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  };
+  
+        window.__mhHybridPing = function(tone) {
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            const ctx = new Ctx();
+            const now = ctx.currentTime;
+            const patterns = {
+              popcorn: [[523.25, 0, 0.12], [659.25, 0.13, 0.18]],
+              five_mins: [[440, 0, 0.1], [554.37, 0.12, 0.1], [659.25, 0.24, 0.14]],
+              pause: [[392, 0, 0.09], [311.13, 0.1, 0.16]],
+              drinks: [[587.33, 0, 0.14], [880, 0.15, 0.22]],
+              play: [[523.25, 0, 0.1], [659.25, 0.1, 0.1], [783.99, 0.2, 0.24]]
+            };
+            (patterns[tone] || patterns.play).forEach(([freq, offset, dur]) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, now + offset);
+              gain.gain.setValueAtTime(0.001, now + offset);
+              gain.gain.exponentialRampToValueAtTime(0.16, now + offset + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + dur);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + offset);
+              osc.stop(now + offset + dur + 0.02);
+            });
+            window.__mhToast && window.__mhToast('🔔 Sent ' + tone.replace('_', ' ') + ' chime');
+          } catch (e) {}
+        };
+        
+</script>
+<script src="templates/feedback-fab.js"></script>
+<script src="templates/review-overlay.js"></script>
+
+</body>
+</html>

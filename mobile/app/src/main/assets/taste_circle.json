@@ -1,0 +1,2990 @@
+{
+  "generatedAt": "2026-11-21T22:02:11.477222",
+  "ownerUsername": "scriptedmind",
+  "members": [
+    {
+      "username": "hbart211",
+      "displayName": "hbart211",
+      "role": "Following · Friend",
+      "source": "following",
+      "active": true,
+      "recentFilmCount": 50,
+      "tasteMatchPct": 88,
+      "overlapCount": 12,
+      "sharedFavorites": [
+        "Atomic Blonde",
+        "One Battle After Another",
+        "Home Alone",
+        "Weapons"
+      ],
+      "recentLoved": [
+        {
+          "title": "Happy Gilmore 2",
+          "year": 2025,
+          "rating": 5.0,
+          "liked": false
+        }
+      ]
+    },
+    {
+      "username": "paulscheer",
+      "displayName": "Paul Scheer",
+      "role": "Following · Unspooled / HDTGM",
+      "source": "following",
+      "active": true,
+      "recentFilmCount": 50,
+      "tasteMatchPct": 84,
+      "overlapCount": 21,
+      "sharedFavorites": [
+        "You've Got Mail",
+        "Once Upon a Time... in Hollywood",
+        "There's Something About Mary",
+        "A Nightmare on Elm Street"
+      ],
+      "recentLoved": [
+        {
+          "title": "SCTV: The Greatest Show You've Never Heard Of",
+          "year": 2026,
+          "rating": 3.5,
+          "liked": true
+        },
+        {
+          "title": "You've Got Mail",
+          "year": 1998,
+          "rating": 4.0,
+          "liked": true
+        },
+        {
+          "title": "Fletch",
+          "year": 1985,
+          "rating": 4.0,
+          "liked": true
+        },
+        {
+          "title": "Once Upon a Time... in Hollywood",
+          "year": 2019,
+          "rating": 4.5,
+          "liked": true
+        },
+        {
+          "title": "Evil Dead II",
+          "year": 1987,
+          "rating": 4.0,
+          "liked": true
+        },
+        {
+          "title": "Hiding Out",
+          "year": 1987,
+          "rating": null,
+          "liked": true
+        },
+        {
+          "title": "There's Something About Mary",
+          "year": 1998,
+          "rating": 4.0,
+          "liked": true
+        },
+        {
+          "title": "A Nightmare on Elm Street",
+          "year": 1984,
+          "rating": 3.0,
+          "liked": true
+        }
+      ]
+    },
+    {
+      "username": "flanaganfilm",
+      "displayName": "Mike Flanagan",
+      "role": "Following · Filmmaker",
+      "source": "following",
+      "active": true,
+      "recentFilmCount": 48,
+      "tasteMatchPct": 82,
+      "overlapCount": 11,
+      "sharedFavorites": [
+        "The Color of Money",
+        "The Big Lebowski",
+        "The Silence of the Lambs",
+        "Project Hail Mary"
+      ],
+      "recentLoved": [
+        {
+          "title": "Wild Horse Nine",
+          "year": 2026,
+          "rating": null,
+          "liked": true
+        },
+        {
+          "title": "Bad Apples",
+          "year": 2025,
+          "rating": null,
+          "liked": true
+        },
+        {
+          "title": "The History of Concrete",
+          "year": 2026,
+          "rating": null,
+          "liked": true
+        },
+        {
+          "title": "Tinsman Road",
+          "year": 2025,
+          "rating": null,
+          "liked": true
+        },
+        {
+          "title": "You Can See Everything",
+          "year": 2026,
+          "rating": null,
+          "liked": true
+        },
+        {
+          "title": "The Color of Money",
+          "year": 1986,
+          "rating": null,
+          "liked": true
+        },
+        {
+          "title": "River",
+          "year": 2026,
+          "rating": null,
+          "liked": true
+        },
+        {
+          "title": "The Weight",
+          "year": 2026,
+          "rating": null,
+          "liked": true
+        }
+      ]
+    },
+    {
+      "username": "davidlsims",
+      "displayName": "David Sims",
+      "role": "Podcast Host · Blank Check",
+      "source": "suggested_host",
+      "active": true,
+      "recentFilmCount": 48,
+      "tasteMatchPct": 82,
+      "overlapCount": 8,
+      "sharedFavorites": [
+        "Hugo",
+        "The Terminator",
+        "Michael",
+        "The Wolf of Wall Street"
+      ],
+      "recentLoved": [
+        {
+          "title": "Hugo",
+          "year": 2011,
+          "rating": 4.0,
+          "liked": true
+        },
+        {
+          "title": "Behemoth!",
+          "year": 2026,
+          "rating": 4.0,
+          "liked": false
+        },
+        {
+          "title": "The Rivals of Amziah King",
+          "year": 2025,
+          "rating": 4.0,
+          "liked": false
+        },
+        {
+          "title": "The Terminator",
+          "year": 1984,
+          "rating": 5.0,
+          "liked": true
+        },
+        {
+          "title": "Club Kid",
+          "year": 2026,
+          "rating": 4.5,
+          "liked": false
+        },
+        {
+          "title": "Lady and the Tramp",
+          "year": 1955,
+          "rating": 4.0,
+          "liked": false
+        },
+        {
+          "title": "The Wolf of Wall Street",
+          "year": 2013,
+          "rating": 5.0,
+          "liked": false
+        },
+        {
+          "title": "Poetry",
+          "year": 2010,
+          "rating": 4.5,
+          "liked": false
+        }
+      ]
+    },
+    {
+      "username": "seanfennessey",
+      "displayName": "Sean Fennessey",
+      "role": "Following · The Big Picture",
+      "source": "following",
+      "active": true,
+      "recentFilmCount": 49,
+      "tasteMatchPct": 80,
+      "overlapCount": 3,
+      "sharedFavorites": [
+        "Space Jam",
+        "Once Upon a Time... in Hollywood",
+        "Air Force One"
+      ],
+      "recentLoved": [
+        {
+          "title": "Mouse",
+          "year": 2026,
+          "rating": null,
+          "liked": true
+        },
+        {
+          "title": "Paper Tiger",
+          "year": 2026,
+          "rating": null,
+          "liked": true
+        },
+        {
+          "title": "The Further Mis-Adventures of Cliff Booth",
+          "year": 2026,
+          "rating": null,
+          "liked": true
+        },
+        {
+          "title": "Fjord",
+          "year": 2026,
+          "rating": 4.0,
+          "liked": true
+        },
+        {
+          "title": "Once Upon a Time... in Hollywood",
+          "year": 2019,
+          "rating": 5.0,
+          "liked": true
+        },
+        {
+          "title": "Dune: Part Two",
+          "year": 2024,
+          "rating": 4.5,
+          "liked": true
+        },
+        {
+          "title": "Everytime",
+          "year": 2026,
+          "rating": null,
+          "liked": true
+        },
+        {
+          "title": "La Bola Negra",
+          "year": 2026,
+          "rating": null,
+          "liked": true
+        }
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "key": "onceuponatimeinhollywood",
+      "title": "Once Upon a Time... in Hollywood",
+      "year": 2019,
+      "tmdbId": 466272,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/3/9/7/8/5/9/397859-once-upon-a-time-in-hollywood-0-600-0-900-crop.jpg?v=f3e8612854",
+      "watchedByMe": true,
+      "supporterCount": 2,
+      "avgRating": 4.8,
+      "weightedScore": 155.6,
+      "latestDate": "2026-11-11",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 4.5,
+          "liked": true,
+          "tasteMatchPct": 84
+        },
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": 5.0,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "youcanseeeverything",
+      "title": "You Can See Everything",
+      "year": 2026,
+      "tmdbId": 1765072,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/6/2/9/4/4/3/1629443-you-can-see-everything-0-600-0-900-crop.jpg?v=84f6724d74",
+      "watchedByMe": false,
+      "supporterCount": 2,
+      "avgRating": 4.5,
+      "weightedScore": 145.3,
+      "latestDate": "2026-11-11",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 4.5,
+          "liked": true,
+          "tasteMatchPct": 84
+        },
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "clubkid",
+      "title": "Club Kid",
+      "year": 2026,
+      "tmdbId": 1585239,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/4/5/6/2/4/2/1456242-club-kid-0-600-0-900-crop.jpg?v=b2d52aad9d",
+      "watchedByMe": false,
+      "supporterCount": 2,
+      "avgRating": 4.5,
+      "weightedScore": 141.8,
+      "latestDate": "2026-11-14",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 80
+        },
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.5,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "wildhorsenine",
+      "title": "Wild Horse Nine",
+      "year": 2026,
+      "tmdbId": 891621,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/8/0/2/6/3/2/802632-wild-horse-nine-0-600-0-900-crop.jpg?v=eade7a541c",
+      "watchedByMe": false,
+      "supporterCount": 2,
+      "avgRating": null,
+      "weightedScore": 137.7,
+      "latestDate": "2026-11-17",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        },
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "obsession",
+      "title": "Obsession",
+      "year": 2025,
+      "tmdbId": 1339713,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/2/3/4/4/7/2/1234472-obsession-2025-2-0-600-0-900-crop.jpg?v=cff6fc00b6",
+      "watchedByMe": true,
+      "supporterCount": 2,
+      "avgRating": 4.0,
+      "weightedScore": 136.9,
+      "latestDate": "2026-08-12",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 4.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        },
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "backrooms",
+      "title": "Backrooms",
+      "year": 2026,
+      "tmdbId": 1083381,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/9/7/6/4/1/9/976419-backrooms-2026-0-600-0-900-crop.jpg?v=f7a99e3fc8",
+      "watchedByMe": true,
+      "supporterCount": 2,
+      "avgRating": 3.5,
+      "weightedScore": 128.5,
+      "latestDate": "2026-08-04",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 3.5,
+          "liked": true,
+          "tasteMatchPct": 84
+        },
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "thefurthermisadventuresofcliffbooth",
+      "title": "The Further Mis-Adventures of Cliff Booth",
+      "year": 2026,
+      "tmdbId": 1457866,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/3/3/4/3/3/9/1334339-the-further-mis-adventures-of-cliff-booth-0-600-0-900-crop.jpg?v=60142816e0",
+      "watchedByMe": false,
+      "supporterCount": 2,
+      "avgRating": 3.5,
+      "weightedScore": 125.4,
+      "latestDate": "2026-11-18",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 80
+        },
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 3.5,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "happygilmore2",
+      "title": "Happy Gilmore 2",
+      "year": 2025,
+      "tmdbId": 1263256,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/1/4/7/3/7/1/1147371-happy-gilmore-2-0-600-0-900-crop.jpg?v=43c978d784",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 5.0,
+      "weightedScore": 88.0,
+      "latestDate": "2025-07-27",
+      "supporters": [
+        {
+          "username": "hbart211",
+          "displayName": "hbart211",
+          "rating": 5.0,
+          "liked": false,
+          "tasteMatchPct": 88
+        }
+      ]
+    },
+    {
+      "key": "runningscared",
+      "title": "Running Scared",
+      "year": 1986,
+      "tmdbId": 15698,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/4/2/1/7/2/42172-running-scared-0-600-0-900-crop.jpg?v=1c703586d1",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 5.0,
+      "weightedScore": 84.0,
+      "latestDate": "2026-08-18",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 5.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "groundhogday",
+      "title": "Groundhog Day",
+      "year": 1993,
+      "tmdbId": 137,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/1/9/1/4/51914-groundhog-day-0-600-0-900-crop.jpg?v=9361c0080d",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 5.0,
+      "weightedScore": 84.0,
+      "latestDate": "2026-09-06",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 5.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "pointbreak",
+      "title": "Point Break",
+      "year": 1991,
+      "tmdbId": 1089,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/1/1/5/7/51157-point-break-0-600-0-900-crop.jpg?v=3cd33a67b2",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 5.0,
+      "weightedScore": 84.0,
+      "latestDate": "2026-10-03",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 5.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "brazil",
+      "title": "Brazil",
+      "year": 1985,
+      "tmdbId": 68,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/1/9/8/1/51981-brazil-0-600-0-900-crop.jpg?v=cc28feee48",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 5.0,
+      "weightedScore": 82.0,
+      "latestDate": "2026-10-16",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 5.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "beautyandthebeast",
+      "title": "Beauty and the Beast",
+      "year": 1991,
+      "tmdbId": 10020,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/qw/zu/zk/ky/iLe8yMOF5we6lvYbKLHzho7ATQk-0-600-0-900-crop.jpg?v=c4c6ebbfa3",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 5.0,
+      "weightedScore": 82.0,
+      "latestDate": "2026-10-22",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 5.0,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "atriptothemoon",
+      "title": "A Trip to the Moon",
+      "year": 1902,
+      "tmdbId": 775,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/1/3/7/7/51377-a-trip-to-the-moon-0-600-0-900-crop.jpg?v=e82c2a36f3",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 5.0,
+      "weightedScore": 82.0,
+      "latestDate": "2026-10-29",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 5.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "gangsofnewyork",
+      "title": "Gangs of New York",
+      "year": 2002,
+      "tmdbId": 3131,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/4/9/8/4/6/49846-gangs-of-new-york-0-600-0-900-crop.jpg?v=5c4435acc6",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 5.0,
+      "weightedScore": 82.0,
+      "latestDate": "2026-11-01",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 5.0,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "baddayatblackrock",
+      "title": "Bad Day at Black Rock",
+      "year": 1954,
+      "tmdbId": 14554,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/q9/uc/ni/3t/ugKmQAQrjcFcxNq6DsxRPnIOXn8-0-600-0-900-crop.jpg?v=998fff50a0",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 5.0,
+      "weightedScore": 82.0,
+      "latestDate": "2026-11-07",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 5.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "thewolfofwallstreet",
+      "title": "The Wolf of Wall Street",
+      "year": 2013,
+      "tmdbId": 106646,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/8/6/1/1/4/86114-the-wolf-of-wall-street-0-600-0-900-crop.jpg?v=a2b958b6f1",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 5.0,
+      "weightedScore": 82.0,
+      "latestDate": "2026-11-10",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 5.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "theterminator",
+      "title": "The Terminator",
+      "year": 1984,
+      "tmdbId": 218,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/g2/2g/f0/6b/the-terminator-original-0-600-0-900-crop.jpg?v=677a47d94a",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 5.0,
+      "weightedScore": 82.0,
+      "latestDate": "2026-11-15",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 5.0,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "bringingoutthedead",
+      "title": "Bringing Out the Dead",
+      "year": 1999,
+      "tmdbId": 8649,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/4/7/6/6/4/47664-bringing-out-the-dead-0-600-0-900-crop.jpg?v=ede0e97e64",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 4.5,
+      "weightedScore": 73.8,
+      "latestDate": "2026-11-03",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.5,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "artificial",
+      "title": "Artificial",
+      "year": 2026,
+      "tmdbId": 1492198,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/3/6/8/6/7/2/1368672-artificial-2026-0-600-0-900-crop.jpg?v=dcf7eb1991",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.5,
+      "weightedScore": 73.8,
+      "latestDate": "2026-11-04",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.5,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "oasis",
+      "title": "Oasis",
+      "year": 2002,
+      "tmdbId": 26955,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/3/4/9/0/6/34906-oasis-0-600-0-900-crop.jpg?v=2176fcbd04",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.5,
+      "weightedScore": 73.8,
+      "latestDate": "2026-11-05",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.5,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "poetry",
+      "title": "Poetry",
+      "year": 2010,
+      "tmdbId": 47909,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/7/5/2/4/17524-poetry-0-600-0-900-crop.jpg?v=3dcf186b9f",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.5,
+      "weightedScore": 73.8,
+      "latestDate": "2026-11-09",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.5,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "weownthenight",
+      "title": "We Own the Night",
+      "year": 2007,
+      "tmdbId": 2001,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/0/6/1/1/50611-we-own-the-night-0-600-0-900-crop.jpg?v=b730593e9e",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.5,
+      "weightedScore": 72.0,
+      "latestDate": "2026-11-02",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": 4.5,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "duneparttwo",
+      "title": "Dune: Part Two",
+      "year": 2024,
+      "tmdbId": 693134,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/6/1/7/4/4/3/617443-dune-part-two-0-600-0-900-crop.jpg?v=cc533700f8",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.5,
+      "weightedScore": 72.0,
+      "latestDate": "2026-11-10",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": 4.5,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "castaway",
+      "title": "Cast Away",
+      "year": 2000,
+      "tmdbId": 8358,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/ze/6e/v4/6d/w515BrZvczKIxbHurG6HIiYYrba-0-600-0-900-crop.jpg?v=a219b513ea",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 71.4,
+      "latestDate": "2026-08-03",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "theheat",
+      "title": "The Heat",
+      "year": 2013,
+      "tmdbId": 136795,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/0/4/9/9/8/104998-the-heat-0-600-0-900-crop.jpg?v=a97f42f92c",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 71.4,
+      "latestDate": "2026-08-06",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "fastfive",
+      "title": "Fast Five",
+      "year": 2011,
+      "tmdbId": 51497,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/xr/1t/wx/2n/cA81CI8odKv5KHRUUzJbj83yN7c-0-600-0-900-crop.jpg?v=0d8a25a11f",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 71.4,
+      "latestDate": "2026-08-29",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "thewitch",
+      "title": "The Witch",
+      "year": 2015,
+      "tmdbId": 310131,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/y2/i8/9s/h1/tNr2KYytArZNSh0K8PUcHU3JnX4-0-600-0-900-crop.jpg?v=45f739a242",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 71.4,
+      "latestDate": "2026-09-02",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "batman",
+      "title": "Batman",
+      "year": 1989,
+      "tmdbId": 268,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/1/7/8/8/51788-batman-0-600-0-900-crop.jpg?v=368ed6db7a",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 71.4,
+      "latestDate": "2026-09-19",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "residentevil",
+      "title": "Resident Evil",
+      "year": 2026,
+      "tmdbId": 1423191,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/3/0/2/7/1/7/1302717-untitled-resident-evil-reboot-0-600-0-900-crop.jpg?v=a688bf1bc7",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 71.4,
+      "latestDate": "2026-09-19",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "happybirthdaytome",
+      "title": "Happy Birthday to Me",
+      "year": 1981,
+      "tmdbId": 37936,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/2/6/5/8/5/26585-happy-birthday-to-me-0-600-0-900-crop.jpg?v=cc33876856",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 71.4,
+      "latestDate": "2026-09-21",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "stopthattrain",
+      "title": "Stop! That! Train!",
+      "year": 2026,
+      "tmdbId": 1541560,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/4/1/6/3/1/3/1416313-stop-that-train-0-600-0-900-crop.jpg?v=8423afafd4",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 71.4,
+      "latestDate": "2026-09-25",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "marypoppins",
+      "title": "Mary Poppins",
+      "year": 1964,
+      "tmdbId": 433,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/u3/4q/88/zi/ei8hhYCMfURfPOXKBnyl61be2iV-0-600-0-900-crop.jpg?v=64a5b86293",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 71.4,
+      "latestDate": "2026-10-09",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "seedofchucky",
+      "title": "Seed of Chucky",
+      "year": 2004,
+      "tmdbId": 11249,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/4/5/4/6/2/45462-seed-of-chucky-0-600-0-900-crop.jpg?v=696b64f367",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 71.4,
+      "latestDate": "2026-10-27",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "hidingout",
+      "title": "Hiding Out",
+      "year": 1987,
+      "tmdbId": 26156,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/3/5/5/3/8/35538-hiding-out-0-600-0-900-crop.jpg?v=13c023000b",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 71.4,
+      "latestDate": "2026-10-30",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "bugonia",
+      "title": "Bugonia",
+      "year": 2025,
+      "tmdbId": 701387,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/6/2/5/4/0/0/625400-bugonia-0-600-0-900-crop.jpg?v=4c6649150e",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2025-12-04",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "madameweb",
+      "title": "Madame Web",
+      "year": 2024,
+      "tmdbId": 634492,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/6/0/6/9/7/560697-madame-web-0-600-0-900-crop.jpg?v=305a4aead1",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2025-12-05",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "waitingforguffman",
+      "title": "Waiting for Guffman",
+      "year": 1996,
+      "tmdbId": 16448,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/4/1/5/4/4/41544-waiting-for-guffman-0-600-0-900-crop.jpg?v=c79044885e",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2025-12-21",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "theshawshankredemption",
+      "title": "The Shawshank Redemption",
+      "year": 1994,
+      "tmdbId": 278,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/7l/hn/46/uz/zGINvGjdlO6TJRu9wESQvWlOKVT-0-600-0-900-crop.jpg?v=8736d1c395",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-01-01",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "megadoc",
+      "title": "Megadoc",
+      "year": 2025,
+      "tmdbId": 1290369,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/1/7/3/4/7/4/1173474-megadoc-0-600-0-900-crop.jpg?v=8318dc16a0",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-01-02",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "lurker",
+      "title": "Lurker",
+      "year": 2025,
+      "tmdbId": 1264573,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/1/4/8/8/5/8/1148858-lurker-2025-0-600-0-900-crop.jpg?v=0b2a289e78",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-01-17",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "sentimentalvalue",
+      "title": "Sentimental Value",
+      "year": 2025,
+      "tmdbId": 1124566,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/0/1/3/3/5/7/1013357-sentimental-value-2025-0-600-0-900-crop.jpg?v=e89e64a309",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-01-24",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "bluemoon",
+      "title": "Blue Moon",
+      "year": 2025,
+      "tmdbId": 1299655,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/1/8/1/4/6/3/1181463-blue-moon-2025-0-600-0-900-crop.jpg?v=e7b58cae0d",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-01-26",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "nootherchoice",
+      "title": "No Other Choice",
+      "year": 2025,
+      "tmdbId": 639988,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/6/5/9/5/2/565952-no-other-choice-2025-0-600-0-900-crop.jpg?v=87ef42b9f5",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-01-31",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "theplague",
+      "title": "The Plague",
+      "year": 2025,
+      "tmdbId": 1370814,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/2/5/7/8/3/0/1257830-the-plague-2025-0-600-0-900-crop.jpg?v=005eebc50c",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-02-16",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "nirvannathebandtheshowthemovie",
+      "title": "Nirvanna the Band the Show the Movie",
+      "year": 2025,
+      "tmdbId": 1154538,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/0/4/1/0/1/2/1041012-nirvanna-the-band-the-show-the-movie-0-600-0-900-crop.jpg?v=4d80f82f8a",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-02-23",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "sendhelp",
+      "title": "Send Help",
+      "year": 2026,
+      "tmdbId": 1198994,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/0/8/4/1/1/7/1084117-send-help-0-600-0-900-crop.jpg?v=9d8917c355",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-03-29",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "undertone",
+      "title": "undertone",
+      "year": 2025,
+      "tmdbId": 1480387,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/3/5/7/4/0/8/1357408-undertone-2025-1-0-600-0-900-crop.jpg?v=fc416b1596",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-04-13",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "howtomakeakilling",
+      "title": "How to Make a Killing",
+      "year": 2026,
+      "tmdbId": 467905,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/3/9/9/5/0/4/399504-how-to-make-a-killing-2026-0-600-0-900-crop.jpg?v=be2948f44a",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-04-19",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "exit8",
+      "title": "Exit 8",
+      "year": 2025,
+      "tmdbId": 1408208,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/2/9/0/7/1/8/1290718-exit-8-0-600-0-900-crop.jpg?v=583d86664f",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-05-09",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "fieldofdreams",
+      "title": "Field of Dreams",
+      "year": 1989,
+      "tmdbId": 2323,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/sk/d9/0x/hm/uYpaC4TFH7sDtvfK8ANlWMKhmHv-0-600-0-900-crop.jpg?v=7ceb841fe2",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-05-09",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "thehustler",
+      "title": "The Hustler",
+      "year": 1961,
+      "tmdbId": 990,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/1/1/7/9/51179-the-hustler-0-600-0-900-crop.jpg?v=d989cf6c7a",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-05-16",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "thesecretagent",
+      "title": "The Secret Agent",
+      "year": 2025,
+      "tmdbId": 1220564,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/1/0/4/3/4/8/1104348-the-secret-agent-2025-0-600-0-900-crop.jpg?v=3bcd2a3e02",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-05-25",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "thedayofthejackal",
+      "title": "The Day of the Jackal",
+      "year": 1973,
+      "tmdbId": 4909,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/4/9/0/8/4/49084-the-day-of-the-jackal-0-600-0-900-crop.jpg?v=0c263f8ddc",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-06-06",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "montypythonandtheholygrail",
+      "title": "Monty Python and the Holy Grail",
+      "year": 1975,
+      "tmdbId": 762,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/1/3/9/0/51390-monty-python-and-the-holy-grail-0-600-0-900-crop.jpg?v=a294ae5def",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-06-07",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "carlitosway",
+      "title": "Carlito's Way",
+      "year": 1993,
+      "tmdbId": 6075,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/4/8/4/7/3/48473-carlito-s-way-0-600-0-900-crop.jpg?v=62c2c5eb07",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-06-13",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "projecthailmary",
+      "title": "Project Hail Mary",
+      "year": 2026,
+      "tmdbId": 687163,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/6/1/1/2/8/8/611288-project-hail-mary-0-600-0-900-crop.jpg?v=ac31b6ec03",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-06-14",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "thenatural",
+      "title": "The Natural",
+      "year": 1984,
+      "tmdbId": 11393,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/xa/u0/s6/45/f1iPiQoYbQ40XsJHPyMIiBmSrDB-0-600-0-900-crop.jpg?v=5422450fdd",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-06-25",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "thesilenceofthelambs",
+      "title": "The Silence of the Lambs",
+      "year": 1991,
+      "tmdbId": 274,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/1/7/8/2/51782-the-silence-of-the-lambs-0-600-0-900-crop.jpg?v=18d88bdff4",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-07-02",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "thesheepdetectives",
+      "title": "The Sheep Detectives",
+      "year": 2026,
+      "tmdbId": 1301421,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/1/8/3/1/3/5/1183135-the-sheep-detectives-0-600-0-900-crop.jpg?v=c7b622176e",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-07-03",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "theboxer",
+      "title": "The Boxer",
+      "year": 1997,
+      "tmdbId": 16992,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/4/1/2/8/0/41280-the-boxer-0-600-0-900-crop.jpg?v=4174c7bc9e",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-07-19",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "theodyssey",
+      "title": "The Odyssey",
+      "year": 2026,
+      "tmdbId": 1368337,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/2/5/5/3/9/4/1255394-the-odyssey-2026-0-600-0-900-crop.jpg?v=1eed046d0c",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-07-28",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "leviticus",
+      "title": "Leviticus",
+      "year": 2026,
+      "tmdbId": 1564614,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/4/3/7/6/2/2/1437622-leviticus-2026-0-600-0-900-crop.jpg?v=87cb79b6d2",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-08-03",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "thebiglebowski",
+      "title": "The Big Lebowski",
+      "year": 1998,
+      "tmdbId": 115,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/1/9/3/5/51935-the-big-lebowski-0-600-0-900-crop.jpg?v=5cd64defcf",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-08-11",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "jackassbestandlast",
+      "title": "Jackass: Best and Last",
+      "year": 2026,
+      "tmdbId": 1612018,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/4/8/1/8/5/1/1481851-jackass-best-and-last-0-600-0-900-crop.jpg?v=42485392b4",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-08-19",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "buffetinfinity",
+      "title": "Buffet Infinity",
+      "year": 2025,
+      "tmdbId": 1495041,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/3/7/1/3/2/8/1371328-buffet-infinity-0-600-0-900-crop.jpg?v=18889a6c7c",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-08-27",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "deathofthepastorswife",
+      "title": "Death of the Pastor's Wife",
+      "year": 2026,
+      "tmdbId": null,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/6/2/1/8/5/9/1621859-death-of-the-pastors-wife-2026-0-600-0-900-crop.jpg?v=ddbf2ff008",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-08-30",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "highest2lowest",
+      "title": "Highest 2 Lowest",
+      "year": 2025,
+      "tmdbId": 1242434,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/1/2/5/0/3/1/1125031-highest-2-lowest-0-600-0-900-crop.jpg?v=4bac6efe11",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-09-12",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "saynothing",
+      "title": "Say Nothing",
+      "year": 2024,
+      "tmdbId": null,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/2/7/3/5/4/6/1273546-say-nothing-2024-0-600-0-900-crop.jpg?v=47f26d701c",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-09-16",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "everyoneislyingtoyouformoney",
+      "title": "Everyone Is Lying to You for Money",
+      "year": 2025,
+      "tmdbId": 1472844,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/3/4/9/9/3/8/1349938-everyone-is-lying-to-you-for-money-0-600-0-900-crop.jpg?v=13ae50a3de",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-10-10",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "spidermanbrandnewday",
+      "title": "Spider-Man: Brand New Day",
+      "year": 2026,
+      "tmdbId": 969681,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/8/7/2/8/7/1/872871-spider-man-brand-new-day-0-600-0-900-crop.jpg?v=ebe6beb4fc",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-10-18",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "clayface",
+      "title": "Clayface",
+      "year": 2026,
+      "tmdbId": 1400940,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/2/8/4/6/3/6/1284636-clayface-0-600-0-900-crop.jpg?v=eb305849d5",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-10-18",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "colony",
+      "title": "Colony",
+      "year": 2026,
+      "tmdbId": 1375646,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/2/6/2/1/7/0/1262170-colony-2026-0-600-0-900-crop.jpg?v=cdc4b4bf4b",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-10-21",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "river",
+      "title": "River",
+      "year": 2026,
+      "tmdbId": 1520592,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/3/9/6/5/6/1/1396561-river-2026-1-0-600-0-900-crop.jpg?v=ed8ed52d24",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-10-22",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "theweight",
+      "title": "The Weight",
+      "year": 2026,
+      "tmdbId": 1433583,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/5c/wi/1f/au/weight-0-600-0-900-crop.jpg?v=558a8cef6a",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-10-23",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "thecolorofmoney",
+      "title": "The Color of Money",
+      "year": 1986,
+      "tmdbId": 11873,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/4/4/9/3/0/44930-the-color-of-money-0-600-0-900-crop.jpg?v=e9d86f8587",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-11-01",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "thehistoryofconcrete",
+      "title": "The History of Concrete",
+      "year": 2026,
+      "tmdbId": 1596296,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/4/6/4/8/3/5/1464835-the-history-of-concrete-0-600-0-900-crop.jpg?v=a9805b24e4",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-11-12",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "tinsmanroad",
+      "title": "Tinsman Road",
+      "year": 2025,
+      "tmdbId": 752880,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/6/7/3/5/9/3/673593-tinsman-road-0-600-0-900-crop.jpg?v=d426fa57e0",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-11-14",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "badapples",
+      "title": "Bad Apples",
+      "year": 2025,
+      "tmdbId": 1198654,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/0/8/3/3/3/1/1083331-bad-apples-2025-0-600-0-900-crop.jpg?v=046d341280",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 69.7,
+      "latestDate": "2026-11-15",
+      "supporters": [
+        {
+          "username": "flanaganfilm",
+          "displayName": "Mike Flanagan",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "creaturefromtheblacklagoon",
+      "title": "Creature from the Black Lagoon",
+      "year": 1954,
+      "tmdbId": 10973,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/dw/3f/dq/c6/hQ3k0gAh2Hv2uqrMff0gqxZDJKy-0-600-0-900-crop.jpg?v=4b95b672a1",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 68.0,
+      "latestDate": "2026-10-30",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "papertrail",
+      "title": "Paper Trail",
+      "year": 2026,
+      "tmdbId": 1598822,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/4/6/7/1/2/6/1467126-paper-trail-2026-0-600-0-900-crop.jpg?v=f6f1505529",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 68.0,
+      "latestDate": "2026-10-30",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "thelastwinter",
+      "title": "The Last Winter",
+      "year": 2006,
+      "tmdbId": 15667,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/4/2/2/0/1/42201-the-last-winter-0-600-0-900-crop.jpg?v=003fb792e5",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 68.0,
+      "latestDate": "2026-10-31",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "hairraisinghare",
+      "title": "Hair-Raising Hare",
+      "year": 1946,
+      "tmdbId": 134103,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/0/3/4/1/5/103415-hair-raising-hare-0-600-0-900-crop.jpg?v=3ecd064c14",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 68.0,
+      "latestDate": "2026-10-31",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "shingodzilla",
+      "title": "Shin Godzilla",
+      "year": 2016,
+      "tmdbId": 315011,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/8g/5p/p4/6b/8YWirGQidtZeSEmhqvQM5FrI6N1-0-600-0-900-crop.jpg?v=10e3695a0f",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 68.0,
+      "latestDate": "2026-11-06",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "godzilla",
+      "title": "Godzilla",
+      "year": 1954,
+      "tmdbId": 1678,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/0/8/6/6/50866-godzilla-0-600-0-900-crop.jpg?v=2b549c08f0",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 68.0,
+      "latestDate": "2026-11-08",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "everytime",
+      "title": "Everytime",
+      "year": 2026,
+      "tmdbId": 1655419,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/5/1/8/9/4/7/1518947-everytime-0-600-0-900-crop.jpg?v=5980567fe9",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 68.0,
+      "latestDate": "2026-11-09",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "labolanegra",
+      "title": "La Bola Negra",
+      "year": 2026,
+      "tmdbId": 1422041,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/3/0/2/0/3/0/1302030-la-bola-negra-0-600-0-900-crop.jpg?v=d8dd544a16",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 68.0,
+      "latestDate": "2026-11-09",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "papertiger",
+      "title": "Paper Tiger",
+      "year": 2026,
+      "tmdbId": 1381273,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/2/6/7/0/5/0/1267050-paper-tiger-2026-0-600-0-900-crop.jpg?v=f384179489",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 68.0,
+      "latestDate": "2026-11-18",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "mouse",
+      "title": "Mouse",
+      "year": 2026,
+      "tmdbId": 1241052,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/1/2/4/2/8/8/1124288-mouse-2026-0-600-0-900-crop.jpg?v=cdf75b6edd",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": null,
+      "weightedScore": 68.0,
+      "latestDate": "2026-11-20",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": null,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "thelegendofbilliejean",
+      "title": "The Legend of Billie Jean",
+      "year": 1985,
+      "tmdbId": 15982,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/y9/cz/yv/vd/x2u2YtbJ9XySs3MdaIly8Gfp66-0-600-0-900-crop.jpg?v=9bedf2663f",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 67.2,
+      "latestDate": "2026-08-01",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 4.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "theprincessbride",
+      "title": "The Princess Bride",
+      "year": 1987,
+      "tmdbId": 2493,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/hk/2u/bd/9p/gpxjoE0yvRwIhFEJgNArtKtaN7S-0-600-0-900-crop.jpg?v=544eada136",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 67.2,
+      "latestDate": "2026-08-07",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 4.0,
+          "liked": false,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "meettheparents",
+      "title": "Meet the Parents",
+      "year": 2000,
+      "tmdbId": 1597,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/0/9/3/7/50937-meet-the-parents-0-600-0-900-crop.jpg?v=238ab9236a",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 67.2,
+      "latestDate": "2026-08-14",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 4.0,
+          "liked": false,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "aleagueoftheirown",
+      "title": "A League of Their Own",
+      "year": 1992,
+      "tmdbId": 11287,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/4/5/4/4/4/45444-a-league-of-their-own-0-600-0-900-crop.jpg?v=a34b68d101",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 67.2,
+      "latestDate": "2026-08-21",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 4.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "spiritedaway",
+      "title": "Spirited Away",
+      "year": 2001,
+      "tmdbId": 129,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/1/9/2/1/51921-spirited-away-0-600-0-900-crop.jpg?v=a3ad463c55",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 67.2,
+      "latestDate": "2026-08-22",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 4.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "martysupreme",
+      "title": "Marty Supreme",
+      "year": 2025,
+      "tmdbId": 1317288,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/1/9/7/4/9/9/1197499-marty-supreme-0-600-0-900-crop.jpg?v=b14a26bb43",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 67.2,
+      "latestDate": "2026-08-22",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 4.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "casualfridays",
+      "title": "Casual Fridays",
+      "year": 2005,
+      "tmdbId": 196309,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/4/1/0/2/5/141025-casual-fridays-0-600-0-900-crop.jpg?v=15755cced2",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 67.2,
+      "latestDate": "2026-09-19",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 4.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "theressomethingaboutmary",
+      "title": "There's Something About Mary",
+      "year": 1998,
+      "tmdbId": 544,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/1/5/7/3/51573-theres-something-about-mary-0-600-0-900-crop.jpg?v=9ed4411461",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 67.2,
+      "latestDate": "2026-10-29",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 4.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "evildeadii",
+      "title": "Evil Dead II",
+      "year": 1987,
+      "tmdbId": 765,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/p9/tg/s4/ca/dxbIRmIo0rN5R6WGvxnJuUJPh3t-0-600-0-900-crop.jpg?v=12b2d3f8b3",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 67.2,
+      "latestDate": "2026-11-08",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 4.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "fletch",
+      "title": "Fletch",
+      "year": 1985,
+      "tmdbId": 9749,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/4/6/8/5/9/46859-fletch-0-600-0-900-crop.jpg?v=893bc6ef89",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 67.2,
+      "latestDate": "2026-11-13",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 4.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "youvegotmail",
+      "title": "You've Got Mail",
+      "year": 1998,
+      "tmdbId": 9489,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/4/7/1/0/9/47109-you-ve-got-mail-0-600-0-900-crop.jpg?v=4a6ca4dba1",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 67.2,
+      "latestDate": "2026-11-15",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 4.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "nodirectionhomebobdylan",
+      "title": "No Direction Home: Bob Dylan",
+      "year": 2005,
+      "tmdbId": 19082,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/3/9/8/7/9/39879-bob-dylan-no-direction-home-0-600-0-900-crop.jpg?v=884438ce96",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 65.6,
+      "latestDate": "2026-10-15",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "rollingthunderrevueabobdylanstorybymartinscorsese",
+      "title": "Rolling Thunder Revue: A Bob Dylan Story by Martin Scorsese",
+      "year": 2019,
+      "tmdbId": 574638,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/0/2/6/5/7/502657-rolling-thunder-revue-a-bob-dylan-story-by-martin-scorses-0-600-0-900-crop.jpg?v=b1d5bd1e7e",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 65.6,
+      "latestDate": "2026-10-17",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "peppermintcandy",
+      "title": "Peppermint Candy",
+      "year": 1999,
+      "tmdbId": 41245,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/2/3/7/7/2/23772-peppermint-candy-0-600-0-900-crop.jpg?v=90a62890d3",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 65.6,
+      "latestDate": "2026-10-18",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "minotaur",
+      "title": "Minotaur",
+      "year": 2026,
+      "tmdbId": 848700,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/7/6/3/3/3/9/763339-minotaur-2026-0-600-0-900-crop.jpg?v=e55e5e7945",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 65.6,
+      "latestDate": "2026-10-21",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "thering",
+      "title": "The Ring",
+      "year": 2002,
+      "tmdbId": 565,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/fi/eb/jh/ni/the-ring-0-600-0-900-crop.jpg?v=e9d1f52d16",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 65.6,
+      "latestDate": "2026-10-24",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "theaviator",
+      "title": "The Aviator",
+      "year": 2004,
+      "tmdbId": 2567,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/3e/ft/n3/pz/y7TLJzyaz5ILCPqqvoJoVK0zfD3-0-600-0-900-crop.jpg?v=7d8d7fc76e",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 65.6,
+      "latestDate": "2026-10-25",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "lagradiva",
+      "title": "La Gradiva",
+      "year": 2026,
+      "tmdbId": 1154730,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/0/4/1/1/3/9/1041139-la-gradiva-0-600-0-900-crop.jpg?v=c4e64935fa",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 65.6,
+      "latestDate": "2026-10-27",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "apoet",
+      "title": "A Poet",
+      "year": 2025,
+      "tmdbId": 1465563,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/3/4/2/5/6/7/1342567-a-poet-0-600-0-900-crop.jpg?v=de6a605b46",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 65.6,
+      "latestDate": "2026-10-28",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "kundun",
+      "title": "Kundun",
+      "year": 1997,
+      "tmdbId": 9746,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/gl/8r/gx/jb/tQOMq9k0jEm4bUXR5CPJSju7Vky-0-600-0-900-crop.jpg?v=62042552a4",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 65.6,
+      "latestDate": "2026-11-08",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "ladyandthetramp",
+      "title": "Lady and the Tramp",
+      "year": 1955,
+      "tmdbId": 10340,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/4/6/3/2/1/46321-lady-and-the-tramp-0-600-0-900-crop.jpg?v=315ff23a73",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 65.6,
+      "latestDate": "2026-11-11",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "therivalsofamziahking",
+      "title": "The Rivals of Amziah King",
+      "year": 2025,
+      "tmdbId": 1124142,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/0/1/3/2/9/8/1013298-the-rivals-of-amziah-king-0-600-0-900-crop.jpg?v=7714bd135c",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 65.6,
+      "latestDate": "2026-11-17",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "hugo",
+      "title": "Hugo",
+      "year": 2011,
+      "tmdbId": 44826,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/kp/9v/8u/7j/rSmmVKeW3nsP86V2S6R7ePs4CFw-0-600-0-900-crop.jpg?v=2e7a1b811a",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 65.6,
+      "latestDate": "2026-11-18",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.0,
+          "liked": true,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "behemoth",
+      "title": "Behemoth!",
+      "year": 2026,
+      "tmdbId": 1452168,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/3/2/9/5/3/4/1329534-behemoth-2026-0-600-0-900-crop.jpg?v=52065abd13",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 65.6,
+      "latestDate": "2026-11-18",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 4.0,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "assaultonprecinct13",
+      "title": "Assault on Precinct 13",
+      "year": 1976,
+      "tmdbId": 17814,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/ju/cb/fl/5q/z77jBn1j78W8px9lEjBlG5JibpM-0-600-0-900-crop.jpg?v=1ec4fa9596",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 64.0,
+      "latestDate": "2026-11-02",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": 4.0,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "fjord",
+      "title": "Fjord",
+      "year": 2026,
+      "tmdbId": 1401459,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/2/8/5/1/6/8/1285168-fjord-2026-0-600-0-900-crop.jpg?v=12a10d5226",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 4.0,
+      "weightedScore": 64.0,
+      "latestDate": "2026-11-15",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": 4.0,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "22jumpstreet",
+      "title": "22 Jump Street",
+      "year": 2014,
+      "tmdbId": 187017,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/qq/wx/vh/dy/tPnw9oqIvIMoYjVozkDkxm3xR8r-0-600-0-900-crop.jpg?v=28856a9f35",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 3.5,
+      "weightedScore": 58.8,
+      "latestDate": "2026-08-22",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 3.5,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "deepcover",
+      "title": "Deep Cover",
+      "year": 1992,
+      "tmdbId": 20676,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/3/8/8/5/7/38857-deep-cover-0-600-0-900-crop.jpg?v=8ada747a67",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 3.5,
+      "weightedScore": 58.8,
+      "latestDate": "2026-10-03",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 3.5,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "sctvthegreatestshowyouveneverheardof",
+      "title": "SCTV: The Greatest Show You've Never Heard Of",
+      "year": 2026,
+      "tmdbId": 1756307,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/6/2/0/8/9/5/1620895-sctv-the-greatest-show-youve-never-heard-0-600-0-900-crop.jpg?v=8419e84383",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 3.5,
+      "weightedScore": 58.8,
+      "latestDate": "2026-11-21",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 3.5,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "wildwood",
+      "title": "Wildwood",
+      "year": 2026,
+      "tmdbId": 791523,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/7/0/9/4/6/0/709460-wildwood-2026-0-600-0-900-crop.jpg?v=e0b4be5769",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 3.5,
+      "weightedScore": 57.4,
+      "latestDate": "2026-08-04",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 3.5,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "thefurious",
+      "title": "The Furious",
+      "year": 2025,
+      "tmdbId": 1280738,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/1/6/4/1/5/4/1164154-the-furious-0-600-0-900-crop.jpg?v=f880a59523",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 3.5,
+      "weightedScore": 57.4,
+      "latestDate": "2026-10-15",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 3.5,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "thecycle",
+      "title": "The Cycle",
+      "year": 2026,
+      "tmdbId": 1290418,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/1/1/7/3/4/8/1/1173481-the-cycle-2026-2-0-600-0-900-crop.jpg?v=82ab905511",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 3.5,
+      "weightedScore": 57.4,
+      "latestDate": "2026-11-02",
+      "supporters": [
+        {
+          "username": "davidlsims",
+          "displayName": "David Sims",
+          "rating": 3.5,
+          "liked": false,
+          "tasteMatchPct": 82
+        }
+      ]
+    },
+    {
+      "key": "airforceone",
+      "title": "Air Force One",
+      "year": 1997,
+      "tmdbId": 9772,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/4/6/8/3/8/46838-air-force-one-0-600-0-900-crop.jpg?v=1638c152a8",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 3.5,
+      "weightedScore": 56.0,
+      "latestDate": "2026-11-03",
+      "supporters": [
+        {
+          "username": "seanfennessey",
+          "displayName": "Sean Fennessey",
+          "rating": 3.5,
+          "liked": true,
+          "tasteMatchPct": 80
+        }
+      ]
+    },
+    {
+      "key": "tag",
+      "title": "Tag",
+      "year": 2018,
+      "tmdbId": 455980,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/3/8/7/9/0/9/387909-tag-2018-0-600-0-900-crop.jpg?v=e2feeb4053",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 3.0,
+      "weightedScore": 50.4,
+      "latestDate": "2026-08-04",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 3.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "anchorman2thelegendcontinues",
+      "title": "Anchorman 2: The Legend Continues",
+      "year": 2013,
+      "tmdbId": 109443,
+      "posterUrl": "https://a.ltrbxd.com/resized/sm/upload/p9/7u/tn/bc/icistuafCrDet2mWXRx9cwwz5ak-0-600-0-900-crop.jpg?v=058d2cf8e5",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 3.0,
+      "weightedScore": 50.4,
+      "latestDate": "2026-08-06",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 3.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "juicewrldintotheabyss",
+      "title": "Juice WRLD: Into the Abyss",
+      "year": 2021,
+      "tmdbId": 888491,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/7/9/9/4/0/3/799403-juice-wrld-into-the-abyss-0-600-0-900-crop.jpg?v=b8780fe097",
+      "watchedByMe": false,
+      "supporterCount": 1,
+      "avgRating": 3.0,
+      "weightedScore": 50.4,
+      "latestDate": "2026-10-03",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 3.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    },
+    {
+      "key": "anightmareonelmstreet",
+      "title": "A Nightmare on Elm Street",
+      "year": 1984,
+      "tmdbId": 377,
+      "posterUrl": "https://a.ltrbxd.com/resized/film-poster/5/1/7/0/8/51708-a-nightmare-on-elm-street-0-600-0-900-crop.jpg?v=659352ad1f",
+      "watchedByMe": true,
+      "supporterCount": 1,
+      "avgRating": 3.0,
+      "weightedScore": 50.4,
+      "latestDate": "2026-10-31",
+      "supporters": [
+        {
+          "username": "paulscheer",
+          "displayName": "Paul Scheer",
+          "rating": 3.0,
+          "liked": true,
+          "tasteMatchPct": 84
+        }
+      ]
+    }
+  ]
+}

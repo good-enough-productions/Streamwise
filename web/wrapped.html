@@ -1,0 +1,321 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Danny Schmidgall's 2026 Builder Wrapped · Good Enough Productions</title>
+<meta name="description" content="A year-in-review of Danny Schmidgall's 2026 software building activity, project focus, and peak building hours.">
+<link rel="canonical" href="https://dannyschmidgall.com/wrapped.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ctext x='16' y='21.5' font-family='system-ui,sans-serif' font-size='16' font-weight='800' fill='%23fff' text-anchor='middle'%3EBW%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta property="og:title" content="Danny Schmidgall's 2026 Builder Wrapped">
+<meta property="og:description" content="A year-in-review of Danny Schmidgall's 2026 software building activity, project focus, and peak building hours.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dannyschmidgall.com/wrapped.html">
+<style>
+:root{--ink:#fff;--mute:rgba(255,255,255,.72)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b0b10;color:var(--ink);font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;z-index:1;cursor:pointer;user-select:none}
+.bars{position:fixed;top:10px;left:12px;right:12px;display:flex;gap:4px;z-index:5}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.bars i.done{background:#fff}.bars i.now{background:linear-gradient(90deg,#fff 50%,rgba(255,255,255,.25) 50%)}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;padding:56px 28px 40px;max-width:760px;margin:auto;
+  opacity:0;pointer-events:none;transform:translateY(24px) scale(.98);transition:opacity .5s,transform .5s}
+.slide.on{opacity:1;pointer-events:auto;transform:none}
+.bg{position:fixed;inset:0;z-index:0;transition:background 0.8s}
+.kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.02;font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(26px,5vw,42px);line-height:1.08;font-weight:850;letter-spacing:-.01em;margin-bottom:18px}
+.huge{font-size:clamp(84px,22vw,180px);font-weight:950;line-height:.9;letter-spacing:-.04em}
+p,.line{font-size:clamp(16px,2.6vw,20px);line-height:1.45;color:var(--mute);margin-top:12px}
+b,strong{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.stat{background:rgba(0,0,0,.22);border-radius:14px;padding:14px}.stat b{display:block;font-size:30px;font-weight:900}.stat span{font-size:12px;color:var(--mute)}
+.months{display:flex;align-items:flex-end;gap:5px;height:90px;margin-top:22px}
+.months div{flex:1;background:rgba(255,255,255,.85);border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.months div span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--mute)}
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;margin:18px 0 6px;aspect-ratio:53/7.6;width:100%}
+.heat i{border-radius:2px;background:rgba(255,255,255,.08)}
+.heat .l1{background:#9be9a8}.heat .l2{background:#40c463}.heat .l3{background:#30a14e}.heat .l4{background:#fff}.heat .fut{background:transparent;outline:1px dashed rgba(255,255,255,.08)}
+.clock{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:20px}
+.clock div{flex:1;border-radius:3px 3px 0 0;background:rgba(255,255,255,.8);min-height:2px}.clock div.late{background:#c4b5fd}.clock div.fav{background:#fde047}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:6px}
+ol.top{list-style:none;margin-top:8px}
+ol.top li{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:20px;font-weight:750}
+ol.top li em{font-style:normal;font-size:28px;font-weight:950;color:rgba(255,255,255,.5)}ol.top li:first-child{font-size:30px}ol.top li:first-child em{color:#fff}
+ol.top li small{font-size:14px;color:var(--mute);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{background:rgba(0,0,0,.25);border-radius:999px;padding:6px 12px;font-weight:700}
+.typebar{display:flex;height:34px;border-radius:10px;overflow:hidden;margin-top:14px}.typebar div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#111}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
+.card{background:rgba(0,0,0,.28);border-radius:14px;padding:14px}.card b{font-size:18px}.card .meta{font-size:12px;color:var(--mute);margin:4px 0 8px}
+.card q{font-size:14px;font-style:italic;color:#fff;display:block}
+.recent{margin-top:14px;font-size:15px;color:var(--mute);list-style:none}.recent li{padding:4px 0}.recent li:before{content:"• ";color:#fff}
+.warn-box{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(239,68,68,.22);border:1px solid rgba(252,165,165,.55);color:#fecaca;font-size:14px;font-weight:700}
+.btns{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;background:#fff;color:#111}
+button.ghost{background:rgba(255,255,255,.15);color:#fff}
+.hint{position:fixed;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,255,255,.5);z-index:5}
+.foot{font-size:12px;color:var(--mute);margin-top:22px}
+.back-home{position:fixed;top:20px;left:14px;z-index:6;color:rgba(255,255,255,.85);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;text-decoration:none;backdrop-filter:blur(8px)}
+.back-home:hover{background:rgba(0,0,0,.48);color:#fff}
+body.stack{overflow:auto}body.stack #stage{position:static;cursor:auto}body.stack .slide{position:relative;opacity:1;pointer-events:auto;transform:none;min-height:100vh;border-bottom:1px solid #333}
+body.stack .bars,body.stack .hint{display:none}
+@media (max-width:520px){.stats{grid-template-columns:1fr 1fr 1fr}.stat b{font-size:22px}ol.top li{font-size:17px}ol.top li:first-child{font-size:22px}.cards{grid-template-columns:1fr 1fr;gap:8px}.card{padding:10px}.card b{font-size:15px;word-break:break-word}.card q{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<div class="bars" id="bars"></div>
+<a href="/" class="back-home">← dannyschmidgall.com</a>
+<main id="stage">
+  <section class="slide" data-review-section="Intro" data-bg="linear-gradient(160deg,#1e1b4b,#7c3aed 55%,#f472b6)">
+    <div class="kicker">Good Enough Productions · Year in Review</div>
+    <h1><span class="js-owner"></span> <span class="y"></span> Builder Wrapped is here.</h1>
+    <p class="js-intro-sub">Verified commit metrics across <b class="js-repos-included"></b> repositories (<span class="js-tz"></span>). Tap to begin.</p>
+  </section>
+
+  <section class="slide" data-review-section="Total commits" data-bg="linear-gradient(160deg,#064e3b,#10b981 60%,#a7f3d0)">
+    <div class="kicker">This year you committed</div>
+    <div class="huge" data-count="total">0</div>
+    <p class="js-first-line"></p>
+    <div class="stats"><div class="stat"><b data-count="active_days">0</b><span>days you built</span></div>
+      <div class="stat"><b data-count="projects">0</b><span>projects touched</span></div>
+      <div class="stat"><b data-count="streak">0</b><span>day longest streak</span></div></div>
+    <div class="months" id="months"></div>
+  </section>
+
+  <section class="slide" data-review-section="Calendar heatmap" data-bg="linear-gradient(160deg,#052e16,#14532d 60%,#166534)">
+    <div class="kicker">Your year, one square per day</div>
+    <h2>Your biggest day was <span class="js-busy-date"></span>.</h2>
+    <div class="heat" id="heat"></div>
+    <p><b class="js-busy-n"></b> commits in one day (<span class="js-tz"></span>).</p>
+    <ul class="recent" id="busy"></ul>
+  </section>
+
+  <section class="slide" data-review-section="Builder clock" data-bg="linear-gradient(160deg,#0c0a3e,#312e81 55%,#6d28d9)">
+    <div class="kicker">Peak Building Hours · <span class="js-tz"></span></div>
+    <h2>Your power hour is <span class="js-fav-hour"></span>. Most shipping happens on <span class="js-fav-wd"></span>s.</h2>
+    <div class="clock" id="clock"></div><div class="axis"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>11p</span></div>
+    <p><b class="js-outside"></b> landed <b>outside</b> family quiet hours (<span class="js-quiet-def"></span>).</p>
+    <p><b class="js-late"></b> landed in the late-night window (<span class="js-late-def"></span>, purple bars): <b class="js-late-eve"></b> from 10 pm–midnight + <b class="js-late-pre"></b> from midnight–5 am.</p>
+  </section>
+
+  <section class="slide" data-review-section="Top projects" data-bg="linear-gradient(160deg,#7c2d12,#ea580c 55%,#fbbf24)">
+    <div class="kicker">Top projects</div>
+    <h2>The projects that held your attention</h2>
+    <ol class="top" id="top"></ol>
+  </section>
+
+  <section class="slide" data-review-section="Commit genre" data-bg="linear-gradient(160deg,#083344,#0891b2 55%,#67e8f9)">
+    <div class="kicker">Build focus</div>
+    <h2>Most work focused on <span class="js-genre"></span> updates.</h2>
+    <div class="typebar" id="types"></div>
+    <div id="words-wrap"></div>
+  </section>
+
+  <section class="slide" data-review-section="Robots" data-bg="linear-gradient(160deg,#18181b,#3f3f46 60%,#71717a)">
+    <div class="kicker">Meanwhile, in the engine room</div>
+    <div class="huge" data-count="robots">0</div>
+    <p>commits made by automated sync jobs, bots, and background agents—<b class="js-robot-pct"></b> of total repository activity.</p>
+  </section>
+
+  <section class="slide" data-review-section="New projects and estimates" data-bg="linear-gradient(160deg,#4a044e,#c026d3 55%,#f0abfc)">
+    <div class="kicker">New this year</div>
+    <h2><span data-count="repo_starts_count">0</span> repositories had their first commit in <span class="y"></span>.</h2>
+    <div class="chips" id="repo-starts"></div>
+    <div id="scope-estimates-wrap"></div>
+  </section>
+
+  <section class="slide" data-review-section="Repository coverage" data-bg="linear-gradient(160deg,#1e293b,#0f172a 60%,#334155)">
+    <div class="kicker">Transparency &amp; scope</div>
+    <h2>Project Scope &amp; Coverage</h2>
+    <div class="stats" id="disc-stats"></div>
+    <div id="disc-warning" class="warn-box" style="display:none;"></div>
+    <div class="chips" id="disc-repos"></div>
+  </section>
+
+  <section class="slide" data-local-only="true" data-review-section="Local spotlight" data-bg="linear-gradient(160deg,#881337,#e11d48 50%,#fda4af)">
+    <div class="kicker">Local personal spotlight</div>
+    <h2><span data-count="spotlight_n">0</span> commits matched local spotlight tags.</h2>
+    <p class="js-mz-line"></p>
+    <div class="chips" id="mzp"></div>
+    <ul class="recent" id="mzr"></ul>
+  </section>
+
+  <section class="slide" data-local-only="true" data-review-section="Sleeping beauties" data-bg="linear-gradient(160deg,#1c1917,#44403c 60%,#78716c)">
+    <div class="kicker">Sleeping beauties</div>
+    <h2><span data-count="sleeper_count">0</span> repos are sleeping.</h2>
+    <p>Repos untouched for 90+ days with their last commit subjects:</p>
+    <div class="cards" id="sleep"></div>
+  </section>
+
+  <section class="slide" data-review-section="Archetype and share" data-bg="linear-gradient(160deg,#111827,#7c3aed 45%,#f59e0b)">
+    <div class="kicker">Your <span class="y"></span> builder archetype</div>
+    <h1 class="js-arche"></h1>
+    <p class="js-arche-line"></p>
+    <p class="line js-summary" style="color:#fff;margin-top:22px"></p>
+    <div class="btns"><button id="copy" title="Copy my summary">Copy my summary</button><button class="ghost" id="replay" title="Replay">Replay</button></div>
+    <div class="foot">Generated <span class="js-gen"></span> by scripts/builder_wrapped.py (<span class="js-mode"></span> mode). Computed from git metadata only.</div>
+  </section>
+</main>
+<div class="hint">tap right → next · tap left ← back · arrow keys work too</div>
+
+<script>
+const D = {"schema_version": 2, "publish_mode": "public", "year": 2026, "generated": "Nov 25, 2026 03:13 PM CST", "total": 920, "active_days": 131, "repos": 77, "projects": 159, "months": [58, 27, 81, 0, 79, 117, 31, 49, 243, 45, 190, 0], "days": {"2026-11-25": 10, "2026-11-23": 1, "2026-11-22": 13, "2026-11-21": 22, "2026-11-20": 15, "2026-11-19": 25, "2026-11-18": 17, "2026-11-17": 22, "2026-11-16": 13, "2026-11-15": 4, "2026-11-14": 1, "2026-11-13": 6, "2026-11-12": 4, "2026-11-11": 5, "2026-11-10": 17, "2026-11-06": 10, "2026-11-05": 2, "2026-11-04": 1, "2026-10-28": 4, "2026-10-27": 1, "2026-10-23": 1, "2026-10-21": 1, "2026-10-15": 2, "2026-10-14": 3, "2026-10-13": 4, "2026-10-11": 6, "2026-10-10": 1, "2026-10-09": 3, "2026-10-08": 6, "2026-10-07": 4, "2026-10-06": 3, "2026-10-05": 4, "2026-09-29": 1, "2026-09-28": 2, "2026-09-26": 1, "2026-09-21": 3, "2026-09-25": 4, "2026-09-20": 2, "2026-09-19": 4, "2026-09-18": 15, "2026-09-17": 17, "2026-09-16": 31, "2026-09-15": 1, "2026-09-14": 14, "2026-09-13": 3, "2026-09-12": 3, "2026-09-10": 3, "2026-09-09": 2, "2026-09-08": 3, "2026-09-07": 10, "2026-09-06": 15, "2026-09-05": 8, "2026-09-04": 18, "2026-09-03": 12, "2026-09-02": 35, "2026-09-01": 36, "2026-08-31": 4, "2026-08-29": 4, "2026-08-28": 23, "2026-08-27": 7, "2026-08-19": 2, "2026-08-09": 4, "2026-07-17": 15, "2026-07-16": 4, "2026-06-15": 30, "2026-06-08": 1, "2026-06-04": 8, "2026-06-03": 3, "2026-06-02": 8, "2026-06-01": 13, "2026-05-31": 12, "2026-05-24": 2, "2026-06-17": 30, "2026-10-12": 2, "2026-05-20": 2, "2026-05-23": 4, "2026-02-05": 5, "2026-01-18": 4, "2026-06-10": 4, "2026-05-15": 4, "2026-06-11": 6, "2026-06-16": 6, "2026-06-12": 2, "2026-05-22": 15, "2026-03-23": 10, "2026-02-12": 3, "2026-03-20": 1, "2026-03-19": 21, "2026-03-18": 4, "2026-03-17": 2, "2026-03-16": 1, "2026-03-15": 4, "2026-03-12": 1, "2026-03-10": 9, "2026-03-09": 9, "2026-03-06": 10, "2026-03-05": 1, "2026-02-26": 1, "2026-03-04": 1, "2026-02-19": 3, "2026-02-18": 1, "2026-02-17": 4, "2026-02-16": 7, "2026-02-14": 1, "2026-02-10": 2, "2026-01-28": 1, "2026-01-27": 2, "2026-01-25": 2, "2026-01-23": 6, "2026-01-22": 7, "2026-01-21": 5, "2026-01-20": 15, "2026-01-19": 7, "2026-01-17": 4, "2026-01-16": 3, "2026-01-14": 1, "2026-01-13": 1, "2026-05-16": 1, "2026-05-28": 7, "2026-05-27": 1, "2026-05-30": 8, "2026-05-21": 20, "2026-11-02": 2, "2026-06-18": 5, "2026-08-25": 1, "2026-08-03": 4, "2026-07-20": 12, "2026-05-14": 2, "2026-05-04": 1, "2026-03-21": 7, "2026-06-19": 1}, "streak": 14, "busiest": {"date": "Tuesday, Sep 01", "n": 36}, "hours": [107, 59, 35, 10, 5, 6, 5, 15, 16, 27, 29, 16, 50, 32, 57, 39, 49, 29, 34, 39, 78, 45, 61, 77], "fav_hour": 0, "fav_weekday": "Thursday", "weekdays": [150, 138, 168, 172, 152, 69, 71], "late": 354, "late_breakdown": {"after_10pm_before_midnight": 138, "after_midnight_pre_dawn": 216, "total_late": 354}, "outside_quiet_window_pct": 57, "time_definitions": {"timezone": "America/Chicago", "late_night_label": "10:00 PM – 4:59 AM", "late_night_hours": [22, 23, 0, 1, 2, 3, 4], "quiet_window_summary": "Weekdays 06:00–08:45, 16:30–21:45; weekends all day"}, "types": [["feat", 334], ["freestyle", 260], ["fix", 118], ["chore", 89], ["docs", 63], ["refactor", 29]], "top": [["master-hub", 172], ["Private Project #1", 154], ["Private Project #2", 49], ["Private Project #3", 46], ["Private Project #4", 46], ["Private Project #5", 29]], "robots": 73, "robot_pct": 7, "repo_starts": [{"name": "master-hub", "commits": 443, "is_estimate": false}, {"name": "Private Project #1", "commits": 154, "is_estimate": false}, {"name": "Private Project #2", "commits": 46, "is_estimate": false}, {"name": "Private Project #3", "commits": 46, "is_estimate": false}, {"name": "Private Project #4", "commits": 25, "is_estimate": false}, {"name": "Private Project #5", "commits": 15, "is_estimate": false}, {"name": "Private Project #6", "commits": 11, "is_estimate": false}, {"name": "Private Project #7", "commits": 11, "is_estimate": false}, {"name": "Private Project #8", "commits": 9, "is_estimate": false}, {"name": "the-mulch-run", "commits": 8, "is_estimate": false}, {"name": "Private Project #9", "commits": 8, "is_estimate": false}, {"name": "Private Project #10", "commits": 7, "is_estimate": false}, {"name": "Private Project #11", "commits": 6, "is_estimate": false}, {"name": "Private Project #12", "commits": 6, "is_estimate": false}], "scope_estimates": [{"name": "Private Project #1", "commits": 49, "is_estimate": true}, {"name": "Private Project #2", "commits": 29, "is_estimate": true}, {"name": "Private Project #3", "commits": 25, "is_estimate": true}, {"name": "Private Project #4", "commits": 17, "is_estimate": true}, {"name": "Private Project #5", "commits": 16, "is_estimate": true}, {"name": "Private Project #6", "commits": 11, "is_estimate": true}, {"name": "Private Project #7", "commits": 10, "is_estimate": true}, {"name": "Private Project #8", "commits": 8, "is_estimate": true}, {"name": "Private Project #9", "commits": 6, "is_estimate": true}, {"name": "Private Project #10", "commits": 6, "is_estimate": true}, {"name": "Private Project #11", "commits": 6, "is_estimate": true}, {"name": "Private Project #12", "commits": 5, "is_estimate": true}, {"name": "Private Project #13", "commits": 5, "is_estimate": true}, {"name": "Private Project #14", "commits": 4, "is_estimate": true}], "discovery": {"included_count": 104, "empty_count": 9, "failed_count": 0, "excluded_count": 2, "complete": true, "included_public_repos": ["master-hub", "actor-age", "copilot-sprint-debrief-pages", "learning-vs-code-copilot", "location-based-notifications", "pokerdriller", "tabby", "the-mulch-run", "vscode-copilot-expert"], "failure_summaries": []}, "archetype": "The Midnight Architect", "archetype_line": "Your peak output clusters inside late-night hours.", "summary": "My 2026 Builder Wrapped: 920 commits across 159 projects on 131 days. Longest streak: 14 days. #1 project: master-hub. Archetype: The Midnight Architect."};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const set = (sel, v) => $$(sel).forEach(e => e.textContent = v);
+const hr = h => (h % 12 || 12) + (h < 12 ? ' am' : ' pm');
+
+// Drop local-only slides cleanly in public mode
+if (D.publish_mode === 'public') {
+  $$('[data-local-only="true"]').forEach(el => el.remove());
+}
+
+const repoStarts = D.repo_starts || [];
+const scopeEstimates = D.scope_estimates || [];
+const disc = D.discovery || { included_count: D.repos || 0, empty_count: 0, failed_count: 0, excluded_count: 0, complete: true };
+const td = D.time_definitions || { timezone: 'UTC', late_night_label: '10:00 PM – 4:59 AM', late_night_hours: [22,23,0,1,2,3,4], quiet_window_summary: 'Configured quiet hours' };
+const lb = D.late_breakdown || { after_10pm_before_midnight: 0, after_midnight_pre_dawn: 0, total_late: D.late || 0 };
+const vals = { ...D, spotlight_n: D.local_spotlight?.n || 0, repo_starts_count: repoStarts.length };
+
+set('.y', D.year);
+set('.js-owner', D.publish_mode === 'public' ? "Danny's" : ((D.owner_label || 'Danny') + "'s"));
+if (D.publish_mode === 'public') {
+  const introSub = $('.js-intro-sub');
+  if (introSub) {
+    introSub.innerHTML = `Danny Schmidgall's public &amp; local software activity across <b class="js-repos-included"></b> repositories (<span class="js-tz"></span>; private repo names redacted). Tap to begin.`;
+  }
+}
+set('.js-repos-included', disc.included_count ?? D.repos);
+set('.js-tz', td.timezone);
+set('.js-busy-date', D.busiest?.date || '');
+set('.js-busy-n', D.busiest?.n || 0);
+set('.js-fav-hour', hr(D.fav_hour));
+set('.js-fav-wd', D.fav_weekday);
+set('.js-outside', (D.outside_quiet_window_pct ?? 0) + '%');
+set('.js-quiet-def', td.quiet_window_summary);
+set('.js-late', (D.late ?? 0).toLocaleString());
+set('.js-late-def', td.late_night_label);
+set('.js-late-eve', (lb.after_10pm_before_midnight ?? 0).toLocaleString());
+set('.js-late-pre', (lb.after_midnight_pre_dawn ?? 0).toLocaleString());
+set('.js-robot-pct', (D.robot_pct ?? 0) + '%');
+set('.js-arche', D.archetype || '');
+set('.js-arche-line', D.archetype_line || '');
+set('.js-summary', D.summary || '');
+set('.js-gen', D.generated || '');
+set('.js-mode', D.publish_mode || 'public');
+set('.js-genre', D.types?.length ? D.types[0][0] : 'feat');
+
+if (D.first?.date) {
+  $('.js-first-line').innerHTML = D.first.subject
+    ? `commits matching your configured identity. First commit on <b>${esc(D.first.date)}</b>: <i>"${esc(D.first.subject)}"</i>.`
+    : `commits matching your configured identity in ${esc(D.year)}.`;
+} else {
+  $('.js-first-line').textContent = `commits matching your configured identity in ${D.year}.`;
+}
+
+const mMax = Math.max(...(D.months || [1]), 1), mn = 'JFMAMJJASOND';
+$('#months').innerHTML = (D.months || []).map((v, i) => `<div style="height:${Math.max(2, 100 * v / mMax)}%" title="${v}"><span>${mn[i]}</span></div>`).join('');
+$('#busy').innerHTML = (D.busiest?.subjects || []).map(s => `<li>${esc(s)}</li>`).join('');
+
+(() => {
+  const start = Date.UTC(D.year, 0, 1), pad = (new Date(start).getUTCDay() + 6) % 7, today = new Date().toISOString().slice(0, 10);
+  let h = '<i style="visibility:hidden"></i>'.repeat(pad);
+  for (let t = start; new Date(t).getUTCFullYear() === D.year; t += 864e5) {
+    const k = new Date(t).toISOString().slice(0, 10), c = (D.days || {})[k] || 0;
+    const l = k > today ? 'fut' : c >= 11 ? 'l4' : c >= 6 ? 'l3' : c >= 3 ? 'l2' : c ? 'l1' : '';
+    h += `<i class="${l}" title="${k}: ${c}"></i>`;
+  }
+  $('#heat').innerHTML = h;
+})();
+
+const lateHourSet = new Set(td.late_night_hours || [22, 23, 0, 1, 2, 3, 4]);
+const hMax = Math.max(...(D.hours || [1]), 1);
+$('#clock').innerHTML = (D.hours || []).map((v, h) => `<div class="${h === D.fav_hour ? 'fav' : lateHourSet.has(h) ? 'late' : ''}" style="height:${Math.max(2, 100 * v / hMax)}%" title="${hr(h)}: ${v}"></div>`).join('');
+
+const tMax = D.top?.length ? D.top[0][1] : 1;
+$('#top').innerHTML = (D.top || []).map(([p, n], i) => `<li><em>${i + 1}</em><span>${esc(p)}<div style="height:4px;margin-top:6px;border-radius:2px;background:rgba(255,255,255,.7);width:${100 * n / tMax}%"></div></span><small>${n} commits</small></li>`).join('');
+
+const tc = ['#fde047', '#86efac', '#f9a8d4', '#a5b4fc', '#fdba74', '#e5e7eb'], tSum = (D.types || []).reduce((a, t) => a + t[1], 0) || 1;
+$('#types').innerHTML = (D.types || []).map(([t, n], i) => `<div style="width:${100 * n / tSum}%;background:${tc[i]}" title="${t}: ${n}">${n / tSum > .07 ? esc(t) : ''}</div>`).join('');
+
+if (Array.isArray(D.words) && D.words.length) {
+  const wMax = D.words[0][1] || 1;
+  $('#words-wrap').innerHTML = `<p>And these are the words you used most:</p><div class="chips">${D.words.map(([w, n]) => `<span style="font-size:${13 + 15 * n / wMax}px" title="${n}">${esc(w)}</span>`).join('')}</div>`;
+} else {
+  $('#words-wrap').innerHTML = `<p>Commit word clouds and raw subject snippets are withheld in public mode.</p>`;
+}
+
+$('#repo-starts').innerHTML = repoStarts.map(r => `<span>${esc(r.name)} · ${r.commits}</span>`).join('') || '<span>No brand-new repos started this year</span>';
+if (scopeEstimates.length) {
+  $('#scope-estimates-wrap').innerHTML = `<p style="margin-top:18px;"><b>Estimated from commit scopes</b> (inferred from conventional-commit prefixes, not separate repos):</p><div class="chips">${scopeEstimates.map(s => `<span>~ ${esc(s.name)} · ${s.commits}</span>`).join('')}</div>`;
+}
+
+$('#disc-stats').innerHTML = `
+  <div class="stat"><b>${disc.included_count ?? 0}</b><span>repos included</span></div>
+  <div class="stat"><b>${disc.empty_count ?? 0}</b><span>empty repos</span></div>
+  <div class="stat"><b>${disc.failed_count ?? 0}</b><span>failed / skipped</span></div>
+`;
+if (disc.complete === false) {
+  const w = $('#disc-warning');
+  w.style.display = 'block';
+  const fails = (disc.failure_summaries || []).map(f => `${f.repo} (${f.error_kind})`).join(', ');
+  w.textContent = `Incomplete input warning: ${disc.failed_count} repository source(s) failed git discovery${fails ? ': ' + fails : ''}. Totals exclude failed sources.`;
+}
+const pubRepos = disc.included_public_repos || [];
+$('#disc-repos').innerHTML = pubRepos.map(r => `<span>✓ ${esc(r)}</span>`).join('') + (disc.excluded_count ? `<span>Excluded by pattern: ${disc.excluded_count}</span>` : '');
+
+if (D.publish_mode !== 'public' && D.local_spotlight) {
+  const mz = D.local_spotlight;
+  set('.js-mz-line', mz.n ? `Starting ${mz.first}, local spotlight matched ${mz.n} commits:` : 'No local spotlight matches yet.');
+  $('#mzp').innerHTML = (mz.projects || []).map(([p, n]) => `<span>${esc(p)} · ${n}</span>`).join('');
+  $('#mzr').innerHTML = (mz.recent || []).map(s => `<li>${esc(s)}</li>`).join('');
+}
+if (D.publish_mode !== 'public' && Array.isArray(D.sleepers)) {
+  $('#sleep').innerHTML = D.sleepers.map(s => `<div class="card"><b>${esc(s.name)}</b><div class="meta">${s.commits} commits · asleep ${s.asleep} days · last seen ${esc(s.last)}</div><q>${esc(s.words)}</q></div>`).join('') || '<p>No sleepers. Every repo is awake!</p>';
+}
+
+// Navigation
+const slides = $$('.slide'), bars = $('#bars');
+bars.innerHTML = slides.map(() => '<i></i>').join('');
+let cur = 0;
+function countUp(root) {
+  root.querySelectorAll('[data-count]').forEach(el => {
+    const target = vals[el.dataset.count] || 0, t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString(); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+function go(n) {
+  cur = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+  [...bars.children].forEach((b, k) => b.className = k < cur ? 'done' : k === cur ? 'now' : '');
+  $('#bg').style.background = slides[cur].dataset.bg;
+  countUp(slides[cur]);
+  history.replaceState(null, '', location.search + '#' + cur);
+}
+if (/review=true|all=1/.test(location.search)) {
+  document.body.classList.add('stack');
+  slides.forEach(s => { s.style.background = s.dataset.bg; countUp(s); });
+} else {
+  $('#stage').addEventListener('click', e => { if (e.target.closest('button,a')) return; go(cur + (e.clientX < innerWidth * 0.3 ? -1 : 1)); });
+  addEventListener('keydown', e => { if (['ArrowRight', ' ', 'Enter'].includes(e.key)) go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  let x0 = null;
+  addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive: true});
+  addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); x0 = null; }, {passive: true});
+  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1)) || 0; if (n !== cur) go(n); });
+  go(parseInt(location.hash.slice(1)) || 0);
+}
+$('#replay').addEventListener('click', () => go(1));
+$('#copy').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(D.summary); } catch { const t = document.createElement('textarea'); t.value = D.summary; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  e.target.textContent = 'Copied ✓'; setTimeout(() => e.target.textContent = 'Copy my summary', 1800);
+});
+window.__MH_FEEDBACK_CONTEXT__ = () => ({ app: 'builder-wrapped', slide: cur, year: D.year, mode: D.publish_mode });
+</script>
+<script src="templates/review-overlay.js"></script>
+</body>
+</html>

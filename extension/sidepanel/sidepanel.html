@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Streamwise Companion</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Streamwise Lens</span>
+      </div>
+      <button id="btn-sync" class="btn btn-sm" title="Sync seed, podcasts & ledger">↻ Sync</button>
+    </div>
+    <div id="vault-stats" class="vault-stats">Loading your film vault…</div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="page">📄 Page</button>
+      <button class="tab-btn" data-tab="lookup">🔍 Lookup</button>
+      <button class="tab-btn" data-tab="lists">📋 Lists</button>
+      <button class="tab-btn" data-tab="subs">💳 Subs</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 3-Step First-Launch Tour (auto-dismissed once seen; replayable in Subs) -->
+    <div id="tour-card" class="tour-card hidden">
+      <div class="tour-step" id="tour-step-label">Step 1 of 3</div>
+      <div id="tour-body" style="margin:5px 0 9px; font-size:12.5px;"></div>
+      <div class="actions-row" style="justify-content:space-between;">
+        <button id="tour-skip" class="btn btn-sm btn-ghost">Skip</button>
+        <button id="tour-next" class="btn btn-sm btn-primary">Next →</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: THIS PAGE -->
+    <section id="tab-page" class="tab-panel active">
+      <div class="hero-card">
+        <h2 class="hero-title" id="page-hero-title">Personal Film Radar</h2>
+        <p class="hero-sub" id="page-hero-sub">Scan Reddit threads, movie articles, or check what's on your lists &amp; active subs right now.</p>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button id="btn-scan-page" class="btn btn-primary" style="flex:1;">🔍 Scan This Page</button>
+          <button id="btn-ai-scan-page" class="btn" title="Use Chrome Built-in AI (Gemini Nano) for messy prose &amp; unformatted titles">✨ AI Deep Scan</button>
+        </div>
+        <div id="ai-scan-status" style="font-size:11px; color:var(--muted); margin-top:6px; display:none;"></div>
+      </div>
+
+      <div id="page-results"></div>
+    </section>
+
+    <!-- TAB 2: LOOKUP (MOVIES & ACTORS) -->
+    <section id="tab-lookup" class="tab-panel">
+      <form id="lookup-form" class="search-bar">
+        <input id="lookup-input" class="input" type="search" placeholder="Search any movie or actor…" autocomplete="off">
+        <button type="submit" class="btn btn-primary">Go</button>
+      </form>
+      <div id="lookup-results">
+        <div class="empty-state">
+          Search any movie for your watched status, podcast coverage &amp; streaming subs — or search an actor for <strong>Seen Count + Top Blind Spots</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LISTS & UP NEXT -->
+    <section id="tab-lists" class="tab-panel">
+      <div class="section-head">
+        <span>⭐ Up Next &amp; Watchlist</span>
+        <span id="watchlist-count-badge"></span>
+      </div>
+      <div id="lists-watchlist"></div>
+
+      <div class="section-head" style="margin-top:16px;">
+        <span>🔖 Saved Web Playlists</span>
+      </div>
+      <div id="lists-custom"></div>
+
+      <div class="section-head" style="margin-top:16px;">
+        <span>🎙️ Subscribed Lists &amp; Podcasts</span>
+      </div>
+      <div id="lists-curated"></div>
+    </section>
+
+    <!-- TAB 4: MY SUBS & PREFERENCES -->
+    <section id="tab-subs" class="tab-panel">
+      <div id="subs-summary-nudge" class="nudge-banner"></div>
+      <div class="section-head">
+        <span>Active &amp; Paused Services</span>
+        <button id="btn-reset-subs" class="btn btn-sm btn-ghost">Reset Defaults</button>
+      </div>
+      <div id="subs-list"></div>
+
+      <details id="add-sub-drawer">
+        <summary>+ Add Custom Streaming Service <span>▾</span></summary>
+        <form id="add-sub-form" style="display:flex; flex-direction:column; gap:7px; margin-top:6px;">
+          <input id="new-sub-name" class="input" placeholder="Service Name (e.g. Shudder, MUBI)" required>
+          <div style="display:flex; gap:6px;">
+            <input id="new-sub-price" class="input" type="number" step="0.01" placeholder="$/mo (e.g. 6.99)" value="6.99">
+            <input id="new-sub-domain" class="input" placeholder="Domain (e.g. shudder.com)">
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Add Service</button>
+        </form>
+      </details>
+
+      <details style="margin-top:10px;">
+        <summary>Extension Lenses &amp; TV Bridge <span>▾</span></summary>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:6px;">
+          <label class="sub-row" style="margin:0;">
+            <span>✨ Highlight-to-Peek on any site</span>
+            <span class="switch"><input type="checkbox" id="cfg-peek"><span class="slider"></span></span>
+          </label>
+          <label class="sub-row" style="margin:0;">
+            <span>🎂 Auto Actor Ages (IMDb &amp; Wiki)</span>
+            <span class="switch"><input type="checkbox" id="cfg-ages"><span class="slider"></span></span>
+          </label>
+          <label class="sub-row" style="margin:0;">
+            <span>🎙️ Podcast "Safe to Listen" badges</span>
+            <span class="switch"><input type="checkbox" id="cfg-pods"><span class="slider"></span></span>
+          </label>
+          <label class="sub-row" style="margin:0;">
+            <span>📺 Streaming Anti-Scroll pill</span>
+            <span class="switch"><input type="checkbox" id="cfg-stream"><span class="slider"></span></span>
+          </label>
+          <div class="sub-row" style="margin:0;">
+            <div>
+              <div style="font-weight:600;">Send to TV Sync</div>
+              <div id="tv-bridge-status" style="font-size:11px; color:var(--muted);">Cloud TV Shelf Ready · Checking Smart Home…</div>
+            </div>
+            <button id="btn-check-bridge" class="btn btn-sm">Check</button>
+          </div>
+          <button id="btn-replay-tour" class="btn btn-sm">Replay 3-Step Tour</button>
+        </div>
+      </details>
+
+      <details id="dev-mode-drawer" class="hidden" style="margin-top:10px;">
+        <summary>🛠️ Developer Mode (Endpoints &amp; Keys) <span>▾</span></summary>
+        <div style="display:flex; flex-direction:column; gap:7px; margin-top:6px;">
+          <label style="font-size:11px; color:var(--muted);">TMDB API Key
+            <input id="dev-tmdb-key" class="input" style="width:100%; margin-top:3px;">
+          </label>
+          <label style="font-size:11px; color:var(--muted);">Apps Script Ledger URL
+            <input id="dev-ledger-url" class="input" style="width:100%; margin-top:3px;">
+          </label>
+          <label style="font-size:11px; color:var(--muted);">Local TV Bridge URL
+            <input id="dev-tv-url" class="input" style="width:100%; margin-top:3px;">
+          </label>
+          <button id="btn-save-dev" class="btn btn-primary btn-sm">Save Endpoints</button>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="version-tap" style="cursor:pointer;" title="Tap 5× for Developer Mode">Streamwise v1.0.0</span>
+    <a id="open-webapp-link" href="https://dannyschmidgall.com/streamwise.html" target="_blank" rel="noopener">Full Web App ↗</a>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="../shared/film_engine.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,28 +1,31 @@
-*.iml
-.gradle
-.kotlin
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
+# Secrets & signing
 .env
-debug.keystore
+**/.env
 *.jks
 *.keystore
 *.p12
 *.key
 *.pepk
+local.properties
 
-# Personal watch history & local SQLite dumps
+# Build caches
+.gradle/
+.kotlin/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+.idea/
+node_modules/
+dist/
+.DS_Store
+
+# Personal data / local DBs
 watched.csv
 *.sqlite
 *.db
+
+# Generated GNb code digests (regenerate on demand; the report is kept)
+gn-research/0*_*.md

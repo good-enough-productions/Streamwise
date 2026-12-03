@@ -1,0 +1,6 @@
+{
+  "name": "Streamwise Night Picker",
+  "description": "Real-time multiplayer movie night deck picker with synchronized voting, household audio pings, and Gemini 4 Argon tie-breaker consensus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
