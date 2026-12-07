@@ -42,6 +42,8 @@ fun WatchedAnalyticsBottomSheet(
     onSelectService: (String?) -> Unit,
     onMovieClick: (MediaItem) -> Unit = {},
     onProviderClick: ((StreamingProvider) -> Unit)? = null,
+    personTotalCreditsCache: Map<String, Int> = emptyMap(),
+    onPersonClick: ((String) -> Unit)? = null,
     onEnrichVaultRatings: (() -> Unit)? = null,
     isEnrichingVault: Boolean = false,
     vaultEnrichProgress: String = "",
@@ -66,6 +68,8 @@ fun WatchedAnalyticsBottomSheet(
             onSelectService = onSelectService,
             onMovieClick = onMovieClick,
             onProviderClick = onProviderClick,
+            personTotalCreditsCache = personTotalCreditsCache,
+            onPersonClick = onPersonClick,
             onEnrichVaultRatings = onEnrichVaultRatings,
             isEnrichingVault = isEnrichingVault,
             vaultEnrichProgress = vaultEnrichProgress,
@@ -91,6 +95,8 @@ fun WatchedAnalyticsContent(
     onSelectService: (String?) -> Unit,
     onMovieClick: (MediaItem) -> Unit = {},
     onProviderClick: ((StreamingProvider) -> Unit)? = null,
+    personTotalCreditsCache: Map<String, Int> = emptyMap(),
+    onPersonClick: ((String) -> Unit)? = null,
     onEnrichVaultRatings: (() -> Unit)? = null,
     isEnrichingVault: Boolean = false,
     vaultEnrichProgress: String = "",
@@ -318,11 +324,19 @@ fun WatchedAnalyticsContent(
                         }
 
                         analytics.topDirectors.forEachIndexed { idx, dir ->
+                            val totalCredits = personTotalCreditsCache[dir.name.trim().lowercase()]
+                            val pct = if (totalCredits != null && totalCredits > 0) {
+                                ((dir.count * 100f) / totalCredits).toInt().coerceIn(0, 100)
+                            } else null
                             Surface(
                                 shape = RoundedCornerShape(12.dp),
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                                 border = BorderStroke(1.dp, Color.White.copy(alpha = 0.05f)),
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .then(
+                                        if (onPersonClick != null) Modifier.clickable { onPersonClick(dir.name) } else Modifier
+                                    )
                             ) {
                                 Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     Row(
@@ -330,19 +344,35 @@ fun WatchedAnalyticsContent(
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        Row(
+                                            modifier = Modifier.weight(1f),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
                                             Text(
                                                 "#${idx + 1}",
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.ExtraBold,
                                                 color = MaterialTheme.colorScheme.primary
                                             )
-                                            Text(
-                                                dir.name,
-                                                style = MaterialTheme.typography.titleSmall,
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.onSurface
-                                            )
+                                            Column(modifier = Modifier.weight(1f)) {
+                                                Text(
+                                                    dir.name,
+                                                    style = MaterialTheme.typography.titleSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = MaterialTheme.colorScheme.onSurface
+                                                )
+                                                if (onPersonClick != null) {
+                                                    Text(
+                                                        text = if (totalCredits != null && pct != null)
+                                                            "Watched ${dir.count} of $totalCredits ($pct%) · Full filmography ›"
+                                                        else
+                                                            "${dir.count} watched · Tap for full work ›",
+                                                        fontSize = 10.sp,
+                                                        color = MaterialTheme.colorScheme.primary
+                                                    )
+                                                }
+                                            }
                                         }
                                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                             if (dir.avgRating != null) {
@@ -364,7 +394,7 @@ fun WatchedAnalyticsContent(
                                                 color = MaterialTheme.colorScheme.primaryContainer
                                             ) {
                                                 Text(
-                                                    "${dir.count} ${if (dir.count == 1) "film" else "films"}",
+                                                    if (totalCredits != null) "${dir.count}/$totalCredits" else "${dir.count} ${if (dir.count == 1) "film" else "films"}",
                                                     fontSize = 11.sp,
                                                     fontWeight = FontWeight.SemiBold,
                                                     color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -372,6 +402,17 @@ fun WatchedAnalyticsContent(
                                                 )
                                             }
                                         }
+                                    }
+                                    if (totalCredits != null && totalCredits > 0) {
+                                        LinearProgressIndicator(
+                                            progress = { (dir.count.toFloat() / totalCredits.toFloat()).coerceIn(0f, 1f) },
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .height(4.dp)
+                                                .clip(RoundedCornerShape(2.dp)),
+                                            color = MaterialTheme.colorScheme.primary,
+                                            trackColor = MaterialTheme.colorScheme.surfaceVariant
+                                        )
                                     }
 
                                     // Sample film chips
@@ -465,11 +506,19 @@ fun WatchedAnalyticsContent(
                         }
 
                         analytics.topActors.forEachIndexed { idx, actor ->
+                            val totalCredits = personTotalCreditsCache[actor.name.trim().lowercase()]
+                            val pct = if (totalCredits != null && totalCredits > 0) {
+                                ((actor.count * 100f) / totalCredits).toInt().coerceIn(0, 100)
+                            } else null
                             Surface(
                                 shape = RoundedCornerShape(12.dp),
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                                 border = BorderStroke(1.dp, Color.White.copy(alpha = 0.05f)),
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .then(
+                                        if (onPersonClick != null) Modifier.clickable { onPersonClick(actor.name) } else Modifier
+                                    )
                             ) {
                                 Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     Row(
@@ -477,32 +526,59 @@ fun WatchedAnalyticsContent(
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        Row(
+                                            modifier = Modifier.weight(1f),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
                                             Text(
                                                 "#${idx + 1}",
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.ExtraBold,
                                                 color = MaterialTheme.colorScheme.secondary
                                             )
-                                            Text(
-                                                actor.name,
-                                                style = MaterialTheme.typography.titleSmall,
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.onSurface
-                                            )
+                                            Column(modifier = Modifier.weight(1f)) {
+                                                Text(
+                                                    actor.name,
+                                                    style = MaterialTheme.typography.titleSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = MaterialTheme.colorScheme.onSurface
+                                                )
+                                                if (onPersonClick != null) {
+                                                    Text(
+                                                        text = if (totalCredits != null && pct != null)
+                                                            "Watched ${actor.count} of $totalCredits ($pct%) · Age at release ›"
+                                                        else
+                                                            "${actor.count} watched · Tap for full work ›",
+                                                        fontSize = 10.sp,
+                                                        color = MaterialTheme.colorScheme.secondary
+                                                    )
+                                                }
+                                            }
                                         }
                                         Surface(
                                             shape = RoundedCornerShape(6.dp),
                                             color = MaterialTheme.colorScheme.secondaryContainer
                                         ) {
                                             Text(
-                                                "${actor.count} ${if (actor.count == 1) "film" else "films"}",
+                                                if (totalCredits != null) "${actor.count}/$totalCredits" else "${actor.count} ${if (actor.count == 1) "film" else "films"}",
                                                 fontSize = 11.sp,
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                                             )
                                         }
+                                    }
+                                    if (totalCredits != null && totalCredits > 0) {
+                                        LinearProgressIndicator(
+                                            progress = { (actor.count.toFloat() / totalCredits.toFloat()).coerceIn(0f, 1f) },
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .height(4.dp)
+                                                .clip(RoundedCornerShape(2.dp)),
+                                            color = MaterialTheme.colorScheme.secondary,
+                                            trackColor = MaterialTheme.colorScheme.surfaceVariant
+                                        )
                                     }
 
                                     if (actor.sampleTitles.isNotEmpty()) {

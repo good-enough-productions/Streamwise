@@ -134,6 +134,8 @@ fun HomeScreen(
     var itemPendingRemoval by remember { mutableStateOf<MediaItem?>(null) }
     var movieToMarkWatched by remember { mutableStateOf<MediaItem?>(null) }
     var showTriageSheet by remember { mutableStateOf(false) }
+    var showCouchVoteDialog by remember { mutableStateOf(false) }
+    var showShareStorefrontDialog by remember { mutableStateOf(false) }
 
     // Android Document Picker launcher for Letterboxd CSV/ZIP files
     val letterboxdFileLauncher = rememberLauncherForActivityResult(
@@ -376,6 +378,9 @@ fun HomeScreen(
                     0 -> {
                         val customPlaylists by viewModel.customPlaylists.collectAsState()
                         val pinnedHomeListIds by viewModel.pinnedHomeListIds.collectAsState()
+                        val tonightVariant by viewModel.tonightVariant.collectAsState()
+                        val isTonightVariantLocked by viewModel.isTonightVariantLocked.collectAsState()
+                        val dealtThreeCards by viewModel.dealtThreeCards.collectAsState()
                         HomeStorefrontContent(
                             watchlistItems = watchlistItems,
                             allItems = allItems,
@@ -399,7 +404,14 @@ fun HomeScreen(
                             onOpenMySubs = { selectedTab = 2 },
                             newlyArrivedItems = newlyArrivedItems,
                             onAcknowledgeNewlyArrived = { viewModel.acknowledgeNewlyArrived(it) },
-                            onAcknowledgeAllNewlyArrived = { viewModel.acknowledgeAllNewlyArrived() }
+                            onAcknowledgeAllNewlyArrived = { viewModel.acknowledgeAllNewlyArrived() },
+                            tonightVariant = tonightVariant,
+                            isTonightVariantLocked = isTonightVariantLocked,
+                            onSelectTonightVariant = { viewModel.setTonightVariant(it) },
+                            onLockTonightVariant = { viewModel.lockTonightVariant() },
+                            dealtThreeCards = dealtThreeCards,
+                            onDealThreeTonight = { viewModel.dealThreeTonight(true) },
+                            onOpenCouchVote = { showCouchVoteDialog = true }
                         )
                     }
                     // TAB 1: EXPLORE (Playlists & Podcasts, Search, Taste Picks)
@@ -513,7 +525,8 @@ fun HomeScreen(
                             allProviders = allProviders,
                             watchlistItems = watchlistItems,
                             watchedItems = watchedItems,
-                            onProviderClick = { showServiceDetailProvider = it }
+                            onProviderClick = { showServiceDetailProvider = it },
+                            onOpenShareAndPlus = { showShareStorefrontDialog = true }
                         )
                     }
                     // TAB 3: LIBRARY (Watchlist | Watched | Film Stats)
@@ -631,25 +644,38 @@ fun HomeScreen(
                                     isEnrichingVault = isEnrichingVault,
                                     vaultEnrichProgress = vaultEnrichProgress
                                 )
-                                else -> WatchedAnalyticsContent(
-                                    analytics = watchedAnalytics,
-                                    allProviders = allProviders,
-                                    watchedItems = watchedItems,
-                                    watchlistItems = watchlistItems,
-                                    selectedEra = null,
-                                    onSelectEra = { librarySubTab = 1 },
-                                    selectedGenre = null,
-                                    onSelectGenre = { librarySubTab = 1 },
-                                    selectedService = null,
-                                    onSelectService = { librarySubTab = 1 },
-                                    onMovieClick = { detailMovieItem = it },
-                                    onProviderClick = { showServiceDetailProvider = it },
-                                    onViewInDiary = { librarySubTab = 1 },
-                                    onEnrichVaultRatings = { viewModel.enrichWatchedVaultRatings() },
-                                    isEnrichingVault = isEnrichingVault,
-                                    vaultEnrichProgress = vaultEnrichProgress,
-                                    modifier = Modifier.fillMaxSize()
-                                )
+                                else -> {
+                                    val personTotalCredits by viewModel.personTotalCredits.collectAsState()
+                                    LaunchedEffect(watchedAnalytics.topDirectors, watchedAnalytics.topActors) {
+                                        val topNames = watchedAnalytics.topDirectors.map { it.name } + watchedAnalytics.topActors.map { it.name }
+                                        viewModel.prefetchTopStatsFilmographyTotals(topNames)
+                                    }
+                                    WatchedAnalyticsContent(
+                                        analytics = watchedAnalytics,
+                                        allProviders = allProviders,
+                                        watchedItems = watchedItems,
+                                        watchlistItems = watchlistItems,
+                                        selectedEra = null,
+                                        onSelectEra = { librarySubTab = 1 },
+                                        selectedGenre = null,
+                                        onSelectGenre = { librarySubTab = 1 },
+                                        selectedService = null,
+                                        onSelectService = { librarySubTab = 1 },
+                                        onMovieClick = { detailMovieItem = it },
+                                        onProviderClick = { showServiceDetailProvider = it },
+                                        personTotalCreditsCache = personTotalCredits,
+                                        onPersonClick = { personName ->
+                                            viewModel.openPersonFromStats(personName)
+                                            exploreSubTab = 1
+                                            selectedTab = 1
+                                        },
+                                        onViewInDiary = { librarySubTab = 1 },
+                                        onEnrichVaultRatings = { viewModel.enrichWatchedVaultRatings() },
+                                        isEnrichingVault = isEnrichingVault,
+                                        vaultEnrichProgress = vaultEnrichProgress,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                }
                             }
                         }
                     }
@@ -848,6 +874,7 @@ fun HomeScreen(
                 backfillProgress = backfillProgress,
                 onBackfillTmdb = { viewModel.backfillTmdbMetadataForAll(forceAll = false) },
                 onRestartOnboarding = { showOnboardingDialog = true },
+                onReopenVariants = { viewModel.reopenVariantSwitchers() },
                 isDeveloperMode = isDeveloperMode,
                 onSetDeveloperMode = { viewModel.setDeveloperMode(it) },
                 onDismiss = { showSettingsDialog = false }
@@ -1035,14 +1062,80 @@ fun HomeScreen(
             )
         }
 
+        // 2-Player Pass-the-Phone Couch Vote Dialog (Variant B)
+        if (showCouchVoteDialog) {
+            val activeIds = remember(allProviders) {
+                allProviders.filter { it.isActive || it.costPerMonth == 0.0 }.map { it.id.lowercase() }.toSet()
+            }
+            val votePool = remember(watchlistItems, activeIds) {
+                watchlistItems.filter { item ->
+                    item.providersList.any { it.lowercase() in activeIds }
+                }.ifEmpty { watchlistItems }.shuffled().take(5)
+            }
+            CouchVoteDialog(
+                candidates = votePool,
+                allProviders = allProviders,
+                onWatchWinner = { winner ->
+                    showCouchVoteDialog = false
+                    viewModel.launchAndIntendToWatch(context, winner)
+                },
+                onInspectWinner = { winner ->
+                    showCouchVoteDialog = false
+                    detailMovieItem = winner
+                },
+                onDismiss = { showCouchVoteDialog = false }
+            )
+        }
+
+        // Share & StreamWise Plus Storefront Dialog (Dual-Variant Model A <-> Model B)
+        if (showShareStorefrontDialog) {
+            val monetizationModel by viewModel.monetizationModel.collectAsState()
+            val isMonetizationLocked by viewModel.isMonetizationLocked.collectAsState()
+            val isPreviewPlusUnlocked by viewModel.isPreviewPlusUnlocked.collectAsState()
+            val rotationPlan = remember(allProviders, watchlistItems) {
+                com.example.data.util.ServiceValueCalculator.calculateRotationPlan(
+                    allProviders = allProviders,
+                    watchlistItems = watchlistItems
+                )
+            }
+            ShareAndStorefrontDialog(
+                model = monetizationModel,
+                isLocked = isMonetizationLocked,
+                isPreviewPlusUnlocked = isPreviewPlusUnlocked,
+                monthlySavings = rotationPlan.potentialMonthlySavings,
+                bestSwapName = rotationPlan.bestPausedSwap?.provider?.name,
+                onSelectModel = { viewModel.setMonetizationModel(it) },
+                onTogglePreviewPlus = { viewModel.togglePreviewPlusUnlocked() },
+                onLockModel = { viewModel.lockMonetizationModel() },
+                onShareText = {
+                    coroutineScope.launch {
+                        val msg = buildString {
+                            append("🎬 Streamwise — Cut streaming waste & pick tonight's movie in <60s (0 ads, 100% private)\n")
+                            if (rotationPlan.potentialMonthlySavings >= 1.0) {
+                                append("💰 Projected savings: ~$${rotationPlan.potentialMonthlySavings.toInt()}/mo\n")
+                            }
+                            append("👉 Try in browser: https://dannyschmidgall.com/streamwise.html")
+                        }
+                        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_SUBJECT, "Streamwise Movie & Sub Advisor")
+                            putExtra(Intent.EXTRA_TEXT, msg)
+                        }
+                        context.startActivity(Intent.createChooser(sendIntent, "Share Streamwise"))
+                    }
+                },
+                onDismiss = { showShareStorefrontDialog = false }
+            )
+        }
+
         // Expanded Movie Details Bottom Sheet
         if (detailMovieItem != null) {
             val discoveredDevices by viewModel.discoveredDevices.collectAsState()
             val castWithAges by viewModel.selectedMovieCast.collectAsState()
             val isLoadingCast by viewModel.isLoadingCast.collectAsState()
 
-            LaunchedEffect(detailMovieItem?.id) {
-                viewModel.loadMovieCastWithAges(detailMovieItem!!)
+            LaunchedEffect(detailMovieItem?.id, detailMovieItem?.tmdbId, detailMovieItem?.title) {
+                detailMovieItem?.let { viewModel.loadMovieCastWithAges(it) }
             }
 
             MovieDetailsBottomSheet(
@@ -1051,6 +1144,7 @@ fun HomeScreen(
                 discoveredDevices = discoveredDevices,
                 castWithAges = castWithAges,
                 isLoadingCast = isLoadingCast,
+                onRetryCast = { detailMovieItem?.let { viewModel.loadMovieCastWithAges(it) } },
                 onCastClick = { device, item -> viewModel.castToDevice(device, item) },
                 onDismiss = { detailMovieItem = null },
                 onWatchClick = {
@@ -4220,8 +4314,10 @@ fun MonthlyRoiContent(
     allProviders: List<StreamingProvider>,
     watchlistItems: List<MediaItem> = emptyList(),
     watchedItems: List<MediaItem> = emptyList(),
-    onProviderClick: (StreamingProvider) -> Unit = {}
+    onProviderClick: (StreamingProvider) -> Unit = {},
+    onOpenShareAndPlus: () -> Unit = {}
 ) {
+    val roiContext = LocalContext.current
     var showDetailedMath by remember { mutableStateOf(false) }
 
     val activeSubscribed = remember(allProviders) { allProviders.filter { it.isActive } }
@@ -4402,6 +4498,49 @@ fun MonthlyRoiContent(
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.outline
                         )
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            FilledTonalButton(
+                                onClick = {
+                                    val targetProvider: com.example.data.model.StreamingProvider? = weakestActive?.provider ?: bestPausedSwap?.provider ?: paidActive.firstOrNull()?.provider
+                                    val svcName = targetProvider?.name ?: "Streaming Service"
+                                    val svcCost = targetProvider?.costPerMonth ?: 15.99
+                                    val billingUrl = com.example.data.util.StreamingAppLauncher.getManageBillingUrl(targetProvider?.id ?: "", svcName)
+                                    val startMs = System.currentTimeMillis() + (28L * 86400000L)
+                                    val calIntent = Intent(Intent.ACTION_INSERT).apply {
+                                        data = android.provider.CalendarContract.Events.CONTENT_URI
+                                        putExtra(android.provider.CalendarContract.Events.TITLE, "Pause $svcName ($${String.format(Locale.US, "%.2f", svcCost)}/mo) · StreamWise Swap")
+                                        putExtra(
+                                            android.provider.CalendarContract.Events.DESCRIPTION,
+                                            "48-hour renewal reminder from StreamWise. Save ~$${String.format(Locale.US, "%.0f", potentialMonthlySavings)}/mo by pausing $svcName. Billing: $billingUrl"
+                                        )
+                                        putExtra(android.provider.CalendarContract.EXTRA_EVENT_BEGIN_TIME, startMs)
+                                        putExtra(android.provider.CalendarContract.EXTRA_EVENT_END_TIME, startMs + 30L * 60000L)
+                                    }
+                                    try {
+                                        roiContext.startActivity(calIntent)
+                                    } catch (_: Exception) {
+                                        android.widget.Toast.makeText(roiContext, "No calendar app found to insert reminder", android.widget.Toast.LENGTH_SHORT).show()
+                                    }
+                                },
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(10.dp),
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+                            ) {
+                                Text("📅 Add Swap Alert", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
+                            }
+                            OutlinedButton(
+                                onClick = onOpenShareAndPlus,
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(10.dp),
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+                            ) {
+                                Text("📤 Share / Plus", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
+                            }
+                        }
                     }
                 }
             }
@@ -6606,7 +6745,7 @@ fun WhatsNewDialog(
                 Column {
                     Text("What's New in v${BuildConfig.VERSION_NAME}", fontWeight = FontWeight.Bold)
                     Text(
-                        "Now Streaming Alerts & Reliability Polish",
+                        "Clickable Filmographies, Cast Ages & Dual Variants",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.outline
                     )
@@ -6621,9 +6760,9 @@ fun WhatsNewDialog(
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("1. 🔔 Now Streaming Alerts", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text("1. 🎬 Deep-Clickable Directors & Body-of-Work %", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                         Text(
-                            "When a watchlist movie newly arrives on one of your active streaming services, Streamwise flags it on your Tonight screen and sends one clean grouped alert.",
+                            "Tap any director or actor in Library → Stats to open their full filmography (Watched X of Y · Z%) and spot unseen gems instantly.",
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
@@ -6634,9 +6773,9 @@ fun WhatsNewDialog(
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("2. 🎬 No More Dead-End Watch Buttons", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text("2. 🃏 3-Card Tonight Deal & 👥 2-Player Couch Vote", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                         Text(
-                            "Tapping Open in [Service] now falls back smoothly to the service's web page or browser search if the native streaming app isn't installed.",
+                            "Compare Classic Spin vs. 3-Card Deal + Pass-the-Phone Couch Vote right on Tonight—plus 🎂 Cast & Age fixes on Explore.",
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
@@ -6647,9 +6786,9 @@ fun WhatsNewDialog(
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("3. 📦 Clearer Letterboxd Full-Archive Import", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text("3. 📅 1-Tap Swap Calendar & Share / Plus", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                         Text(
-                            "Added a clear note explaining Letterboxd's 50-item RSS limit plus a direct Import Full Letterboxd ZIP/CSV button right inside onboarding and Settings.",
+                            "Add a 48-hour subscription pause reminder directly to your calendar from My Subs and compare Open Indie Patron vs. StreamWise Plus.",
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
@@ -6716,6 +6855,7 @@ fun SettingsDialog(
     backfillProgress: String = "",
     onBackfillTmdb: () -> Unit = {},
     onRestartOnboarding: () -> Unit = {},
+    onReopenVariants: () -> Unit = {},
     isDeveloperMode: Boolean = false,
     onSetDeveloperMode: (Boolean) -> Unit = {},
     onDismiss: () -> Unit
@@ -7138,7 +7278,20 @@ fun SettingsDialog(
                                         modifier = Modifier.fillMaxWidth().testTag("preview_tv_couch_mode_btn"),
                                         shape = RoundedCornerShape(8.dp)
                                     ) {
-                                        Text("📺 Open TV Couch Mode", fontSize = 12.sp)
+                                        Text("📺 Preview TV Couch Mode", fontSize = 12.sp)
+                                    }
+                                    Text(
+                                        "Browser Couch Mode (streamwise-tv.html) runs in any Smart TV browser with zero install; installing this APK on Google TV/Fire TV opens Netflix, Max, Prime & Hulu apps directly.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.outline,
+                                        fontSize = 11.sp
+                                    )
+                                    OutlinedButton(
+                                        onClick = onReopenVariants,
+                                        modifier = Modifier.fillMaxWidth(),
+                                        shape = RoundedCornerShape(8.dp)
+                                    ) {
+                                        Text("🧪 Re-open Variant Switchers", fontSize = 12.sp)
                                     }
                                     FilledTonalButton(
                                         onClick = onRestartOnboarding,
@@ -7745,6 +7898,7 @@ fun MovieDetailsBottomSheet(
     onEditWatchDateClick: (() -> Unit)? = null,
     onDiscussInExplore: ((String) -> Unit)? = null,
     onActorClick: ((CastMemberWithAge) -> Unit)? = null,
+    onRetryCast: (() -> Unit)? = null,
     onSetServiceUsed: ((String) -> Unit)? = null,
     onSelectProvider: ((StreamingProvider) -> Unit)? = null
 ) {
@@ -8301,6 +8455,34 @@ fun MovieDetailsBottomSheet(
                         }
                     }
                 }
+            } else {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.padding(12.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "No cast age data loaded yet (requires TMDB key).",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f)
+                        )
+                        if (onRetryCast != null) {
+                            Spacer(modifier = Modifier.width(8.dp))
+                            OutlinedButton(
+                                onClick = onRetryCast,
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                            ) {
+                                Text("🔄 Retry", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                }
             }
 
             // User Personal Notes & Source Section
@@ -8702,7 +8884,11 @@ fun ExploreTabContent(
                         onMovieClick = onMovieClick,
                         onAddToPlaylist = { playlistPickerItem = it },
                         onJumpToSearch = { onSubTabChange(1) },
-                        onJumpToPlaylists = { onSubTabChange(0) }
+                        onJumpToPlaylists = { onSubTabChange(0) },
+                        onJumpToCastAges = {
+                            onUniversalSearchModeChange("actors")
+                            onSubTabChange(1)
+                        }
                     )
                     Spacer(modifier = Modifier.height(24.dp))
                 }
@@ -9799,4 +9985,217 @@ fun ShareAndExportDialog(
         }
     )
 }
+
+// ==========================================
+// COMPOSABLE: 2-Player Pass-the-Phone Couch Vote (Variant B)
+// ==========================================
+@Composable
+fun CouchVoteDialog(
+    candidates: List<MediaItem>,
+    allProviders: List<StreamingProvider>,
+    onWatchWinner: (MediaItem) -> Unit,
+    onInspectWinner: (MediaItem) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var phase by remember { mutableStateOf("p1") } // "p1", "handoff", "p2", "done"
+    var idx by remember { mutableStateOf(0) }
+    val p1Likes = remember { mutableStateListOf<MediaItem>() }
+    val p2Likes = remember { mutableStateListOf<MediaItem>() }
+    val providerNames = remember(allProviders) { allProviders.associate { it.id.lowercase() to it.name } }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                when (phase) {
+                    "p1" -> "👤 Player 1 · Pick ${idx + 1}/${candidates.size.coerceAtLeast(1)}"
+                    "handoff" -> "📱 Pass to Player 2"
+                    "p2" -> "👤 Player 2 · Pick ${idx + 1}/${candidates.size.coerceAtLeast(1)}"
+                    else -> "🎉 Tonight's Couch Result"
+                },
+                fontWeight = FontWeight.Bold
+            )
+        },
+        text = {
+            if (candidates.isEmpty()) {
+                Text("Add at least 2 movies to your watchlist to run a 2-player Couch Vote.", style = MaterialTheme.typography.bodySmall)
+            } else {
+                when (phase) {
+                    "handoff" -> {
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text("Player 1 locked ${p1Likes.size} pick(s).", fontWeight = FontWeight.Bold)
+                            Text("Hand the phone to Player 2 to vote on the same ${candidates.size} movies.", style = MaterialTheme.typography.bodySmall)
+                            Button(onClick = { idx = 0; phase = "p2" }) {
+                                Text("Start Player 2 Turn →")
+                            }
+                        }
+                    }
+                    "done" -> {
+                        val p1Ids = p1Likes.map { it.title.lowercase() }.toSet()
+                        val matches = p2Likes.filter { it.title.lowercase() in p1Ids }
+                        val winner = matches.firstOrNull() ?: p1Likes.firstOrNull() ?: p2Likes.firstOrNull() ?: candidates.first()
+                        val provLabel = winner.providersList.firstOrNull()?.let { providerNames[it.lowercase()] ?: it } ?: "Streaming"
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(
+                                if (matches.isNotEmpty()) "You both agreed on ${matches.size} movie(s)!"
+                                else "No exact overlap — here is your smart tie-breaker pick:",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Text(winner.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                    winner.releaseYear?.let { Text("Released $it · $provLabel", style = MaterialTheme.typography.labelSmall) }
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Button(onClick = { onWatchWinner(winner) }) {
+                                            Text("▶ Watch on $provLabel", fontSize = 11.sp)
+                                        }
+                                        OutlinedButton(onClick = { onInspectWinner(winner) }) {
+                                            Text("Details", fontSize = 11.sp)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    else -> {
+                        val current = candidates.getOrNull(idx)
+                        if (current != null) {
+                            Column(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                if (!current.imageUrl.isNullOrBlank()) {
+                                    coil.compose.AsyncImage(
+                                        model = current.imageUrl,
+                                        contentDescription = current.title,
+                                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                        modifier = Modifier
+                                            .size(width = 120.dp, height = 180.dp)
+                                            .clip(RoundedCornerShape(12.dp))
+                                    )
+                                }
+                                Text(
+                                    text = current.releaseYear?.let { "${current.title} ($it)" } ?: current.title,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                                )
+                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    OutlinedButton(onClick = {
+                                        if (idx + 1 >= candidates.size) {
+                                            phase = if (phase == "p1") "handoff" else "done"
+                                        } else {
+                                            idx++
+                                        }
+                                    }) {
+                                        Text("👎 Skip")
+                                    }
+                                    Button(onClick = {
+                                        if (phase == "p1") p1Likes.add(current) else p2Likes.add(current)
+                                        if (idx + 1 >= candidates.size) {
+                                            phase = if (phase == "p1") "handoff" else "done"
+                                        } else {
+                                            idx++
+                                        }
+                                    }) {
+                                        Text("👍 Watch!")
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text("Close") }
+        }
+    )
+}
+
+// ==========================================
+// COMPOSABLE: Share & StreamWise Plus Storefront Dialog (Model A <-> Model B)
+// ==========================================
+@Composable
+fun ShareAndStorefrontDialog(
+    model: String,
+    isLocked: Boolean,
+    isPreviewPlusUnlocked: Boolean,
+    monthlySavings: Double,
+    bestSwapName: String?,
+    onSelectModel: (String) -> Unit,
+    onTogglePreviewPlus: () -> Unit,
+    onLockModel: () -> Unit,
+    onShareText: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val isPlus = model == "plus"
+    val uriHandler = LocalUriHandler.current
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("📤 Share & Storefront Model", fontWeight = FontWeight.Bold) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Button(onClick = onShareText, modifier = Modifier.fillMaxWidth()) {
+                    Text("📤 Share Streamwise (~$${monthlySavings.toInt()}/mo saved)")
+                }
+                if (bestSwapName != null) {
+                    Text("Next suggested swap: $bestSwapName", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                }
+
+                if (!isLocked) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                        FilterChip(
+                            selected = !isPlus,
+                            onClick = { onSelectModel("patron") },
+                            label = { Text("A: 🎁 Patron", fontSize = 11.sp) },
+                            modifier = Modifier.weight(1f)
+                        )
+                        FilterChip(
+                            selected = isPlus,
+                            onClick = { onSelectModel("plus") },
+                            label = { Text("B: 💎 Plus", fontSize = 11.sp) },
+                            modifier = Modifier.weight(1f)
+                        )
+                        TextButton(onClick = onLockModel) { Text("✓ Lock", fontSize = 11.sp) }
+                    }
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (isPlus) {
+                            Text("💎 StreamWise Plus ($12/yr or $29 Lifetime)", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                            Text("Free Core Forever (Watchlist, Picker, Starter Packs) + Plus Automation (Diff Alerts, 12-Month Calendar, Unlimited Couch Votes, Cloud Sync).", style = MaterialTheme.typography.bodySmall)
+                            FilledTonalButton(onClick = onTogglePreviewPlus, modifier = Modifier.fillMaxWidth()) {
+                                Text(if (isPreviewPlusUnlocked) "✓ Previewing Plus Unlocked" else "🔓 Preview Plus Unlocked", fontSize = 11.sp)
+                            }
+                        } else {
+                            Text("🎁 Open Indie + Popcorn Tip Jar", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                            Text("100% Free Forever — zero ads, zero paywalls, zero tracking. Voluntary Patron tips fund indie development.", style = MaterialTheme.typography.bodySmall)
+                            OutlinedButton(
+                                onClick = { uriHandler.openUri("https://github.com/sponsors/good-enough-productions") },
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text("🍿 Support Indie Builder ↗", fontSize = 11.sp)
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text("Close") }
+        }
+    )
+}
+
 

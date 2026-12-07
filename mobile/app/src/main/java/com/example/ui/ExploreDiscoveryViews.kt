@@ -57,7 +57,8 @@ fun NextWatchSpinAndHistorySection(
     onMovieClick: (MediaItem) -> Unit,
     onAddToPlaylist: (CuratedListItem) -> Unit,
     onJumpToSearch: () -> Unit,
-    onJumpToPlaylists: () -> Unit
+    onJumpToPlaylists: () -> Unit,
+    onJumpToCastAges: () -> Unit = {}
 ) {
     // Deduplicate across sections so the exact same movie never appears twice on Explore
     val dedupedHistoryRecs = remember(historyRecommendations) {
@@ -88,21 +89,29 @@ fun NextWatchSpinAndHistorySection(
                 onClick = onJumpToSearch,
                 modifier = Modifier.weight(1f),
                 shape = RoundedCornerShape(12.dp),
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp)
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp)
             ) {
-                Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.width(6.dp))
-                Text("Search Movies & Actors", fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(15.dp))
+                Spacer(modifier = Modifier.width(4.dp))
+                Text("Search", fontWeight = FontWeight.Bold, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            FilledTonalButton(
+                onClick = onJumpToCastAges,
+                modifier = Modifier.weight(1.1f),
+                shape = RoundedCornerShape(12.dp),
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp)
+            ) {
+                Text("🎂 Cast & Ages", fontWeight = FontWeight.Bold, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             OutlinedButton(
                 onClick = onJumpToPlaylists,
                 modifier = Modifier.weight(1f),
                 shape = RoundedCornerShape(12.dp),
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp)
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp)
             ) {
-                Icon(Icons.Default.QueueMusic, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.width(6.dp))
-                Text("Podcast & Mood Lists", fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Icon(Icons.Default.QueueMusic, contentDescription = null, modifier = Modifier.size(15.dp))
+                Spacer(modifier = Modifier.width(4.dp))
+                Text("Lists", fontWeight = FontWeight.Bold, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
 

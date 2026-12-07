@@ -316,7 +316,8 @@ class StreamwiseScreensScreenshotTest {
         }
 
         composeTestRule.onNodeWithText("BECAUSE YOU WATCHED...").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Search Movies & Actors").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Search").assertIsDisplayed()
+        composeTestRule.onNodeWithText("🎂 Cast & Ages").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/streamwise/06_Explore_Next_Watch.png")
 
         composeTestRule.onNodeWithText("Shuffle").performClick()

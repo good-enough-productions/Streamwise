@@ -24,6 +24,7 @@ import com.example.data.model.StreamingProvider
 import com.example.data.model.WatchSession
 import com.example.data.model.GeminiAnalysisResult
 import com.example.data.model.PodcastEpisode
+import com.example.data.model.PodcastEpisodeCatalog
 import com.example.data.model.MovieNewsItem
 import com.example.data.model.CuratedList
 import com.example.data.model.CuratedListCatalog
@@ -188,6 +189,96 @@ class StreamViewModel(
         _statusMessage.value = if (enabled) "Developer Mode enabled" else "Developer Mode hidden"
     }
 
+    // Dual-Variant Tonight & Storefront State (v2.6.0)
+    private val _tonightVariant = MutableStateFlow(userPreferences.tonightVariant)
+    val tonightVariant: StateFlow<String> = _tonightVariant.asStateFlow()
+
+    private val _isTonightVariantLocked = MutableStateFlow(userPreferences.isTonightVariantLocked)
+    val isTonightVariantLocked: StateFlow<Boolean> = _isTonightVariantLocked.asStateFlow()
+
+    private val _monetizationModel = MutableStateFlow(userPreferences.monetizationModel)
+    val monetizationModel: StateFlow<String> = _monetizationModel.asStateFlow()
+
+    private val _isMonetizationLocked = MutableStateFlow(userPreferences.isMonetizationLocked)
+    val isMonetizationLocked: StateFlow<Boolean> = _isMonetizationLocked.asStateFlow()
+
+    private val _isPreviewPlusUnlocked = MutableStateFlow(userPreferences.isPreviewPlusUnlocked)
+    val isPreviewPlusUnlocked: StateFlow<Boolean> = _isPreviewPlusUnlocked.asStateFlow()
+
+    private val _dealtThreeCards = MutableStateFlow<List<Pair<String, NextWatchRecommendation>>>(emptyList())
+    val dealtThreeCards: StateFlow<List<Pair<String, NextWatchRecommendation>>> = _dealtThreeCards.asStateFlow()
+
+    private val _personTotalCredits = MutableStateFlow(parsePersonTotalsJson(userPreferences.personTotalCreditsJson))
+    val personTotalCredits: StateFlow<Map<String, Int>> = _personTotalCredits.asStateFlow()
+
+    fun setTonightVariant(variant: String) {
+        val clean = if (variant == "B") "B" else "A"
+        userPreferences.tonightVariant = clean
+        _tonightVariant.value = clean
+        if (clean == "B" && _dealtThreeCards.value.isEmpty()) {
+            dealThreeTonight(onlyMyServices = true)
+        }
+    }
+
+    fun lockTonightVariant() {
+        userPreferences.isTonightVariantLocked = true
+        _isTonightVariantLocked.value = true
+        _statusMessage.value = "Locked Tonight Flow (${if (_tonightVariant.value == "B") "3-Card Deal" else "Classic Spin"})."
+    }
+
+    fun setMonetizationModel(model: String) {
+        val clean = if (model == "plus") "plus" else "patron"
+        userPreferences.monetizationModel = clean
+        _monetizationModel.value = clean
+    }
+
+    fun togglePreviewPlusUnlocked() {
+        val next = !_isPreviewPlusUnlocked.value
+        userPreferences.isPreviewPlusUnlocked = next
+        _isPreviewPlusUnlocked.value = next
+    }
+
+    fun lockMonetizationModel() {
+        userPreferences.isMonetizationLocked = true
+        _isMonetizationLocked.value = true
+        _statusMessage.value = "Locked Storefront (${if (_monetizationModel.value == "plus") "StreamWise Plus" else "Open Indie + Patron"})."
+    }
+
+    fun reopenVariantSwitchers() {
+        userPreferences.isTonightVariantLocked = false
+        userPreferences.isMonetizationLocked = false
+        _isTonightVariantLocked.value = false
+        _isMonetizationLocked.value = false
+        _statusMessage.value = "Variant switchers re-enabled."
+    }
+
+    private fun parsePersonTotalsJson(raw: String): Map<String, Int> {
+        return try {
+            val obj = JSONObject(raw)
+            val map = mutableMapOf<String, Int>()
+            obj.keys().forEach { k ->
+                val v = obj.optInt(k, 0)
+                if (v > 0) map[k] = v
+            }
+            map
+        } catch (_: Exception) {
+            emptyMap()
+        }
+    }
+
+    private fun savePersonTotalCredit(name: String, total: Int) {
+        if (name.isBlank() || total <= 0) return
+        val key = name.trim().lowercase()
+        val updated = _personTotalCredits.value.toMutableMap()
+        updated[key] = total
+        _personTotalCredits.value = updated
+        try {
+            val obj = JSONObject()
+            updated.forEach { (k, v) -> obj.put(k, v) }
+            userPreferences.personTotalCreditsJson = obj.toString()
+        } catch (_: Exception) {}
+    }
+
     fun pinStarterPlaylists(listIds: Set<String>) {
         if (listIds.isEmpty()) return
         val updated = (_pinnedHomeListIds.value + listIds).toSet()
@@ -320,22 +411,40 @@ class StreamViewModel(
             _isLoadingCast.value = true
             _selectedMovieCast.value = emptyList()
             try {
-                val apiKey = _tmdbApiKey.value.ifEmpty {
-                    if (BuildConfig.TMDB_API_KEY != "MY_TMDB_API_KEY") BuildConfig.TMDB_API_KEY else ""
-                }
-                if (apiKey.isEmpty()) {
+                val apiKey = resolveTmdbKey()
+                if (apiKey.isBlank() || apiKey == "MY_TMDB_API_KEY") {
                     _isLoadingCast.value = false
                     return@launch
                 }
 
                 var movieId = item.tmdbId?.toIntOrNull()
-                var releaseDate: String? = null
+                var releaseDate: String? = item.releaseDate?.takeIf { it.isNotBlank() }
+                var useTvCredits = false
 
                 if (movieId == null) {
-                    val searchResp = TmdbClient.tmdbApiService.searchMovie(apiKey, item.title)
-                    val best = searchResp.results.firstOrNull()
-                    movieId = best?.id
-                    releaseDate = best?.releaseDate
+                    val smartMovie = com.example.data.remote.TmdbMatchingHelper.searchMovieSmart(
+                        TmdbClient.tmdbApiService,
+                        apiKey,
+                        item.title,
+                        item.releaseDate
+                    )
+                    if (smartMovie != null) {
+                        movieId = smartMovie.id
+                        if (releaseDate.isNullOrBlank()) releaseDate = smartMovie.releaseDate
+                    } else {
+                        val tvResp = try {
+                            TmdbClient.tmdbApiService.searchTv(
+                                apiKey,
+                                com.example.data.util.MediaTitleSanitizer.cleanCandidateTitle(item.title)
+                            )
+                        } catch (_: Exception) { null }
+                        val bestTv = tvResp?.results?.firstOrNull()
+                        if (bestTv != null) {
+                            movieId = bestTv.id
+                            if (releaseDate.isNullOrBlank()) releaseDate = bestTv.firstAirDate
+                            useTvCredits = true
+                        }
+                    }
                 }
 
                 if (movieId == null) {
@@ -343,18 +452,36 @@ class StreamViewModel(
                     return@launch
                 }
 
+                val credits = try {
+                    if (useTvCredits) {
+                        TmdbClient.tmdbApiService.getTvCredits(movieId, apiKey)
+                    } else {
+                        TmdbClient.tmdbApiService.getCredits(movieId, apiKey)
+                    }
+                } catch (_: Exception) {
+                    try {
+                        useTvCredits = !useTvCredits
+                        if (useTvCredits) TmdbClient.tmdbApiService.getTvCredits(movieId, apiKey)
+                        else TmdbClient.tmdbApiService.getCredits(movieId, apiKey)
+                    } catch (_: Exception) {
+                        null
+                    }
+                }
+
                 if (releaseDate.isNullOrBlank()) {
                     try {
-                        val details = TmdbClient.tmdbApiService.getMovieDetails(movieId, apiKey)
-                        releaseDate = details.releaseDate
+                        releaseDate = if (useTvCredits) {
+                            TmdbClient.tmdbApiService.getTvDetails(movieId, apiKey).firstAirDate
+                        } else {
+                            TmdbClient.tmdbApiService.getMovieDetails(movieId, apiKey).releaseDate
+                        }
                     } catch (e: Exception) {
                         val match = Regex("\\b(19\\d\\d|20\\d\\d)\\b").find(item.title)
                         releaseDate = match?.value
                     }
                 }
 
-                val credits = TmdbClient.tmdbApiService.getCredits(movieId, apiKey)
-                val topCast = credits.cast.take(8)
+                val topCast = (credits?.cast ?: emptyList()).take(8)
 
                 val castWithAges = topCast.map { castMember ->
                     async {
@@ -2923,6 +3050,111 @@ class StreamViewModel(
         }
     }
 
+    fun dealThreeTonight(onlyMyServices: Boolean = true) {
+        val activeIds = allProviders.value.filter { it.isActive || it.costPerMonth == 0.0 }.map { it.id }.toSet()
+        val rawPool = if (onlyMyServices) {
+            tonightQueueMatches.value.filter { rec -> rec.availableProviders.any { activeIds.contains(it) } }
+                .ifEmpty { tonightQueueMatches.value }
+        } else {
+            (_historyRecommendations.value + tonightQueueMatches.value).distinctBy {
+                com.example.data.remote.TmdbMatchingHelper.normalizeTitle(it.title)
+            }
+        }
+        val pool = rawPool.ifEmpty {
+            allMediaItems.value.filter { it.status != MediaStatus.WATCHED.name }.take(25).map { item ->
+                NextWatchRecommendation(
+                    tmdbId = item.tmdbId,
+                    title = item.title,
+                    year = item.releaseYear,
+                    posterUrl = item.imageUrl,
+                    rating = item.rating,
+                    overview = item.overview,
+                    reason = "From your saved queue",
+                    sourceSeed = item.importSource ?: "Watchlist",
+                    isInWatchlist = true,
+                    isWatched = false,
+                    isStarred = item.isStarred,
+                    matchingMediaItem = item,
+                    availableProviders = item.providersList
+                )
+            }
+        }
+        if (pool.isEmpty()) return
+
+        val used = mutableSetOf<String>()
+        fun takeOne(predicate: (NextWatchRecommendation) -> Boolean): NextWatchRecommendation? {
+            val hits = pool.filter { rec ->
+                val norm = com.example.data.remote.TmdbMatchingHelper.normalizeTitle(rec.title)
+                !used.contains(norm) && predicate(rec)
+            }
+            val chosen = hits.take(12).randomOrNull() ?: return null
+            used.add(com.example.data.remote.TmdbMatchingHelper.normalizeTitle(chosen.title))
+            return chosen
+        }
+
+        val slot1 = takeOne { it.isStarred } ?: takeOne { true }
+        val slot2 = takeOne { PodcastEpisodeCatalog.getPodcastBadgesForMovie(it.title).isNotEmpty() } ?: takeOne { true }
+        val slot3 = takeOne { (it.rating ?: 0.0) >= 7.0 } ?: takeOne { true }
+
+        val dealt = listOfNotNull(
+            slot1?.let { "⭐ Top Priority" to it },
+            slot2?.let { "🎙️ Podcast Pick" to it },
+            slot3?.let { "⚡ Crowd-Pleaser" to it }
+        )
+        _dealtThreeCards.value = dealt
+        if (slot1 != null) {
+            _spunNextWatch.value = slot1
+        }
+    }
+
+    fun openPersonFromStats(personName: String) {
+        val clean = personName.trim()
+        if (clean.isBlank()) return
+        _universalSearchQuery.value = clean
+        _universalSearchMode.value = "actors"
+        viewModelScope.launch(Dispatchers.IO) {
+            _isLoadingPersonFilmography.value = true
+            try {
+                val apiKey = resolveTmdbKey()
+                if (apiKey.isBlank() || apiKey == "MY_TMDB_API_KEY") {
+                    _statusMessage.value = "Add your TMDB API key in Settings to inspect full filmographies."
+                    return@launch
+                }
+                val resp = TmdbClient.tmdbApiService.searchPerson(apiKey, clean)
+                val top = resp.results.firstOrNull()
+                if (top != null) {
+                    loadPersonFilmography(top.id, top.name)
+                } else {
+                    _statusMessage.value = "No TMDB credits found for \"$clean\"."
+                }
+            } catch (e: Exception) {
+                _statusMessage.value = "Could not load $clean's filmography: ${e.localizedMessage}"
+            } finally {
+                _isLoadingPersonFilmography.value = false
+            }
+        }
+    }
+
+    fun prefetchTopStatsFilmographyTotals(names: List<String>) {
+        val missing = names.map { it.trim() }.filter { it.isNotBlank() && !_personTotalCredits.value.containsKey(it.lowercase()) }.distinct().take(6)
+        if (missing.isEmpty()) return
+        viewModelScope.launch(Dispatchers.IO) {
+            val apiKey = resolveTmdbKey()
+            if (apiKey.isBlank() || apiKey == "MY_TMDB_API_KEY") return@launch
+            for (name in missing) {
+                try {
+                    val sp = TmdbClient.tmdbApiService.searchPerson(apiKey, name)
+                    val top = sp.results.firstOrNull() ?: continue
+                    val credits = TmdbClient.tmdbApiService.getPersonMovieCredits(top.id, apiKey)
+                    val distinctIds = (credits.cast.map { it.id } + credits.crew.filter { it.job.equals("Director", ignoreCase = true) }.map { it.id }).toSet()
+                    if (distinctIds.isNotEmpty()) {
+                        savePersonTotalCredit(name, distinctIds.size)
+                    }
+                } catch (_: Exception) {}
+            }
+        }
+    }
+
     fun loadRecommendationsForSeed(seedItem: MediaItem? = null) {
         viewModelScope.launch(Dispatchers.IO) {
             _isLoadingHistoryRecs.value = true
@@ -3243,9 +3475,13 @@ class StreamViewModel(
                             (it.first.popularity ?: 0.0) + ((it.first.voteCount ?: 0) * 0.01)
                         }.thenByDescending { it.first.releaseDate ?: "" }
                     )
-                    .take(50)
 
-                val items = mergedCredits.map { (credit, role) ->
+                savePersonTotalCredit(person.name, mergedCredits.size)
+                if (!personNameHint.isNullOrBlank() && !personNameHint.equals(person.name, ignoreCase = true)) {
+                    savePersonTotalCredit(personNameHint, mergedCredits.size)
+                }
+
+                val items = mergedCredits.take(80).map { (credit, role) ->
                     val title = credit.title ?: "Untitled"
                     val norm = com.example.data.remote.TmdbMatchingHelper.normalizeTitle(title)
                     val existing = dbByTmdb[credit.id.toString()] ?: dbByNorm[norm]

@@ -2,6 +2,14 @@
 
 All notable changes to Streamwise will be documented in this file.
 
+## [2.6.0] - 2026-12-06
+
+### Added & Fixed ("Proud to Share / Sell" Milestone — Web + Mobile Parity)
+- **Deep-Clickable Directors & Full Body-of-Work Completion (`Streamwise #26`)**: Every Director and Actor in `Library → Stats` is clickable and shows `Watched X of Y (Z%)` completion, jumping straight into their complete TMDB filmography.
+- **Reliable Cast & Age on Explore (`Streamwise #27`)**: Fixed `LaunchedEffect` key on `(id, tmdbId, title)` so switching transient Explore movies always reloads Cast & Age, preserved `item.releaseDate`, added TV credits fallback, and added a `🎂 Cast & Ages` shortcut in Explore.
+- **Dual-Variant Tonight & Share / Plus Switchers**: Added A/B Tonight switcher (**Classic Spin** vs **3-Card Deal + 2-Player Pass-the-Phone Couch Vote**), **📅 Add Swap Alert** Android Calendar intent, and **📤 Share / Plus** storefront comparison (**Open Indie + Patron** vs **StreamWise Plus $12/yr · $29 Lifetime**).
+- **TV vs. Browser Couch Mode Clarity (`Streamwise #29`)**: Updated Settings → Guides copy explaining Browser Couch Mode vs. Native TV APK.
+
 ## [2.5.0] - 2026-12-03
 
 ### Added & Improved (Now Streaming Diff Alerts, Launcher Resilience & Letterboxd Clarity)

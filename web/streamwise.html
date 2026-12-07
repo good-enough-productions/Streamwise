@@ -920,7 +920,7 @@
       <a href="streamwise.html" class="brand-chip">
         <span class="brand-dot"></span>
         <span>StreamWise</span>
-        <span class="brand-badge">v2.5</span>
+        <span class="brand-badge">v2.6</span>
       </a>
       <nav class="topbar-links" aria-label="Streamwise Navigation">
         <a href="https://github.com/good-enough-productions/Streamwise/releases/latest" target="_blank" rel="noopener" class="topbar-link" title="Download the native Android &amp; Google TV APK (Obtainium-ready)">📱 Android App</a>
@@ -935,6 +935,9 @@
     <div class="topbar-right">
       <button type="button" class="topbar-btn dev-only-chrome" style="display:none;" onclick="window.__MH_REVIEW__?.startElementPicker()" title="Inspect or comment on any page element">
         <span>🎯</span><span class="btn-label-hide-sm">Point & Review</span>
+      </button>
+      <button type="button" class="topbar-btn" onclick="openShareAndSellModal()" title="Share StreamWise, download rotation calendar, or compare Patron vs. Plus">
+        <span>📤</span><span class="btn-label-hide-sm">Share / Plus</span>
       </button>
       <button type="button" class="topbar-btn" onclick="openSettingsModal()" title="Settings">
         <span>⚙️</span><span class="btn-label-hide-sm">Settings</span>
@@ -1005,10 +1008,16 @@
             <p class="hero-sub" id="hero-status-line">
               Loading your saved movies, active streaming services, and curated playlists…
             </p>
+            <div id="sw-tonight-variant-bar" class="chip-row" style="margin-top:10px; align-items:center;"></div>
           </div>
-          <button type="button" class="cta-primary" id="btn-spin-next" onclick="spinNextWatch()" title="Pick Tonight&#x27;s Movie">
-            🎲 Pick Tonight's Movie
-          </button>
+          <div style="display:flex; flex-direction:column; gap:8px; align-items:stretch; flex-shrink:0;">
+            <button type="button" class="cta-primary" id="btn-spin-next" onclick="runTonightPrimaryAction()" title="Pick Tonight&#x27;s Movie">
+              🎲 Pick Tonight's Movie
+            </button>
+            <button type="button" class="btn btn-sm btn-cyan" id="btn-couch-vote" onclick="openCouchVoteModal()" style="display:none; justify-content:center;" title="2-Player Pass-the-Phone Couch Vote">
+              👥 2-Player Couch Vote
+            </button>
+          </div>
         </div>
 
         <div id="tonight-savings-nudge" class="card" style="padding:12px 16px; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px; border-color:rgba(34,197,94,0.35); background:rgba(34,197,94,0.08);" onclick="switchView('services')" data-review-section="savings-nudge">
@@ -1058,33 +1067,41 @@
         <div class="card" data-review-section="companion-ecosystem">
           <div class="section-head" style="margin-bottom:12px;">
             <div>
-              <h2 class="section-title">Web, Phone, Browser &amp; Living Room — All Synced</h2>
-              <p class="section-sub">Use Streamwise on Android, spot movies while browsing with the Chrome Extension, and open Couch Mode on your TV.</p>
+              <h2 class="section-title">Web + Mobile Core · Plus Optional TV &amp; Browser Companions</h2>
+              <p class="section-sub">Use StreamWise on Web &amp; Android Phone daily—plus optional zero-install Couch Mode on your TV and 1-click Send-to-TV from Chrome.</p>
             </div>
           </div>
           <div class="companion-strip">
             <a href="https://github.com/good-enough-productions/Streamwise/releases/latest" target="_blank" rel="noopener" class="companion-tile">
               <div>
-                <div class="companion-tile-title">📱 Native Android &amp; Google TV App</div>
-                <div class="companion-tile-sub">Kotlin app for Pixel &amp; Android TV with offline Room cache, subscription rotation alerts, and Obtainium-ready GitHub OTA updates.</div>
+                <div class="companion-tile-title">📱 Android Phone App (Core)</div>
+                <div class="companion-tile-sub">Pocket watchlist, offline Room DB, Letterboxd ZIP/RSS sync, Now Streaming push alerts &amp; Obtainium OTA updates.</div>
               </div>
               <span class="companion-tile-cta">Get Android APK ↗</span>
+            </a>
+            <a href="streamwise-tv.html" class="companion-tile">
+              <div>
+                <div class="companion-tile-title">📺 Couch / TV Mode (Browser or TV APK)</div>
+                <div class="companion-tile-sub">Open <code>streamwise-tv.html</code> in any TV browser with zero install—or sideload the APK on Google TV / Fire TV to launch directly inside Netflix, Max &amp; Prime.</div>
+              </div>
+              <span class="companion-tile-cta">Open TV Wall →</span>
             </a>
             <a href="streamwise-extension.html" class="companion-tile">
               <div>
                 <div class="companion-tile-title">🧩 Chrome Companion Extension</div>
-                <div class="companion-tile-sub">Works on IMDb, Letterboxd, Reddit &amp; Spotify Podcasts — spot movies you've seen and 1-click <strong>Send to TV</strong>.</div>
+                <div class="companion-tile-sub">Lightweight lens on IMDb, Letterboxd, Reddit &amp; Spotify Podcasts with 1-click <strong>Send to TV</strong>.</div>
               </div>
               <span class="companion-tile-cta">See &amp; Install →</span>
             </a>
-            <a href="streamwise-tv.html" class="companion-tile">
-              <div>
-                <div class="companion-tile-title">📺 Couch / TV Mode</div>
-                <div class="companion-tile-sub">Zero-install 10-foot cinema wall for Fire Stick / TV browsers (or Fire TV APK) with your auto-synced <strong>Sent to TV</strong> shelf.</div>
-              </div>
-              <span class="companion-tile-cta">Open TV Wall →</span>
-            </a>
           </div>
+          <details style="margin-top:12px; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:rgba(15,23,42,0.5);">
+            <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--cyan);">❓ Browser Couch Mode vs. Native Android TV App — What's the difference?</summary>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-top:10px; font-size:12px; color:var(--muted); line-height:1.45;">
+              <div><strong style="color:#fff;">📱 Android Phone App</strong><br/>Your daily driver: edit lists, sync Letterboxd, track monthly subs, and get morning Now Streaming alerts.</div>
+              <div><strong style="color:#fff;">🌐 Browser Couch Mode</strong><br/>Zero install! Open <code>streamwise-tv.html</code> in Fire Stick Silk, Smart TV browser, or an HDMI laptop for the 10-foot poster wall.</div>
+              <div><strong style="color:#fff;">📺 Native Android TV / Fire TV App</strong><br/>The same APK installed on a TV device—supports D-pad remote focus and opens films <em>straight inside installed Netflix, Max, Hulu, Disney+, or Tubi apps</em>.</div>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -1262,10 +1279,15 @@
         </div>
 
         <div id="movie-labs-public-notice" class="card" style="display:none; border-color:rgba(56,189,248,0.35); background:rgba(56,189,248,0.07);">
-          <strong style="font-size:14px; color:#fff;">🔒 Private Homelab Engine Feature</strong>
+          <strong style="font-size:14px; color:#fff;">🎂 Cast Ages &amp; Filmographies Work Everywhere</strong>
           <p class="section-sub" style="margin-top:6px;">
-            Deep-Dive Labs (Actor Age, Career Compare, Six Degrees, and Rewatchables Recast) run against the private self-hosted PostgreSQL + 931k-title TMDB engine on <code>apps.dannyschmidgall.com</code>.
+            Career Compare, Six Degrees, and Recast use the self-hosted 931k-title database on the private portal—while <strong>Actor Age at Release</strong> and <strong>Full Filmographies</strong> work right here! Tap below to look up any actor, director, or movie cast.
           </p>
+          <div class="chip-row" style="margin-top:10px;">
+            <button type="button" class="btn btn-sm btn-cyan" onclick="switchView('search')" title="Search Movies Cast Ages">🔎 Search Movies &amp; Cast Ages</button>
+            <button type="button" class="btn btn-sm" onclick="quickSearch('Sam Rockwell')" title="Try Sam Rockwell">🎂 Try Sam Rockwell</button>
+            <button type="button" class="btn btn-sm" onclick="quickSearch('Denis Villeneuve')" title="Try Denis Villeneuve">🎬 Try Denis Villeneuve</button>
+          </div>
         </div>
 
         <!-- LAB 1: ACTOR AGE -->
@@ -1559,6 +1581,8 @@
               <p class="section-sub">Zero-math guide: see which services hold the most movies from your watchlist and which to pause next month.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-sm btn-cyan" onclick="downloadRotationIcs()" title="Download a 48-hour pre-renewal pause reminder (.ics) for your calendar">📅 Swap Reminder (.ics)</button>
+              <button type="button" class="btn btn-sm btn-amber" onclick="openShareAndSellModal()" title="Share savings summary or compare Patron vs. StreamWise Plus">📤 Share / Plus</button>
               <button type="button" class="btn btn-sm btn-green" onclick="addCustomService()" title="Add Service">➕ Add Service</button>
               <button type="button" class="btn btn-sm" onclick="resetServicesToDefault()" title="Reset Defaults">↺ Reset Defaults</button>
             </div>
@@ -1625,15 +1649,16 @@
         <!-- Version pill: tap 5 times to toggle hidden Developer Mode -->
         <div id="sw-version-trigger" onclick="handleVersionTap()" style="padding:10px 12px; border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; user-select:none;">
           <div>
-            <strong style="font-size:13px;">StreamWise v2.5.0</strong>
+            <strong style="font-size:13px;">StreamWise v2.6.0</strong>
             <div id="sw-dev-tap-hint" style="font-size:11.5px; color:var(--muted);">Clean Movie-Night Edition</div>
           </div>
-          <span class="badge" id="sw-dev-mode-badge">v2.5</span>
+          <span class="badge" id="sw-dev-mode-badge">v2.6</span>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button type="button" class="btn btn-sm" onclick="closeModal('settings-modal'); openSwTourModal();" title="Replay the 3-step StreamWise welcome walkthrough">🎓 Replay 3-Step Tour</button>
-          <button type="button" class="btn btn-sm" onclick="closeModal('settings-modal'); openSwWhatsNewModal();" title="See what's new in StreamWise v2.5">🚀 What's New (v2.5)</button>
+          <button type="button" class="btn btn-sm" onclick="closeModal('settings-modal'); openSwWhatsNewModal();" title="See what's new in StreamWise v2.6">🚀 What's New (v2.6)</button>
+          <button type="button" class="btn btn-sm btn-cyan" onclick="reopenVariantSwitchers(); closeModal('settings-modal');" title="Show the Tonight Flow &amp; Storefront A/B comparison switchers again">🧪 Re-open Variant Switchers</button>
         </div>
 
         <!-- Hidden Developer Tools (unlocked via 5x version tap) -->
@@ -1686,21 +1711,21 @@
   <div id="sw-whatsnew-modal" class="modal-backdrop" onclick="if(event.target===this) closeSwWhatsNewModal()">
     <div class="modal-box" style="max-width:540px;">
       <div class="modal-head">
-        <span class="badge badge-watchlist">🚀 What's New in StreamWise v2.5</span>
+        <span class="badge badge-watchlist">🚀 What's New in StreamWise v2.6</span>
         <button type="button" class="btn btn-sm" onclick="closeSwWhatsNewModal()" title="Close What's New">✕</button>
       </div>
       <div style="display:flex; flex-direction:column; gap:10px; font-size:13px; color:#cbd5e1; margin:10px 0 16px;">
         <div style="padding:10px 12px; border-radius:10px; background:rgba(245,158,11,0.10); border:1px solid rgba(245,158,11,0.34);">
-          <strong>🍿 Instant Cold-Start Starter Packs &amp; 💳 Big-5 Quick-Pick</strong><br/>
-          No Letterboxd account needed! Tap any of 4 offline Starter Packs (<em>Rewatchables</em>, <em>Recent Heat</em>, <em>Essential Classics</em>, or <em>Under 2 Hours</em>) to fill your queue in 1 second—and pick your apps fast with Big-5 quick toggles plus free Tubi &amp; Pluto TV on by default.
+          <strong>🔎 Zero-Dead-End Search &amp; Clickable Filmographies</strong><br/>
+          Movie &amp; actor search now resolves even without an API key, and every director &amp; actor in Cinema DNA opens their full body of work (<code>Watched X / Y</code>) with 🎂 Age at Release.
         </div>
         <div style="padding:10px 12px; border-radius:10px; background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.28);">
-          <strong>🤝 Taste Twins &amp; 🧬 Cinema DNA in Top-Level Nav</strong><br/>
-          Jump straight to your 3-Movie Taste Matcher, cinephile twins, and genre/decade/director analytics from the left sidebar.
+          <strong>🃏 3-Card Tonight Deal &amp; 👥 2-Player Couch Vote</strong><br/>
+          Compare Classic Spin vs. 3-Card Deal + Pass-the-Phone Couch Vote right on Tonight—then lock your favorite in 1 tap.
         </div>
         <div style="padding:10px 12px; border-radius:10px; background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.28);">
-          <strong>📱 Full 4-Platform Ecosystem Showcase</strong><br/>
-          Web, Native Android &amp; Google TV APK, Chrome Companion Extension, and 10-foot Couch Mode are now unified across both private and public views.
+          <strong>📅 1-Click Swap Calendar (.ics) &amp; Share / Plus Storefront</strong><br/>
+          Download 48-hour renewal pause reminders straight to your calendar and compare Open Indie Patron vs. StreamWise Plus.
         </div>
       </div>
       <div style="display:flex; justify-content:flex-end;">
@@ -1722,6 +1747,16 @@
   <!-- Add-to-Playlist Picker Modal -->
   <div id="add-to-playlist-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('add-to-playlist-modal')">
     <div class="modal-box" id="add-to-playlist-body"></div>
+  </div>
+
+  <!-- 2-Player Pass-the-Phone Couch Vote Modal (Variant B) -->
+  <div id="couch-vote-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('couch-vote-modal')">
+    <div class="modal-box" id="couch-vote-body" style="max-width:540px;"></div>
+  </div>
+
+  <!-- Share & Monetization Storefront Modal (Model A vs Model B) -->
+  <div id="share-sell-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('share-sell-modal')">
+    <div class="modal-box" id="share-sell-body" style="max-width:640px;"></div>
   </div>
 
   <!-- Non-blocking Back-Catalog Watched Date Follow-up Bar -->
@@ -1968,7 +2003,10 @@
       cinemaDna: LS_PREFIX + "sw_cinema_dna_v2",
       seedMeta: LS_PREFIX + "sw_seed_meta_v2",
       movieAlerts: LS_PREFIX + "sw_web_movie_alerts_v1",
-      starterPacks: LS_PREFIX + "sw_web_starter_packs_v1"
+      starterPacks: LS_PREFIX + "sw_web_starter_packs_v1",
+      personTotals: LS_PREFIX + "sw_person_totals_v1",
+      abTonightMode: LS_PREFIX + "sw_ab_tonight_mode_v1",
+      abMonetization: LS_PREFIX + "sw_ab_monetization_v1"
     };
 
     let appState = {
@@ -2030,6 +2068,10 @@
     // =========================================================================
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function jsArg(val) {
+      return esc(JSON.stringify(val == null ? "" : String(val)));
     }
 
     async function sendToTv(title, year, provider) {
@@ -2230,7 +2272,7 @@
       if (location.protocol.startsWith("http")) {
         if (IS_PUBLIC_VISITOR) {
           try {
-            const pubRes = await fetch("./assets/streamwise_seed.json", { cache: "no-cache" });
+            const pubRes = await fetch("./assets/streamwise_public_demo.json", { cache: "no-cache" });
             if (pubRes.ok) {
               const pubSeed = await pubRes.json();
               if (Array.isArray(pubSeed.playlists) && pubSeed.playlists.length) {
@@ -2505,7 +2547,6 @@
       const ep = eps[idx];
       appState.activePodcastTitle = title;
       appState.activePodcastIdx = idx;
-      const jsT = esc(title).replace(/'/g, "\\'");
       const spotifySearch = `https://open.spotify.com/search/${encodeURIComponent(`${ep.show} ${title}`)}`;
       const ytMusicSearch = `https://music.youtube.com/search?q=${encodeURIComponent(`${ep.show} ${title} podcast`)}`;
       bar.innerHTML = `
@@ -2513,7 +2554,7 @@
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <span class="badge" style="background:rgba(139,92,246,0.25); border-color:rgba(167,139,250,0.55); color:#ede9fe;">🎙️ ${esc(ep.show)}</span>
             ${ep.airDate ? `<span class="section-sub" style="font-size:11px;">${esc(ep.airDate)}</span>` : ""}
-            ${eps.length > 1 ? eps.map((e, i) => `<button type="button" class="chip ${i === idx ? "active" : ""}" style="padding:2px 8px; font-size:10.5px;" title="Switch to ${esc(e.show)} episode" onclick="openPodcastPlayerForTitle('${jsT}', ${i})">${esc(e.show.replace(/^The /, ""))}</button>`).join("") : ""}
+            ${eps.length > 1 ? eps.map((e, i) => `<button type="button" class="chip ${i === idx ? "active" : ""}" style="padding:2px 8px; font-size:10.5px;" title="Switch to ${esc(e.show)} episode" onclick="openPodcastPlayerForTitle(${jsArg(title)}, ${i})">${esc(e.show.replace(/^The /, ""))}</button>`).join("") : ""}
           </div>
           <div style="font-weight:800; font-size:13px; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${esc(ep.epTitle || title)}">${esc(ep.epTitle || `${ep.show}: ${title}`)}</div>
           ${ep.hosts ? `<div class="section-sub" style="font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Hosts: ${esc(ep.hosts)}</div>` : ""}
@@ -3025,6 +3066,7 @@
     function renderAll() {
       updateNavBadges();
       applyDeveloperModeUI();
+      renderTonightVariantBar();
       updateTonightSavingsNudge();
       renderStreamAlertsBanner();
       renderVibeFilters();
@@ -3290,6 +3332,253 @@
       grid.innerHTML = pool.map(m => renderMovieCardHtml(m)).join("");
     }
 
+    function getTonightVariantState() {
+      const def = { variant: "A", locked: false };
+      const st = readLS(LS_KEYS.abTonightMode, def) || def;
+      return { variant: st.variant === "B" ? "B" : "A", locked: Boolean(st.locked) };
+    }
+
+    function saveTonightVariantState(st) {
+      writeLS(LS_KEYS.abTonightMode, st);
+    }
+
+    function renderTonightVariantBar() {
+      const bar = document.getElementById("sw-tonight-variant-bar");
+      const primaryBtn = document.getElementById("btn-spin-next");
+      const voteBtn = document.getElementById("btn-couch-vote");
+      const st = getTonightVariantState();
+      if (primaryBtn) {
+        primaryBtn.textContent = st.variant === "B" ? "🃏 Deal 3 Tonight Cards" : "🎲 Pick Tonight's Movie";
+      }
+      if (voteBtn) {
+        voteBtn.style.display = st.variant === "B" ? "inline-flex" : "none";
+      }
+      if (!bar) return;
+      if (st.locked) {
+        bar.style.display = "none";
+        bar.innerHTML = "";
+        return;
+      }
+      bar.style.display = "flex";
+      bar.innerHTML = `
+        <span style="font-size:11.5px; color:var(--muted); font-weight:700;">🧪 Compare Tonight Flow:</span>
+        <button type="button" class="chip ${st.variant === "A" ? "active" : ""}" style="padding:4px 10px; font-size:11.5px;" onclick="setTonightVariant('A')">A: 🎲 Classic Spin</button>
+        <button type="button" class="chip ${st.variant === "B" ? "active" : ""}" style="padding:4px 10px; font-size:11.5px;" onclick="setTonightVariant('B')">B: 🃏 3-Card Deal + 👥 Vote</button>
+        <button type="button" class="btn btn-sm btn-green" style="padding:4px 9px; font-size:11px;" onclick="lockTonightVariant()" title="Lock the active Tonight style and hide this switcher">✓ Lock Winner</button>
+      `;
+    }
+
+    function setTonightVariant(v) {
+      const st = getTonightVariantState();
+      st.variant = v === "B" ? "B" : "A";
+      saveTonightVariantState(st);
+      renderTonightVariantBar();
+      if (st.variant === "B") {
+        dealThreeTonight();
+      } else {
+        const box = document.getElementById("spin-result-container");
+        if (box) box.style.display = "none";
+        appState.currentSpinPick = null;
+        renderTonightPicks();
+      }
+    }
+
+    function lockTonightVariant() {
+      const st = getTonightVariantState();
+      st.locked = true;
+      saveTonightVariantState(st);
+      renderTonightVariantBar();
+      showToast(`Locked Variant ${st.variant} (${st.variant === "B" ? "3-Card Deal + Couch Vote" : "Classic Spin"}). Re-open anytime in Settings.`);
+    }
+
+    function reopenVariantSwitchers() {
+      const t = getTonightVariantState();
+      t.locked = false;
+      saveTonightVariantState(t);
+      const m = getMonetizationState();
+      m.locked = false;
+      saveMonetizationState(m);
+      renderTonightVariantBar();
+      showToast("Variant switchers re-enabled on Tonight & Share/Plus.");
+    }
+
+    function runTonightPrimaryAction() {
+      const st = getTonightVariantState();
+      if (st.variant === "B") dealThreeTonight();
+      else spinNextWatch();
+    }
+
+    function dealThreeTonight() {
+      const pool = collectCandidatePool(appState.activeVibeFilter);
+      if (!pool.length) {
+        showToast("No unwatched candidates in this filter — try All Ready!");
+        return;
+      }
+      const used = new Set();
+      const takeOne = (predicate) => {
+        const hits = pool.filter(m => !used.has(normTitle(m.title)) && predicate(m));
+        if (!hits.length) return null;
+        const pick = hits[Math.floor(Math.random() * Math.min(hits.length, 15))];
+        used.add(normTitle(pick.title));
+        return pick;
+      };
+      const slots = [
+        { label: "⭐ Top Priority / Shortlist", item: takeOne(m => m.onWatchlist) || takeOne(() => true) },
+        { label: "🎙️ Podcast Companion", item: takeOne(m => Boolean(getPodcastBadge(m.title, m.sourceLabel))) || takeOne(() => true) },
+        { label: "⚡ Quick Crowd-Pleaser", item: takeOne(m => !m.runtime || m.runtime <= 115) || takeOne(() => true) }
+      ].filter(s => s.item);
+
+      appState.currentSpinPick = slots[0]?.item || null;
+      const box = document.getElementById("spin-result-container");
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="card" style="border-color:rgba(245,158,11,0.42); background:linear-gradient(135deg, rgba(245,158,11,0.10), rgba(15,23,42,0.92));">
+          <div class="section-head" style="margin-bottom:12px;">
+            <div>
+              <span class="badge badge-watchlist">🃏 Tonight's 3-Card Concierge Deal</span>
+              <p class="section-sub" style="margin-top:4px;">Three distinct paths for tonight—or launch a 60-second 2-Player Couch Vote.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-cyan" onclick="openCouchVoteModal()">👥 2-Player Couch Vote</button>
+              <button type="button" class="btn btn-sm" onclick="dealThreeTonight()">🔄 Redeal 3</button>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+            ${slots.map(({ label, item }) => {
+              const pod = getPodcastBadge(item.title, item.sourceLabel);
+              const svcs = getServicesForMovie(item);
+              const svc = svcs[0] || "Streaming";
+              const svcUrl = getServiceSearchUrl(svc, item.title);
+              return `
+                <div style="padding:12px; border-radius:12px; border:1px solid var(--border); background:rgba(15,23,42,0.75); display:flex; flex-direction:column; gap:8px;">
+                  <span class="badge" style="align-self:flex-start;">${esc(label)}</span>
+                  <div style="display:flex; gap:10px; align-items:flex-start; cursor:pointer;" onclick="openMovieModalByTitle(${jsArg(item.title)}, ${item.year || "null"}, ${item.tmdbId || "null"})">
+                    ${item.posterUrl ? `<img src="${esc(item.posterUrl)}" alt="${esc(item.title)}" style="width:62px; height:92px; object-fit:cover; border-radius:8px; flex-shrink:0;" onerror="this.style.display='none'">` : `<div style="width:62px; height:92px; border-radius:8px; background:var(--surface-2); display:grid; place-items:center; flex-shrink:0;">🎬</div>`}
+                    <div style="min-width:0;">
+                      <div style="font-weight:800; font-size:14.5px; color:#fff;">${esc(item.title)} ${item.year ? `(${item.year})` : ""}</div>
+                      <div class="section-sub" style="font-size:11.5px; margin-top:2px;">${esc(item.sourceLabel || "")}${pod ? ` · 🎙️ ${esc(pod)}` : ""}</div>
+                    </div>
+                  </div>
+                  <div class="chip-row" style="margin-top:auto;">
+                    <a href="${esc(svcUrl)}" target="_blank" rel="noopener" class="btn btn-sm btn-green prov-link">▶ ${esc(svc)} ↗</a>
+                    <button type="button" class="btn btn-sm" onclick="openMovieModalByTitle(${jsArg(item.title)}, ${item.year || "null"}, ${item.tmdbId || "null"})">🎂 Details</button>
+                    <button type="button" class="btn btn-sm btn-amber" onclick="sendToTv(${jsArg(item.title)}, ${item.year || "null"}, ${jsArg(svc)})">📺</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+      renderTonightPicks();
+    }
+
+    let couchVoteState = { deck: [], p1Idx: 0, p2Idx: 0, phase: "p1", p1Likes: [], p2Likes: [] };
+
+    function openCouchVoteModal() {
+      const pool = collectCandidatePool(appState.activeVibeFilter);
+      if (pool.length < 2) {
+        showToast("Add at least 2 movies or pick a Starter Pack to start a Couch Vote!");
+        return;
+      }
+      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
+      couchVoteState = { deck: shuffled, p1Idx: 0, p2Idx: 0, phase: "p1", p1Likes: [], p2Likes: [] };
+      renderCouchVoteModal();
+      openModal("couch-vote-modal");
+    }
+
+    function castCouchVote(liked) {
+      const st = couchVoteState;
+      if (st.phase === "p1") {
+        const m = st.deck[st.p1Idx];
+        if (liked && m) st.p1Likes.push(m);
+        st.p1Idx += 1;
+        if (st.p1Idx >= st.deck.length) st.phase = "handoff";
+      } else if (st.phase === "p2") {
+        const m = st.deck[st.p2Idx];
+        if (liked && m) st.p2Likes.push(m);
+        st.p2Idx += 1;
+        if (st.p2Idx >= st.deck.length) st.phase = "done";
+      }
+      renderCouchVoteModal();
+    }
+
+    function renderCouchVoteModal() {
+      const body = document.getElementById("couch-vote-body");
+      if (!body) return;
+      const st = couchVoteState;
+      if (st.phase === "handoff") {
+        body.innerHTML = `
+          <div class="modal-head">
+            <h2 style="font-size:17px; font-weight:800;">👥 Pass to Player 2</h2>
+            <button type="button" class="btn btn-sm" onclick="closeModal('couch-vote-modal')">✕</button>
+          </div>
+          <div style="text-align:center; padding:18px 8px; display:flex; flex-direction:column; gap:12px;">
+            <div style="font-size:40px;">📱🤝</div>
+            <h3 style="font-size:18px; font-weight:800;">Player 1 locked ${st.p1Likes.length} pick${st.p1Likes.length === 1 ? "" : "s"}!</h3>
+            <p class="section-sub">Hand the phone or laptop to Player 2 (same 5 movies, hidden votes).</p>
+            <button type="button" class="btn btn-green" style="align-self:center;" onclick="couchVoteState.phase='p2'; renderCouchVoteModal();">Start Player 2 Turn →</button>
+          </div>
+        `;
+        return;
+      }
+      if (st.phase === "done") {
+        const p1Keys = new Set(st.p1Likes.map(m => normTitle(m.title)));
+        const matches = st.p2Likes.filter(m => p1Keys.has(normTitle(m.title)));
+        const winner = matches[0] || st.p1Likes[0] || st.p2Likes[0] || st.deck[0];
+        const svcs = winner ? getServicesForMovie(winner) : [];
+        const svc = svcs[0] || "Streaming";
+        body.innerHTML = `
+          <div class="modal-head">
+            <h2 style="font-size:17px; font-weight:800;">${matches.length ? "🎉 Mutual Couch Match!" : "🎲 Tie-Breaker Pick"}</h2>
+            <button type="button" class="btn btn-sm" onclick="closeModal('couch-vote-modal')">✕</button>
+          </div>
+          ${matches.length
+            ? `<p class="section-sub" style="margin-bottom:10px;">You both agreed on <strong>${matches.length}</strong> ${matches.length === 1 ? "movie" : "movies"}!</p>`
+            : `<p class="section-sub" style="margin-bottom:10px;">Zero direct overlap on those 5—here is the top tie-breaker from your votes.</p>`}
+          ${winner ? `
+            <div style="padding:14px; border-radius:12px; border:1px solid rgba(34,197,94,0.4); background:rgba(34,197,94,0.08); display:flex; gap:12px; align-items:center;">
+              ${winner.posterUrl ? `<img src="${esc(winner.posterUrl)}" alt="${esc(winner.title)}" style="width:74px; height:110px; object-fit:cover; border-radius:8px;">` : `<div style="width:74px; height:110px; border-radius:8px; background:var(--surface-2); display:grid; place-items:center;">🎬</div>`}
+              <div style="flex:1; min-width:0;">
+                <h3 style="font-size:18px; font-weight:800;">${esc(winner.title)} ${winner.year ? `(${winner.year})` : ""}</h3>
+                <p class="section-sub" style="margin:4px 0 8px;">${esc(winner.sourceLabel || "")}</p>
+                <div class="chip-row">
+                  <a href="${esc(getServiceSearchUrl(svc, winner.title))}" target="_blank" rel="noopener" class="btn btn-sm btn-green prov-link">▶ Watch on ${esc(svc)} ↗</a>
+                  <button type="button" class="btn btn-sm btn-amber" onclick="sendToTv(${jsArg(winner.title)}, ${winner.year || "null"}, ${jsArg(svc)})">📲 Send to TV</button>
+                  <button type="button" class="btn btn-sm" onclick="closeModal('couch-vote-modal'); openMovieModalByTitle(${jsArg(winner.title)}, ${winner.year || "null"}, ${winner.tmdbId || "null"})">Details</button>
+                </div>
+              </div>
+            </div>
+          ` : ""}
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+            <button type="button" class="btn btn-sm btn-cyan" onclick="openCouchVoteModal()">🔄 New 5-Card Round</button>
+            <button type="button" class="btn btn-sm" onclick="closeModal('couch-vote-modal')">Done</button>
+          </div>
+        `;
+        return;
+      }
+      const isP1 = st.phase === "p1";
+      const idx = isP1 ? st.p1Idx : st.p2Idx;
+      const cur = st.deck[idx];
+      body.innerHTML = `
+        <div class="modal-head">
+          <h2 style="font-size:17px; font-weight:800;">${isP1 ? "👤 Player 1" : "👤 Player 2"} · Card ${idx + 1} of ${st.deck.length}</h2>
+          <button type="button" class="btn btn-sm" onclick="closeModal('couch-vote-modal')">✕</button>
+        </div>
+        <div style="text-align:center; padding:10px 6px; display:flex; flex-direction:column; gap:12px; align-items:center;">
+          ${cur.posterUrl ? `<img src="${esc(cur.posterUrl)}" alt="${esc(cur.title)}" style="width:156px; height:232px; object-fit:cover; border-radius:12px;">` : `<div style="width:156px; height:232px; border-radius:12px; background:var(--surface-2); display:grid; place-items:center; font-size:40px;">🎬</div>`}
+          <div>
+            <h3 style="font-size:20px; font-weight:800;">${esc(cur.title)} ${cur.year ? `(${cur.year})` : ""}</h3>
+            <p class="section-sub">${esc(cur.sourceLabel || cur.note || "Ready on your active subscriptions")}</p>
+          </div>
+          <div style="display:flex; gap:12px;">
+            <button type="button" class="btn btn-rose" onclick="castCouchVote(false)">👎 Not Tonight</button>
+            <button type="button" class="btn btn-green" onclick="castCouchVote(true)">👍 Yes, Watch!</button>
+          </div>
+        </div>
+      `;
+    }
+
     function spinNextWatch() {
       const pool = collectCandidatePool(appState.activeVibeFilter);
       if (!pool.length) {
@@ -3322,11 +3611,11 @@
             <h2 style="font-size:21px; font-weight:800;">${safeTitle} ${safeYear ? `(${safeYear})` : ""}</h2>
             <p class="section-sub">${esc(pick.note || "Unwatched match from your shortlist & curated playlists.")}</p>
             <div class="chip-row" style="margin-top:6px;">
-              <button type="button" class="btn btn-green" onclick="openMovieModalByTitle('${esc(pick.title).replace(/'/g, "\\'")}', ${safeYear || "null"}, ${pick.tmdbId || "null"})">🎥 Details & Streaming</button>
-              <button type="button" class="btn btn-amber" onclick="sendToTv('${esc(pick.title).replace(/'/g, "\\'")}', ${safeYear || "null"}, '${esc(pick.services?.[0] || "Streaming").replace(/'/g, "\\'")}')">📲 Send to TV</button>
+              <button type="button" class="btn btn-green" onclick="openMovieModalByTitle(${jsArg(pick.title)}, ${safeYear || "null"}, ${pick.tmdbId || "null"})">🎥 Details & Streaming</button>
+              <button type="button" class="btn btn-amber" onclick="sendToTv(${jsArg(pick.title)}, ${safeYear || "null"}, ${jsArg(pick.services?.[0] || "Streaming")})">📲 Send to TV</button>
               <button type="button" class="btn" onclick="spinNextWatch()">🔀 Spin Again</button>
-              <button type="button" class="btn btn-cyan" onclick="addToWatchlist('${esc(pick.title).replace(/'/g, "\\'")}', ${safeYear || "null"}, ${pick.tmdbId || "null"}, '${esc(pick.posterUrl || "")}')">${pick.onWatchlist ? "📌 On Watchlist" : "+ Watchlist"}</button>
-              <button type="button" class="btn" onclick="markAsWatched('${esc(pick.title).replace(/'/g, "\\'")}', ${safeYear || "null"}, ${pick.tmdbId || "null"}, '${esc(pick.posterUrl || "")}')">✓ Mark Watched</button>
+              <button type="button" class="btn btn-cyan" onclick="addToWatchlist(${jsArg(pick.title)}, ${safeYear || "null"}, ${pick.tmdbId || "null"}, ${jsArg(pick.posterUrl || "")})">${pick.onWatchlist ? "📌 On Watchlist" : "+ Watchlist"}</button>
+              <button type="button" class="btn" onclick="markAsWatched(${jsArg(pick.title)}, ${safeYear || "null"}, ${pick.tmdbId || "null"}, ${jsArg(pick.posterUrl || "")})">✓ Mark Watched</button>
             </div>
           </div>
         </div>
@@ -3353,7 +3642,7 @@
 
       chipsWrap.innerHTML = fallbackSeeds.slice(0, 6).map(s => {
         const k = makeKey(s.title, s.year);
-        return `<button type="button" class="chip ${k === appState.selectedRecSeedKey ? "active" : ""}" onclick="selectHistorySeed('${esc(k).replace(/'/g, "\\'")}')">
+        return `<button type="button" class="chip ${k === appState.selectedRecSeedKey ? "active" : ""}" onclick="selectHistorySeed(${jsArg(k)})">
           Because you watched ${esc(s.title)}
         </button>`;
       }).join("");
@@ -3504,11 +3793,9 @@
       const watched = isMovieWatched(m.title, m.year);
       const onWl = isMovieOnWatchlist(m.title, m.year);
       const safeTitle = esc(m.title);
-      const jsTitle = safeTitle.replace(/'/g, "\\'");
       // Hydrate rating/genres/poster from watched/watchlist lookup if card didn't pass them directly
       const known = appState.watched.find(w => normTitle(w.title) === normTitle(m.title)) || appState.watchlist.find(w => normTitle(w.title) === normTitle(m.title));
       const resolvedPosterUrl = m.posterUrl || known?.posterUrl || "";
-      const jsPoster = esc(resolvedPosterUrl).replace(/'/g, "\\'");
       const svcs = getServicesForMovie(m);
       const activeNames = new Set(appState.services.filter(s => s.active).map(s => s.name.toLowerCase()));
       const primarySvc = svcs.find(s => activeNames.has(String(s).toLowerCase())) || svcs[0] || "";
@@ -3547,31 +3834,31 @@
         : "";
       return `
         <article class="movie-card">
-          <div class="movie-poster-wrap" title="Inspect synopsis, cast, streaming & podcast links for ${safeTitle}" onclick="openMovieModalByTitle('${jsTitle}', ${m.year || "null"}, ${resolvedTmdbId || "null"})">
+          <div class="movie-poster-wrap" title="Inspect synopsis, cast, streaming & podcast links for ${safeTitle}" onclick="openMovieModalByTitle(${jsArg(m.title)}, ${m.year || "null"}, ${resolvedTmdbId || "null"})">
             ${imgHtml}
             <div class="poster-monogram" style="${resolvedPosterUrl ? "display:none;" : "display:flex;"}">
               <span style="font-size:22px;">🎬</span>
               <span>${safeTitle}</span>
             </div>
             ${topBadgeHtml}
-            ${podShow ? `<button type="button" onclick="event.stopPropagation(); openPodcastPlayerForTitle('${jsTitle}')" title="${esc(podTip)}" class="poster-top-badge prov-link" style="top:auto; right:auto; bottom:6px; left:6px; max-width:calc(100% - 12px); overflow:hidden; text-overflow:ellipsis; background:rgba(30,27,75,0.94); color:#ddd6fe; border:1px solid rgba(167,139,250,0.55);">🎙️ ${esc(podEps.length > 1 ? podEps.map(e => e.show.replace(/^The /, "").replace("How Did This Get Made?", "HDTGM")).join(" · ") : podShow.replace(/^The /, ""))}</button>` : ""}
+            ${podShow ? `<button type="button" onclick="event.stopPropagation(); openPodcastPlayerForTitle(${jsArg(m.title)})" title="${esc(podTip)}" class="poster-top-badge prov-link" style="top:auto; right:auto; bottom:6px; left:6px; max-width:calc(100% - 12px); overflow:hidden; text-overflow:ellipsis; background:rgba(30,27,75,0.94); color:#ddd6fe; border:1px solid rgba(167,139,250,0.55);">🎙️ ${esc(podEps.length > 1 ? podEps.map(e => e.show.replace(/^The /, "").replace("How Did This Get Made?", "HDTGM")).join(" · ") : podShow.replace(/^The /, ""))}</button>` : ""}
           </div>
           <div class="movie-body">
-            <div class="movie-title" title="Open full movie details & cast for ${safeTitle}" onclick="openMovieModalByTitle('${jsTitle}', ${m.year || "null"}, ${resolvedTmdbId || "null"})">
+            <div class="movie-title" title="Open full movie details & cast for ${safeTitle}" onclick="openMovieModalByTitle(${jsArg(m.title)}, ${m.year || "null"}, ${resolvedTmdbId || "null"})">
               ${safeTitle} ${m.year ? `<span style="color:var(--muted); font-weight:600;">(${m.year})</span>` : ""}
             </div>
             ${metaBadges.length ? `<div class="chip-row" style="gap:5px;">${metaBadges.join("")}</div>` : ""}
             <div class="movie-meta">${esc(textParts.join(" • ") || (onWl ? "Saved in your Watchlist" : ""))}</div>
             <div class="movie-actions">
               ${watched ? `<span class="badge badge-watched" title="Already marked as Watched">✓ Seen</span>` : `
-                <button type="button" class="btn btn-sm btn-primary-act ${onWl ? "btn-cyan" : "btn-green"}" title="${onWl ? "Already saved to your Watchlist" : `Save "${safeTitle}" to your Watchlist`}" onclick="addToWatchlist('${jsTitle}', ${m.year || "null"}, ${resolvedTmdbId || "null"}, '${jsPoster}')">
+                <button type="button" class="btn btn-sm btn-primary-act ${onWl ? "btn-cyan" : "btn-green"}" title="${onWl ? "Already saved to your Watchlist" : `Save "${safeTitle}" to your Watchlist`}" onclick="addToWatchlist(${jsArg(m.title)}, ${m.year || "null"}, ${resolvedTmdbId || "null"}, ${jsArg(resolvedPosterUrl)})">
                   ${onWl ? "★ Saved" : "+ Save"}
                 </button>
               `}
               ${watched ? "" : `<button type="button" class="btn btn-sm ${isMovieAlertEnabled(m.title) ? "btn-cyan" : ""}" data-sw-alert-act="toggle-bell" data-sw-title="${safeTitle}" data-sw-year="${esc(m.year || "")}" data-sw-tmdbid="${esc(resolvedTmdbId || "")}" title="${isMovieAlertEnabled(m.title) ? "Streaming alert armed — click to mute" : `Alert me when &quot;${safeTitle}&quot; hits my active streaming services`}">${isMovieAlertEnabled(m.title) ? "🔔" : "🔕"}</button>`}
-              ${watched ? "" : `<button type="button" class="btn btn-sm btn-amber" title="Send &quot;${safeTitle}&quot; to your Living Room TV shelf" onclick="sendToTv('${jsTitle}', ${m.year || "null"}, '${esc(primarySvc || "Streaming").replace(/'/g, "\\'")}')">📺</button>`}
-              <button type="button" class="btn btn-sm" title="Add &quot;${safeTitle}&quot; to a custom playlist" onclick="openAddToPlaylistModal('${jsTitle}', ${m.year || "null"}, ${resolvedTmdbId || "null"})">+ List</button>
-              ${watched ? "" : `<button type="button" class="btn btn-sm" title="Mark as already watched (defaults to no diary date — optional date picker appears after click)" onclick="markAsWatched('${jsTitle}', ${m.year || "null"}, ${resolvedTmdbId || "null"}, '${jsPoster}')">✓</button>`}
+              ${watched ? "" : `<button type="button" class="btn btn-sm btn-amber" title="Send &quot;${safeTitle}&quot; to your Living Room TV shelf" onclick="sendToTv(${jsArg(m.title)}, ${m.year || "null"}, ${jsArg(primarySvc || "Streaming")})">📺</button>`}
+              <button type="button" class="btn btn-sm" title="Add &quot;${safeTitle}&quot; to a custom playlist" onclick="openAddToPlaylistModal(${jsArg(m.title)}, ${m.year || "null"}, ${resolvedTmdbId || "null"})">+ List</button>
+              ${watched ? "" : `<button type="button" class="btn btn-sm" title="Mark as already watched (defaults to no diary date — optional date picker appears after click)" onclick="markAsWatched(${jsArg(m.title)}, ${m.year || "null"}, ${resolvedTmdbId || "null"}, ${jsArg(resolvedPosterUrl)})">✓</button>`}
             </div>
           </div>
         </article>
@@ -3594,29 +3881,175 @@
       executeUniversalSearch();
     }
 
+    function searchLocalCatalog(q) {
+      const nq = normTitle(q);
+      const rawLower = q.toLowerCase();
+      const movieMap = new Map();
+      const addLocalMovie = (m, sourceLabel) => {
+        if (!m || !m.title) return;
+        const t = String(m.title);
+        const dirs = (m.directors || []).map(d => d.name || "").join(" ");
+        const castStr = (m.cast || []).map(c => c.name || "").join(" ");
+        const hay = `${t} ${m.year || ""} ${dirs} ${castStr} ${m.note || ""}`.toLowerCase();
+        if (!hay.includes(rawLower) && !normTitle(t).includes(nq)) return;
+        const k = makeKey(t, m.year);
+        if (movieMap.has(k)) return;
+        movieMap.set(k, {
+          tmdbId: m.tmdbId || null,
+          title: t,
+          year: m.year || null,
+          posterUrl: m.posterUrl || "",
+          note: m.tmdbRating ? `★${Number(m.tmdbRating).toFixed(1)} · ${sourceLabel}` : sourceLabel,
+          tmdbRating: m.tmdbRating || null,
+          tmdbVotes: m.tmdbVotes || null,
+          genres: m.genres || [],
+          sourceLabel,
+          onWatchlist: isMovieOnWatchlist(t, m.year)
+        });
+      };
+
+      (appState.watchlist || []).forEach(w => addLocalMovie(w, "Your Watchlist"));
+      (appState.watched || []).forEach(w => addLocalMovie(w, "Watched Diary"));
+      allPlaylists().forEach(pl => (pl.items || pl.movies || []).forEach(it => addLocalMovie(it, pl.title)));
+      (DEFAULT_STARTER_PACKS || []).forEach(pk => (pk.fallbackItems || []).forEach(it => addLocalMovie(it, pk.title)));
+
+      const personMap = new Map();
+      const addPersonHit = (name, id, dept, filmTitle) => {
+        if (!name) return;
+        const nl = name.toLowerCase();
+        if (!nl.includes(rawLower)) return;
+        const existing = personMap.get(nl);
+        if (existing) {
+          if (id && !existing.id) existing.id = id;
+          if (filmTitle && existing.known_for.length < 3 && !existing.known_for.some(k => k.title === filmTitle)) {
+            existing.known_for.push({ title: filmTitle });
+          }
+          return;
+        }
+        personMap.set(nl, {
+          id: id || null,
+          name,
+          known_for_department: dept || "Talent",
+          profile_path: "",
+          known_for: filmTitle ? [{ title: filmTitle }] : []
+        });
+      };
+      (appState.watched || []).forEach(w => {
+        (w.directors || []).forEach(d => addPersonHit(d.name, d.id, "Directing", w.title));
+        (w.cast || []).forEach(c => addPersonHit(c.name, c.id, "Acting", w.title));
+      });
+      return { movies: Array.from(movieMap.values()), people: Array.from(personMap.values()) };
+    }
+
+    async function fetchItunesMovieSearch(q, attribute = "") {
+      try {
+        const attrParam = attribute ? `&attribute=${encodeURIComponent(attribute)}` : "";
+        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=movie&country=US&limit=15${attrParam}`);
+        if (!res.ok) return [];
+        const json = await res.json();
+        return (json.results || []).map(r => ({
+          id: null,
+          itunesId: r.trackId,
+          title: r.trackName,
+          release_date: r.releaseDate || "",
+          poster_path: "",
+          posterUrl: r.artworkUrl100 ? r.artworkUrl100.replace("100x100bb", "500x500bb") : "",
+          overview: r.longDescription || r.shortDescription || "",
+          director: r.artistName || "",
+          genre: r.primaryGenreName || "",
+          runtime: r.trackTimeMillis ? Math.round(r.trackTimeMillis / 60000) : null,
+          vote_average: 0,
+          sourceLabel: "iTunes Catalog"
+        })).filter(m => m.title);
+      } catch {
+        return [];
+      }
+    }
+
     async function executeUniversalSearch() {
       const q = document.getElementById("universal-search-input").value.trim();
       if (!q) return;
       document.getElementById("person-filmography-panel").style.display = "none";
       const area = document.getElementById("search-results-area");
       area.style.display = "flex";
-      area.innerHTML = `<div class="card"><p class="section-sub">Searching TMDB for "${esc(q)}"…</p></div>`;
+      area.innerHTML = `<div class="card"><p class="section-sub">Searching movies, shows, actors &amp; directors for "${esc(q)}"…</p></div>`;
 
+      const localHits = searchLocalCatalog(q);
       const apiKey = appState.config.tmdbKey || DEFAULT_CONFIG.tmdbKey;
+      let movies = [];
+      let tv = [];
+      let people = [];
+
+      // Tier 1: TMDB (when key configured or localhost proxy available)
       try {
         const [movieRes, tvRes, personRes] = await Promise.all([
           tmdbFetch(`search/movie?api_key=${encodeURIComponent(apiKey)}&query=${encodeURIComponent(q)}`),
           tmdbFetch(`search/tv?api_key=${encodeURIComponent(apiKey)}&query=${encodeURIComponent(q)}`),
           tmdbFetch(`search/person?api_key=${encodeURIComponent(apiKey)}&query=${encodeURIComponent(q)}`)
         ]);
-        const movies = movieRes.ok ? ((await movieRes.json()).results || []) : [];
-        const tv = tvRes.ok ? ((await tvRes.json()).results || []) : [];
-        const people = personRes.ok ? ((await personRes.json()).results || []) : [];
-        appState.lastSearchData = { query: q, movies, tv, people };
-        renderSearchResults(appState.lastSearchData);
-      } catch {
-        area.innerHTML = `<div class="card"><p class="section-sub">Unable to reach TMDB right now. Check your network or API key in Settings.</p></div>`;
+        if (movieRes.ok) movies = (await movieRes.json()).results || [];
+        if (tvRes.ok) tv = (await tvRes.json()).results || [];
+        if (personRes.ok) people = (await personRes.json()).results || [];
+      } catch {}
+
+      // Tier 2: Homelab /movie-api/search/omni (Back Office without client TMDB key)
+      if (!IS_PUBLIC_VISITOR && !movies.length && !people.length && location.protocol.startsWith("http")) {
+        try {
+          const mh = await movieApiFetch(`search/omni?q=${encodeURIComponent(q)}`);
+          if (mh) {
+            const mhMovies = [...(mh.movies || []), ...(mh.library || []), ...(mh.watchlist || [])];
+            const seenM = new Set();
+            movies = mhMovies.filter(m => {
+              const k = normTitle(m.title || "");
+              if (!k || seenM.has(k)) return false;
+              seenM.add(k);
+              return true;
+            }).map(m => ({
+              id: m.tmdb_id || m.id || null,
+              title: m.title,
+              release_date: m.release_date || (m.year ? `${m.year}-01-01` : ""),
+              poster_path: m.poster_path || "",
+              vote_average: m.vote_average || 0
+            }));
+            people = (mh.people || []).map(p => ({
+              id: p.id || p.tmdb_id || null,
+              name: p.name,
+              profile_path: p.profile_path || "",
+              known_for_department: p.known_for_department || "Talent",
+              known_for: p.known_for || []
+            }));
+          }
+        } catch {}
       }
+
+      // Tier 3: Zero-key CORS-safe iTunes + Local fallback (Public Visitor Mode / Offline)
+      if (!movies.length) {
+        const itHits = await fetchItunesMovieSearch(q);
+        movies = itHits;
+      }
+      if (!people.length && localHits.people.length) {
+        people = localHits.people;
+      }
+      if (!people.length && /\s/.test(q)) {
+        // Check if query looks like a director/actor name via iTunes director/actor search
+        const [dirHits, actHits] = await Promise.all([
+          fetchItunesMovieSearch(q, "directorTerm"),
+          fetchItunesMovieSearch(q, "actorTerm")
+        ]);
+        const combinedCreditHits = [...dirHits, ...actHits];
+        if (combinedCreditHits.length) {
+          people.push({
+            id: null,
+            name: q,
+            known_for_department: dirHits.length >= actHits.length ? "Directing" : "Acting",
+            profile_path: "",
+            known_for: combinedCreditHits.slice(0, 3).map(h => ({ title: h.title }))
+          });
+        }
+      }
+
+      appState.lastSearchData = { query: q, movies, tv, people, localMovies: localHits.movies };
+      renderSearchResults(appState.lastSearchData);
     }
 
     function renderSearchResults(data) {
@@ -3636,7 +4069,7 @@
                   ? `<img src="${esc(tmdbImg(p.profile_path, "w185"))}" alt="${esc(p.name)}" onerror="this.style.display='none'">`
                   : esc((p.name || "?").slice(0, 2));
                 return `
-                  <div class="person-pill-card" onclick="openPersonFilmography(${p.id})">
+                  <div class="person-pill-card" onclick="openPersonFilmography(${p.id ? Number(p.id) : "null"}, ${jsArg(p.name)})">
                     <div class="person-avatar">${img}</div>
                     <div style="min-width:0; flex:1;">
                       <div style="font-weight:800; font-size:14px;">${esc(p.name)}</div>
@@ -3652,26 +4085,41 @@
       }
 
       if (showTitles) {
-        const combined = [
-          ...data.movies.slice(0, 12).map(m => ({
-            tmdbId: m.id,
+        const seenKeys = new Set();
+        const combined = [];
+        const pushUnique = (item) => {
+          const k = normTitle(item.title || "");
+          if (!k || seenKeys.has(k)) return;
+          seenKeys.add(k);
+          combined.push(item);
+        };
+        (data.localMovies || []).slice(0, 8).forEach(pushUnique);
+        (data.movies || []).slice(0, 12).forEach(m => {
+          const yr = m.release_date ? Number(String(m.release_date).slice(0, 4)) : null;
+          pushUnique({
+            tmdbId: m.id || null,
             title: m.title,
-            year: m.release_date ? Number(m.release_date.slice(0, 4)) : null,
-            posterUrl: tmdbImg(m.poster_path, "w342"),
-            note: m.vote_average ? `Movie ★${m.vote_average.toFixed(1)}` : "Movie",
-            sourceLabel: "TMDB Movie",
-            onWatchlist: isMovieOnWatchlist(m.title, m.release_date ? Number(m.release_date.slice(0, 4)) : null)
-          })),
-          ...data.tv.slice(0, 6).map(t => ({
-            tmdbId: t.id,
+            year: yr,
+            posterUrl: m.posterUrl || tmdbImg(m.poster_path, "w342"),
+            note: m.vote_average ? `Movie ★${Number(m.vote_average).toFixed(1)}` : (m.sourceLabel || "Movie"),
+            tmdbRating: m.vote_average || null,
+            sourceLabel: m.sourceLabel || "TMDB Movie",
+            onWatchlist: isMovieOnWatchlist(m.title, yr)
+          });
+        });
+        (data.tv || []).slice(0, 6).forEach(t => {
+          const yr = t.first_air_date ? Number(String(t.first_air_date).slice(0, 4)) : null;
+          pushUnique({
+            tmdbId: t.id || null,
             title: t.name,
-            year: t.first_air_date ? Number(t.first_air_date.slice(0, 4)) : null,
+            year: yr,
             posterUrl: tmdbImg(t.poster_path, "w342"),
-            note: t.vote_average ? `TV ★${t.vote_average.toFixed(1)}` : "TV Series",
+            note: t.vote_average ? `TV ★${Number(t.vote_average).toFixed(1)}` : "TV Series",
+            tmdbRating: t.vote_average || null,
             sourceLabel: "TMDB Series",
-            onWatchlist: isMovieOnWatchlist(t.name, t.first_air_date ? Number(t.first_air_date.slice(0, 4)) : null)
-          }))
-        ];
+            onWatchlist: isMovieOnWatchlist(t.name, yr)
+          });
+        });
         if (combined.length) {
           html += `
             <div class="card">
@@ -3688,23 +4136,161 @@
       area.innerHTML = html;
     }
 
-    async function openPersonFilmography(personId) {
+    function savePersonTotalCache(name, personId, totalCount) {
+      if (!name || !totalCount) return;
+      try {
+        const cur = readLS(LS_KEYS.personTotals, {}) || {};
+        cur[normTitle(name)] = { id: personId || null, total: Number(totalCount), updatedAt: Date.now() };
+        writeLS(LS_KEYS.personTotals, cur);
+      } catch {}
+    }
+
+    async function openPersonFilmography(personId, personNameHint = "") {
       switchView("search");
       const resultsArea = document.getElementById("search-results-area");
       if (resultsArea) resultsArea.style.display = "none";
       const panel = document.getElementById("person-filmography-panel");
       panel.style.display = "block";
-      panel.innerHTML = `<p class="section-sub">Loading full filmography & Age at Release…</p>`;
+      panel.innerHTML = `<p class="section-sub">Loading full filmography &amp; Age at Release${personNameHint ? ` for <strong>${esc(personNameHint)}</strong>` : ""}…</p>`;
       window.scrollTo({ top: 0, behavior: "smooth" });
 
       const apiKey = appState.config.tmdbKey || DEFAULT_CONFIG.tmdbKey;
+      let resolvedPersonId = personId || null;
+      let person = null;
+      let creditsJson = null;
+
       try {
-        const [detailRes, creditsRes] = await Promise.all([
-          tmdbFetch(`person/${personId}?api_key=${encodeURIComponent(apiKey)}`),
-          tmdbFetch(`person/${personId}/movie_credits?api_key=${encodeURIComponent(apiKey)}`)
-        ]);
-        const person = await detailRes.json();
-        const creditsJson = await creditsRes.json();
+        if (!resolvedPersonId && personNameHint) {
+          const spRes = await tmdbFetch(`search/person?api_key=${encodeURIComponent(apiKey)}&query=${encodeURIComponent(personNameHint)}`);
+          if (spRes.ok) {
+            const sp = await spRes.json();
+            resolvedPersonId = sp.results?.[0]?.id || null;
+          }
+          if (!resolvedPersonId && !IS_PUBLIC_VISITOR && location.protocol.startsWith("http")) {
+            try {
+              const mhList = await movieApiFetch(`actor-age/search-person?query=${encodeURIComponent(personNameHint)}`);
+              resolvedPersonId = mhList?.[0]?.id || null;
+            } catch {}
+          }
+        }
+
+        if (resolvedPersonId) {
+          const [detailRes, creditsRes] = await Promise.all([
+            tmdbFetch(`person/${resolvedPersonId}?api_key=${encodeURIComponent(apiKey)}`),
+            tmdbFetch(`person/${resolvedPersonId}/movie_credits?api_key=${encodeURIComponent(apiKey)}`)
+          ]);
+          if (detailRes.ok && creditsRes.ok) {
+            const pJson = await detailRes.json();
+            const cJson = await creditsRes.json();
+            if (pJson && !pJson.error && cJson && !cJson.error) {
+              person = pJson;
+              creditsJson = cJson;
+            }
+          }
+        }
+
+        // Homelab /movie-api/ fallback for Back Office without TMDB key
+        if (!creditsJson && resolvedPersonId && !IS_PUBLIC_VISITOR && location.protocol.startsWith("http")) {
+          try {
+            const mhCareer = await movieApiFetch(`career/${resolvedPersonId}`);
+            if (mhCareer && Array.isArray(mhCareer.credits)) {
+              person = {
+                id: resolvedPersonId,
+                name: mhCareer.name || personNameHint || "Filmmaker",
+                birthday: mhCareer.birthday || "",
+                deathday: mhCareer.deathday || "",
+                known_for_department: mhCareer.known_for_department || "Film",
+                biography: mhCareer.biography || "",
+                profile_path: mhCareer.profile_path || ""
+              };
+              creditsJson = {
+                cast: mhCareer.credits.filter(c => c.media_type === "movie").map(c => ({
+                  id: c.id,
+                  title: c.title,
+                  release_date: c.release_date || (c.release_year ? `${c.release_year}-01-01` : ""),
+                  character: c.character || c.role || "",
+                  poster_path: c.poster_path || "",
+                  vote_average: c.vote_average || 0,
+                  popularity: c.popularity || 0
+                })),
+                crew: []
+              };
+            }
+          } catch {}
+        }
+
+        // Public/Offline fallback: local Cinema DNA / Watchlist + Apple iTunes credits
+        if (!creditsJson) {
+          const targetName = personNameHint || "Filmmaker";
+          const targetNorm = normTitle(targetName);
+          const fallbackMap = new Map();
+          const addLocalCredit = (m, role) => {
+            if (!m || !m.title) return;
+            const k = normTitle(m.title);
+            if (fallbackMap.has(k)) return;
+            fallbackMap.set(k, {
+              tmdbId: m.tmdbId || null,
+              title: m.title,
+              releaseDate: m.year ? `${m.year}-01-01` : "",
+              year: m.year || null,
+              roles: [role],
+              posterPath: "",
+              posterUrl: m.posterUrl || "",
+              vote: m.tmdbRating || 0,
+              popularity: 10,
+              ageLabel: ""
+            });
+          };
+          (appState.watched || []).forEach(w => {
+            if ((w.directors || []).some(d => normTitle(d.name) === targetNorm)) addLocalCredit(w, "Director");
+            if ((w.cast || []).some(c => normTitle(c.name) === targetNorm)) addLocalCredit(w, "Actor");
+          });
+          (appState.watchlist || []).forEach(w => {
+            if ((w.directors || []).some(d => normTitle(d.name) === targetNorm)) addLocalCredit(w, "Director");
+            if ((w.cast || []).some(c => normTitle(c.name) === targetNorm)) addLocalCredit(w, "Actor");
+          });
+          const [itDir, itAct] = await Promise.all([
+            fetchItunesMovieSearch(targetName, "directorTerm"),
+            fetchItunesMovieSearch(targetName, "actorTerm")
+          ]);
+          [...itDir.map(x => ({ ...x, _role: "Director" })), ...itAct.map(x => ({ ...x, _role: "Actor" }))].forEach(it => {
+            const yr = it.release_date ? Number(String(it.release_date).slice(0, 4)) : null;
+            const k = normTitle(it.title);
+            if (!fallbackMap.has(k)) {
+              fallbackMap.set(k, {
+                tmdbId: null,
+                title: it.title,
+                releaseDate: it.release_date ? String(it.release_date).slice(0, 10) : "",
+                year: yr,
+                roles: [it._role],
+                posterPath: "",
+                posterUrl: it.posterUrl || "",
+                vote: 0,
+                popularity: 5,
+                ageLabel: ""
+              });
+            }
+          });
+          const fallbackCredits = Array.from(fallbackMap.values());
+          if (!fallbackCredits.length) {
+            panel.innerHTML = `<p class="section-sub">No filmography credits found for "${esc(targetName)}" right now. Add a free TMDB API key in Settings (Developer Mode) for complete global credits.</p>`;
+            return;
+          }
+          appState.activePerson = {
+            id: resolvedPersonId || null,
+            name: targetName,
+            birthday: "",
+            deathday: "",
+            department: itDir.length >= itAct.length ? "Directing" : "Acting",
+            bio: "Showing local library + iTunes catalog credits (connect a free TMDB key in Settings for complete filmographies & exact birth-year ages).",
+            profileUrl: "",
+            credits: fallbackCredits
+          };
+          savePersonTotalCache(targetName, resolvedPersonId, fallbackCredits.length);
+          renderPersonFilmography();
+          renderWatchedView();
+          return;
+        }
 
         const creditMap = new Map();
         const birthYear = person.birthday && /^\d{4}/.test(person.birthday) ? Number(person.birthday.slice(0, 4)) : null;
@@ -3768,9 +4354,11 @@
           profileUrl: tmdbImg(person.profile_path, "w185"),
           credits
         };
+        savePersonTotalCache(person.name, person.id, credits.length);
         renderPersonFilmography();
+        renderWatchedView();
       } catch {
-        panel.innerHTML = `<p class="section-sub">Failed to load person filmography from TMDB.</p>`;
+        panel.innerHTML = `<p class="section-sub">Failed to load person filmography right now.</p>`;
       }
     }
 
@@ -3812,7 +4400,7 @@
             </div>
           </div>
           <div style="display:flex; gap:6px; align-items:flex-start;">
-            <a href="https://www.themoviedb.org/person/${p.id}" target="_blank" rel="noopener" class="btn btn-sm prov-link" title="Open ${esc(p.name)} profile on TMDB ↗">TMDB ↗</a>
+            ${p.id ? `<a href="https://www.themoviedb.org/person/${p.id}" target="_blank" rel="noopener" class="btn btn-sm prov-link" title="Open ${esc(p.name)} profile on TMDB ↗">TMDB ↗</a>` : ""}
             <button type="button" class="btn btn-sm" title="Close filmography and show search results" onclick="document.getElementById('person-filmography-panel').style.display='none'; if(document.getElementById('search-results-area')) document.getElementById('search-results-area').style.display='flex';">← Back to Results</button>
           </div>
         </div>
@@ -3838,9 +4426,7 @@
             const watched = isMovieWatched(c.title, c.year);
             const onWl = isMovieOnWatchlist(c.title, c.year);
             const safeT = esc(c.title);
-            const jsT = safeT.replace(/'/g, "\\'");
-            const poster = tmdbImg(c.posterPath, "w154");
-            const jsPoster = esc(poster).replace(/'/g, "\\'");
+            const poster = c.posterUrl || tmdbImg(c.posterPath, "w154");
             const podEps = getPodcastEpisodes(c.title);
             const podTip = podEps.length ? getPodcastTooltip(c.title, podEps[0].show) : "";
             return `
@@ -3850,22 +4436,22 @@
                     ${poster ? `<img src="${esc(poster)}" alt="${safeT}" loading="lazy" onerror="this.style.display='none'">` : "🎬"}
                   </div>
                   <div style="min-width:0;">
-                    <div style="font-weight:800; font-size:13.5px; cursor:pointer;" title="Inspect ${safeT} details, streaming & cast" onclick="openMovieModalByTitle('${jsT}', ${c.year || "null"}, ${c.tmdbId})">
+                    <div style="font-weight:800; font-size:13.5px; cursor:pointer;" title="Inspect ${safeT} details, streaming & cast" onclick="openMovieModalByTitle(${jsArg(c.title)}, ${c.year || "null"}, ${c.tmdbId || "null"})">
                       ${safeT} ${c.year ? `<span style="color:var(--muted);">(${c.year})</span>` : ""}
                     </div>
                     <div class="chip-row" style="margin-top:4px; gap:5px;">
                       ${c.ageLabel ? `<span class="badge badge-age" title="${esc(p.name)} was ${esc(c.ageLabel.toLowerCase())}">🎂 ${esc(c.ageLabel)}</span>` : ""}
                       <span class="badge">${esc(c.roles.slice(0, 2).join(" • "))}</span>
                       ${c.vote ? renderRatingLinkHtml(c.vote, null, c.tmdbId, c.title, c.year) : ""}
-                      ${podEps.length ? `<button type="button" class="badge prov-link" style="background:rgba(139,92,246,0.2); border-color:rgba(167,139,250,0.45); color:#ddd6fe;" title="${esc(podTip)}" onclick="openPodcastPlayerForTitle('${jsT}')">🎙️ ${esc(podEps[0].show.replace(/^The /, ""))}</button>` : ""}
+                      ${podEps.length ? `<button type="button" class="badge prov-link" style="background:rgba(139,92,246,0.2); border-color:rgba(167,139,250,0.45); color:#ddd6fe;" title="${esc(podTip)}" onclick="openPodcastPlayerForTitle(${jsArg(c.title)})">🎙️ ${esc(podEps[0].show.replace(/^The /, ""))}</button>` : ""}
                       ${watched ? `<span class="badge badge-watched" title="In your Watched library">✓ Watched</span>` : ""}
                     </div>
                   </div>
                 </div>
                 <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                  ${watched ? "" : `<button type="button" class="btn btn-sm ${onWl ? "btn-cyan" : "btn-green"}" title="${onWl ? "Saved on Watchlist" : "Add to Watchlist"}" onclick="addToWatchlist('${jsT}', ${c.year || "null"}, ${c.tmdbId}, '${jsPoster}')">${onWl ? "📌 Queued" : "+ Watchlist"}</button>`}
-                  <button type="button" class="btn btn-sm" title="Add to a custom playlist" onclick="openAddToPlaylistModal('${jsT}', ${c.year || "null"}, ${c.tmdbId})">+ List</button>
-                  ${watched ? "" : `<button type="button" class="btn btn-sm" title="Mark watched (no diary date by default — optional date picker appears)" onclick="markAsWatched('${jsT}', ${c.year || "null"}, ${c.tmdbId}, '${jsPoster}')">✓</button>`}
+                  ${watched ? "" : `<button type="button" class="btn btn-sm ${onWl ? "btn-cyan" : "btn-green"}" title="${onWl ? "Saved on Watchlist" : "Add to Watchlist"}" onclick="addToWatchlist(${jsArg(c.title)}, ${c.year || "null"}, ${c.tmdbId || "null"}, ${jsArg(poster)})">${onWl ? "📌 Queued" : "+ Watchlist"}</button>`}
+                  <button type="button" class="btn btn-sm" title="Add to a custom playlist" onclick="openAddToPlaylistModal(${jsArg(c.title)}, ${c.year || "null"}, ${c.tmdbId || "null"})">+ List</button>
+                  ${watched ? "" : `<button type="button" class="btn btn-sm" title="Mark watched (no diary date by default — optional date picker appears)" onclick="markAsWatched(${jsArg(c.title)}, ${c.year || "null"}, ${c.tmdbId || "null"}, ${jsArg(poster)})">✓</button>`}
                 </div>
               </div>
             `;
@@ -4481,7 +5067,6 @@
 
       membersGrid.innerHTML = members.map(m => {
         const isActive = m.active !== false;
-        const jsU = esc(m.username).replace(/'/g, "\\'");
         const profUrl = m.profileUrl || `https://letterboxd.com/${m.username}/`;
         const hasScore = m.tasteMatchPct !== null && m.tasteMatchPct !== undefined;
         const conf = m.confidence || (hasScore ? "medium" : "insufficient");
@@ -4504,8 +5089,8 @@
               ${esc(confLabel)}${(m.sharedFavorites || []).length ? ` · Positives: <strong>${esc(m.sharedFavorites.slice(0, 2).join(", "))}</strong>` : ""}
             </div>
             <div style="display:flex; gap:6px; justify-content:space-between; align-items:center; margin-top:auto;">
-              <button type="button" class="btn btn-sm ${isActive ? "btn-green" : "btn-cyan"}" title="${isActive ? "Currently blending this twin's favorites into your recommendations — click to pause" : "Click to include this Taste Twin's favorites in your unseen recommendations"}" onclick="toggleTasteMember('${jsU}')">${isActive ? "✓ Active in Recs" : "+ Include in Recs"}</button>
-              <button type="button" class="btn btn-sm btn-rose" title="Remove @${esc(m.username)} from pool" onclick="removeTasteMember('${jsU}')">✕</button>
+              <button type="button" class="btn btn-sm ${isActive ? "btn-green" : "btn-cyan"}" title="${isActive ? "Currently blending this twin's favorites into your recommendations — click to pause" : "Click to include this Taste Twin's favorites in your unseen recommendations"}" onclick="toggleTasteMember(${jsArg(m.username)})">${isActive ? "✓ Active in Recs" : "+ Include in Recs"}</button>
+              <button type="button" class="btn btn-sm btn-rose" title="Remove @${esc(m.username)} from pool" onclick="removeTasteMember(${jsArg(m.username)})">✕</button>
             </div>
           </div>
         `;
@@ -4668,13 +5253,12 @@
         </div>
         <div class="row-list" style="max-height:520px; overflow-y:auto;">
           ${shown.map(({ it, origIdx, watched, onWl }) => {
-            const jsT = esc(it.title).replace(/'/g, "\\'");
             return `
               <div class="list-row">
                 <div class="list-row-left">
                   <span class="badge">#${it.rank || origIdx + 1}</span>
                   <div style="min-width:0;">
-                    <div style="font-weight:700; font-size:13.5px; cursor:pointer;" onclick="openMovieModalByTitle('${jsT}', ${it.year || "null"}, ${it.tmdbId || "null"})">
+                    <div style="font-weight:700; font-size:13.5px; cursor:pointer;" onclick="openMovieModalByTitle(${jsArg(it.title)}, ${it.year || "null"}, ${it.tmdbId || "null"})">
                       ${esc(it.title)} ${it.year ? `<span style="color:var(--muted);">(${it.year})</span>` : ""}
                     </div>
                     ${it.note ? `<div class="section-sub">${esc(it.note)}</div>` : ""}
@@ -4683,9 +5267,9 @@
                 <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
                   ${watched
                     ? `<span class="badge badge-watched">✓ Watched</span>`
-                    : `<button type="button" class="btn btn-sm ${onWl ? "btn-cyan" : "btn-green"}" onclick="addToWatchlist('${jsT}', ${it.year || "null"}, ${it.tmdbId || "null"}, '')">${onWl ? "📌 On Watchlist" : "+ Watchlist"}</button>
-                       <button type="button" class="btn btn-sm btn-amber" title="Send to your TV's Sent-to-TV shelf" onclick="sendToTv('${jsT}', ${it.year || "null"}, 'Streaming')">📺 TV</button>
-                       <button type="button" class="btn btn-sm" onclick="markAsWatched('${jsT}', ${it.year || "null"}, ${it.tmdbId || "null"}, '')">✓ Seen</button>`
+                    : `<button type="button" class="btn btn-sm ${onWl ? "btn-cyan" : "btn-green"}" onclick="addToWatchlist(${jsArg(it.title)}, ${it.year || "null"}, ${it.tmdbId || "null"}, '')">${onWl ? "📌 On Watchlist" : "+ Watchlist"}</button>
+                       <button type="button" class="btn btn-sm btn-amber" title="Send to your TV's Sent-to-TV shelf" onclick="sendToTv(${jsArg(it.title)}, ${it.year || "null"}, 'Streaming')">📺 TV</button>
+                       <button type="button" class="btn btn-sm" onclick="markAsWatched(${jsArg(it.title)}, ${it.year || "null"}, ${it.tmdbId || "null"}, '')">✓ Seen</button>`
                   }
                   ${pl.isCustom ? `<button type="button" class="btn btn-sm btn-rose" onclick="removeItemFromCustomPlaylist('${esc(pl.id)}', ${origIdx})">✕</button>` : ""}
                 </div>
@@ -5400,12 +5984,12 @@
         </div>
         <div style="display:flex; flex-direction:column; gap:8px;">
           ${custom.map(pl => `
-            <button type="button" class="btn" style="justify-content:space-between;" onclick="addMovieToCustomPlaylist('${esc(pl.id)}', '${esc(title).replace(/'/g, "\\'")}', ${year || "null"})">
+            <button type="button" class="btn" style="justify-content:space-between;" onclick="addMovieToCustomPlaylist(${jsArg(pl.id)}, ${jsArg(title)}, ${year || "null"})">
               <span>${esc(pl.iconEmoji)} ${esc(pl.title)}</span>
               <span class="badge">${pl.items.length} films</span>
             </button>
           `).join("") || `<p class="section-sub">No custom playlists yet — create a quick one below!</p>`}
-          <form onsubmit="event.preventDefault(); createQuickPlaylistWithMovie('${esc(title).replace(/'/g, "\\'")}', ${year || "null"});" style="display:flex; gap:8px; margin-top:6px;">
+          <form onsubmit="event.preventDefault(); createQuickPlaylistWithMovie(${jsArg(title)}, ${year || "null"});" style="display:flex; gap:8px; margin-top:6px;">
             <input id="quick-new-pl-name" class="input" placeholder="New playlist name..." required />
             <button type="submit" class="btn btn-green">➕ Create & Add</button>
           </form>
@@ -5508,16 +6092,15 @@
       const bar = document.getElementById("sw-watched-date-bar");
       if (!bar) { showToast(`✓ Marked "${title}" watched`); return; }
       const today = new Date().toISOString().slice(0, 10);
-      const jsT = esc(title).replace(/'/g, "\\'");
       const yrArg = year || "null";
       bar.innerHTML = `
         <div style="font-size:12.5px; font-weight:700; color:#ecfdf5; flex:1 1 200px;">
           ✓ Marked <strong>${esc(title)}</strong> watched <span style="color:#86efac; font-weight:600;">(${currentDate ? `Diary: ${esc(currentDate)}` : "No diary date · Back catalog"})</span>
         </div>
         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm btn-green" title="Stamp today's date (${today}) onto your Watch Diary" onclick="setWatchedDateForFilm('${jsT}', ${yrArg}, '${today}')">📅 Watched Today</button>
-          <input type="date" class="input" value="${esc(currentDate || today)}" style="width:136px; padding:4px 8px; font-size:11.5px;" title="Pick a specific watch date" onchange="setWatchedDateForFilm('${jsT}', ${yrArg}, this.value)" />
-          <button type="button" class="btn btn-sm btn-rose" title="Undo marking this movie as watched" onclick="undoMarkWatched('${jsT}', ${yrArg})">Undo</button>
+          <button type="button" class="btn btn-sm btn-green" title="Stamp today's date (${today}) onto your Watch Diary" onclick="setWatchedDateForFilm(${jsArg(title)}, ${yrArg}, '${today}')">📅 Watched Today</button>
+          <input type="date" class="input" value="${esc(currentDate || today)}" style="width:136px; padding:4px 8px; font-size:11.5px;" title="Pick a specific watch date" onchange="setWatchedDateForFilm(${jsArg(title)}, ${yrArg}, this.value)" />
+          <button type="button" class="btn btn-sm btn-rose" title="Undo marking this movie as watched" onclick="undoMarkWatched(${jsArg(title)}, ${yrArg})">Undo</button>
           <button type="button" class="btn btn-sm" title="Dismiss" onclick="closeWatchedDatePrompt()">✕</button>
         </div>
       `;
@@ -5611,7 +6194,7 @@
       const filterWrap = document.getElementById("wl-service-filters");
       const chips = ["ALL", "UNASSIGNED", ...appState.services.filter(s => s.active).map(s => s.name)];
       filterWrap.innerHTML = chips.map(c => `
-        <button type="button" class="chip ${appState.activeWlService === c ? "active" : ""}" onclick="setWlServiceFilter('${esc(c).replace(/'/g, "\\'")}')">
+        <button type="button" class="chip ${appState.activeWlService === c ? "active" : ""}" onclick="setWlServiceFilter(${jsArg(c)})">
           ${c === "ALL" ? "All" : c === "UNASSIGNED" ? "Unassigned" : esc(c)}
         </button>
       `).join("");
@@ -5667,8 +6250,6 @@
           return;
         }
         const origIdx = appState.watchlist.indexOf(cur);
-        const jsT = esc(cur.title).replace(/'/g, "\\'");
-        const jsP = esc(cur.posterUrl || "").replace(/'/g, "\\'");
         const pod = getPodcastBadge(cur.title, "");
         area.innerHTML = `
           <div class="card" style="max-width:520px; margin:0 auto; text-align:center; display:flex; flex-direction:column; gap:14px;">
@@ -5684,7 +6265,7 @@
               <button type="button" class="btn" onclick="appState.shortlistCardPos=${cardPos + 1}; renderWatchlistView();">Later</button>
               <button type="button" class="btn btn-green" onclick="promoteWatchlistUpNext(${origIdx}); appState.shortlistCardPos=${cardPos + 1}; renderWatchlistView();">⭐ Up Next</button>
             </div>
-            <button type="button" class="btn btn-sm" style="align-self:center; background:transparent; border:none; color:var(--muted);" onclick="markAsWatched('${jsT}', ${cur.year || "null"}, ${cur.tmdbId || "null"}, '${jsP}'); appState.shortlistCardPos=${cardPos}; renderWatchlistView();">✓ Already seen it</button>
+            <button type="button" class="btn btn-sm" style="align-self:center; background:transparent; border:none; color:var(--muted);" onclick="markAsWatched(${jsArg(cur.title)}, ${cur.year || "null"}, ${cur.tmdbId || "null"}, ${jsArg(cur.posterUrl || "")}); appState.shortlistCardPos=${cardPos}; renderWatchlistView();">✓ Already seen it</button>
           </div>
         `;
         return;
@@ -5693,13 +6274,11 @@
       if (appState.activeWlMode === "list") {
         area.innerHTML = `<div class="row-list">${items.map(w => {
           const origIdx = appState.watchlist.indexOf(w);
-          const jsT = esc(w.title).replace(/'/g, "\\'");
-          const jsP = esc(w.posterUrl || "").replace(/'/g, "\\'");
           return `
             <div class="list-row">
               <div class="list-row-left">
                 <div style="min-width:0;">
-                  <div style="font-weight:800; font-size:14px; cursor:pointer;" onclick="openMovieModalByTitle('${jsT}', ${w.year || "null"}, ${w.tmdbId || "null"})">
+                  <div style="font-weight:800; font-size:14px; cursor:pointer;" onclick="openMovieModalByTitle(${jsArg(w.title)}, ${w.year || "null"}, ${w.tmdbId || "null"})">
                     ${esc(w.title)} ${w.year ? `(${w.year})` : ""}
                   </div>
                   <div class="section-sub">Added ${esc(w.addedDate || "")} ${w.services?.length ? `• ${esc(w.services.join(", "))}` : ""}</div>
@@ -5707,8 +6286,8 @@
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:6px;">
                 <button type="button" class="btn btn-sm ${isMovieAlertEnabled(w.title) ? "btn-cyan" : ""}" data-sw-alert-act="toggle-bell" data-sw-title="${esc(w.title)}" data-sw-year="${esc(w.year || "")}" data-sw-tmdbid="${esc(w.tmdbId || "")}" title="${isMovieAlertEnabled(w.title) ? "Streaming alert armed — click to mute" : "Alert me when this movie hits my active services"}">${isMovieAlertEnabled(w.title) ? "🔔 Alert On" : "🔕 Alert"}</button>
-                <button type="button" class="btn btn-sm btn-green" onclick="markAsWatched('${jsT}', ${w.year || "null"}, ${w.tmdbId || "null"}, '${jsP}')">✓ Watched</button>
-                <button type="button" class="btn btn-sm" onclick="openAddToPlaylistModal('${jsT}', ${w.year || "null"}, ${w.tmdbId || "null"})">+ List</button>
+                <button type="button" class="btn btn-sm btn-green" onclick="markAsWatched(${jsArg(w.title)}, ${w.year || "null"}, ${w.tmdbId || "null"}, ${jsArg(w.posterUrl || "")})">✓ Watched</button>
+                <button type="button" class="btn btn-sm" onclick="openAddToPlaylistModal(${jsArg(w.title)}, ${w.year || "null"}, ${w.tmdbId || "null"})">+ List</button>
                 <button type="button" class="btn btn-sm btn-rose" onclick="removeFromWatchlist(${origIdx})">✕</button>
               </div>
             </div>
@@ -5978,8 +6557,7 @@
           `<button type="button" class="chip ${df.podcastShow === "ALL" ? "active" : ""}" title="Show all ${podWatchedCount} watched films with podcast episodes" onclick="setPodcastShowFilter('ALL')">All Podcasts (${podWatchedCount})</button>`,
           `<button type="button" class="chip ${df.podcastShow === "MULTI" ? "active" : ""}" title="Films covered by 2 or more different movie podcasts — see and play every show!" onclick="setPodcastShowFilter('MULTI')">🔥 2+ Podcasts (${multiPodCount})</button>`,
           ...showList.map(([sName, sCnt]) => {
-            const jsS = esc(sName).replace(/'/g, "\\'");
-            return `<button type="button" class="chip ${df.podcastShow === sName ? "active" : ""}" title="Filter to watched films covered on ${esc(sName)}" onclick="setPodcastShowFilter('${jsS}')">🎙️ ${esc(sName)} (${sCnt})</button>`;
+            return `<button type="button" class="chip ${df.podcastShow === sName ? "active" : ""}" title="Filter to watched films covered on ${esc(sName)}" onclick="setPodcastShowFilter(${jsArg(sName)})">🎙️ ${esc(sName)} (${sCnt})</button>`;
           })
         ].join("");
       }
@@ -6087,9 +6665,8 @@
         gBarsEl.innerHTML = topGenres.map(([g, cnt]) => {
           const pct = Math.round((cnt / maxGenre) * 100);
           const isAct = df.genre === g;
-          const jsG = esc(g).replace(/'/g, "\\'");
           return `
-            <div class="dna-bar-row ${isAct ? "active" : ""}" title="${cnt} ${g} movies watched (${Math.round((cnt / Math.max(1, total)) * 100)}% of library) — click to filter" onclick="toggleDnaGenre('${jsG}')">
+            <div class="dna-bar-row ${isAct ? "active" : ""}" title="${cnt} ${esc(g)} movies watched (${Math.round((cnt / Math.max(1, total)) * 100)}% of library) — click to filter" onclick="toggleDnaGenre(${jsArg(g)})">
               <span class="dna-bar-label">${esc(g)}</span>
               <div class="dna-bar-track"><div class="dna-bar-fill" style="width:${pct}%;"></div></div>
               <span class="dna-bar-count">${cnt}</span>
@@ -6120,25 +6697,36 @@
         }).join("");
       }
 
-      // 4. Top Directors & Actors Chips
+      // 4. Top Directors & Actors Chips (Deep-clickable with Full Body-of-Work Completion #26)
+      const personTotalsCache = readLS(LS_KEYS.personTotals, {}) || {};
+      const renderPersonDnaTile = (name, cnt, pid, emoji, activeVal, toggleFnName) => {
+        const cached = personTotalsCache[normTitle(name)];
+        const knownId = pid || cached?.id || null;
+        const totalCredits = cached?.total || 0;
+        const pct = totalCredits ? Math.min(100, Math.round((cnt / totalCredits) * 100)) : 0;
+        const countText = totalCredits ? `${cnt} / ${totalCredits} (${pct}%)` : `${cnt} watched`;
+        return `
+          <div style="display:inline-flex; align-items:center; gap:4px; border:1px solid ${activeVal === name ? "var(--accent)" : "var(--border)"}; border-radius:999px; padding:2px 4px 2px 2px; background:${activeVal === name ? "rgba(245,158,11,0.16)" : "rgba(15,23,42,0.55)"};">
+            <button type="button" class="chip ${activeVal === name ? "active" : ""}" style="border:none; background:transparent; padding:4px 8px;" title="Filter watched films by ${esc(name)}" onclick="${toggleFnName}(${jsArg(name)}, ${knownId || "null"})">${emoji} ${esc(name)} · ${countText}</button>
+            <button type="button" class="btn btn-sm btn-cyan" style="border-radius:999px; padding:3px 8px; font-size:11px;" title="Open ${esc(name)}'s full filmography &amp; unseen movies" onclick="openPersonFilmography(${knownId || "null"}, ${jsArg(name)})">All Works →</button>
+          </div>
+        `;
+      };
+
       const topDirs = Object.entries(dirMap).sort((a, b) => b[1] - a[1]).slice(0, 8);
       const dirChipsEl = document.getElementById("dna-directors-chips");
       if (dirChipsEl) {
-        dirChipsEl.innerHTML = topDirs.map(([name, cnt]) => {
-          const jsN = esc(name).replace(/'/g, "\\'");
-          const pid = dirIdMap[name] || "null";
-          return `<button type="button" class="chip ${df.director === name ? "active" : ""}" title="Watched ${cnt} films directed by ${esc(name)} — click to filter (or open full filmography)" onclick="toggleDnaDirector('${jsN}', ${pid})">🎬 ${esc(name)} (${cnt})</button>`;
-        }).join("");
+        dirChipsEl.innerHTML = topDirs.map(([name, cnt]) =>
+          renderPersonDnaTile(name, cnt, dirIdMap[name], "🎬", df.director, "toggleDnaDirector")
+        ).join("");
       }
 
       const topActs = Object.entries(actMap).sort((a, b) => b[1] - a[1]).slice(0, 8);
       const actChipsEl = document.getElementById("dna-actors-chips");
       if (actChipsEl) {
-        actChipsEl.innerHTML = topActs.map(([name, cnt]) => {
-          const jsN = esc(name).replace(/'/g, "\\'");
-          const pid = actIdMap[name] || "null";
-          return `<button type="button" class="chip ${df.actor === name ? "active" : ""}" title="Watched ${cnt} films starring ${esc(name)} — click to filter (or open Age-at-Release filmography)" onclick="toggleDnaActor('${jsN}', ${pid})">🎭 ${esc(name)} (${cnt})</button>`;
-        }).join("");
+        actChipsEl.innerHTML = topActs.map(([name, cnt]) =>
+          renderPersonDnaTile(name, cnt, actIdMap[name], "🎭", df.actor, "toggleDnaActor")
+        ).join("");
       }
 
       // 5. Filter Watched List
@@ -6202,7 +6790,7 @@
               🔎 Showing <strong>${filtered.length}</strong> watched ${filtered.length === 1 ? "film" : "films"} · ${esc(activeParts.join(" + "))}
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              ${personJumpId ? `<button type="button" class="btn btn-sm btn-cyan" title="See every movie ${esc(personJumpName)} ever made (including unwatched)" onclick="openPersonFilmography(${personJumpId})">🎬 Full ${esc(personJumpName)} Filmography & Unwatched →</button>` : ""}
+              ${personJumpName ? `<button type="button" class="btn btn-sm btn-cyan" title="See every movie ${esc(personJumpName)} ever made (including unwatched)" onclick="openPersonFilmography(${personJumpId || "null"}, ${jsArg(personJumpName)})">🎬 Full ${esc(personJumpName)} Filmography & Unwatched →</button>` : ""}
               <button type="button" class="btn btn-sm" title="Clear all active filters" onclick="clearDnaFilters()">✕ Clear Filters</button>
             </div>
           `;
@@ -6214,8 +6802,7 @@
 
       const slice = filtered.slice(0, appState.watchedLimit);
       document.getElementById("watched-list-area").innerHTML = slice.map(w => {
-        const jsT = esc(w.title).replace(/'/g, "\\'");
-        const key = esc(makeKey(w.title, w.year)).replace(/'/g, "\\'");
+        const key = makeKey(w.title, w.year);
         const pods = getPodcastEpisodes(w.title);
         const dirText = (w.directors || []).map(d => d.name).slice(0, 2).join(", ");
         const genreText = (w.genres || []).slice(0, 2).join(" · ");
@@ -6223,7 +6810,7 @@
         const podBtnsHtml = pods.map((ep, idx) => {
           const meta = [ep.airDate, ep.hosts].filter(Boolean).join(" · ");
           const tip = `🎙️ ${ep.show}: "${ep.epTitle || w.title}"${meta ? ` (${meta})` : ""} — Click to play inline MP3`;
-          return `<button type="button" class="btn btn-sm prov-link" style="background:rgba(139,92,246,0.2); border-color:rgba(167,139,250,0.5); color:#ddd6fe;" title="${esc(tip)}" onclick="openPodcastPlayerForTitle('${jsT}', ${idx})">🎙️ ${esc(ep.show.replace(/^The /, ""))}</button>`;
+          return `<button type="button" class="btn btn-sm prov-link" style="background:rgba(139,92,246,0.2); border-color:rgba(167,139,250,0.5); color:#ddd6fe;" title="${esc(tip)}" onclick="openPodcastPlayerForTitle(${jsArg(w.title)}, ${idx})">🎙️ ${esc(ep.show.replace(/^The /, ""))}</button>`;
         }).join("");
         const dateBadgeText = w.watchedDate
           ? `📅 Watched ${esc(w.watchedDate)}`
@@ -6231,11 +6818,11 @@
         return `
           <div class="list-row">
             <div class="list-row-left">
-              <div class="row-thumb" style="cursor:pointer;" title="Inspect ${esc(w.title)} details" onclick="openMovieModalByTitle('${jsT}', ${w.year || "null"}, ${w.tmdbId || "null"})">
+              <div class="row-thumb" style="cursor:pointer;" title="Inspect ${esc(w.title)} details" onclick="openMovieModalByTitle(${jsArg(w.title)}, ${w.year || "null"}, ${w.tmdbId || "null"})">
                 ${w.posterUrl ? `<img src="${esc(w.posterUrl)}" alt="${esc(w.title)}" loading="lazy" onerror="this.style.display='none'">` : (w.year || "🎬")}
               </div>
               <div style="min-width:0;">
-                <div style="font-weight:800; font-size:14px; cursor:pointer;" title="Inspect ${esc(w.title)} details, cast & streaming" onclick="openMovieModalByTitle('${jsT}', ${w.year || "null"}, ${w.tmdbId || "null"})">
+                <div style="font-weight:800; font-size:14px; cursor:pointer;" title="Inspect ${esc(w.title)} details, cast & streaming" onclick="openMovieModalByTitle(${jsArg(w.title)}, ${w.year || "null"}, ${w.tmdbId || "null"})">
                   ${esc(w.title)} ${w.year ? `<span style="color:var(--muted);">(${w.year})</span>` : ""}
                 </div>
                 <div class="section-sub" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:2px;">
@@ -6250,7 +6837,7 @@
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
               ${w.tmdbRating ? renderRatingLinkHtml(w.tmdbRating, w.tmdbVotes, w.tmdbId, w.title, w.year) : ""}
               ${podBtnsHtml}
-              <button type="button" class="btn btn-sm btn-cyan" title="Seed 'Because You Watched' on Tonight with ${esc(w.title)}" onclick="selectHistorySeed('${key}'); switchView('next-watch');">🎯 Similar</button>
+              <button type="button" class="btn btn-sm btn-cyan" title="Seed 'Because You Watched' on Tonight with ${esc(w.title)}" onclick="selectHistorySeed(${jsArg(key)}); switchView('next-watch');">🎯 Similar</button>
               ${w.imdbId ? `<a href="https://www.imdb.com/title/${esc(w.imdbId)}/" target="_blank" rel="noopener" class="btn btn-sm prov-link" title="Open ${esc(w.title)} on IMDb ↗">IMDb ↗</a>` : ""}
               ${w.letterboxdUri ? `<a href="${esc(w.letterboxdUri)}" target="_blank" rel="noopener" class="btn btn-sm prov-link" title="Open ${esc(w.title)} on Letterboxd ↗">Letterboxd ↗</a>` : ""}
             </div>
@@ -7292,8 +7879,6 @@
       const onWl = isMovieOnWatchlist(finalTitle, rYear);
       const podEps = getPodcastEpisodes(finalTitle);
       const tasteInfo = getTasteBadgeInfo(finalTitle);
-      const jsT = esc(finalTitle).replace(/'/g, "\\'");
-      const jsP = esc(poster).replace(/'/g, "\\'");
       const lbFilmUrl = watchedEntry?.letterboxdUri || `https://letterboxd.com/search/${encodeURIComponent(finalTitle)}/`;
       const initialOverview = m?.overview || localMeta.overview || "";
       const needsWikiSummary = !initialOverview;
@@ -7318,32 +7903,32 @@
               ${watched ? `<span class="badge badge-watched" title="${watchedEntry?.watchedDate ? `Watched on ${watchedEntry.watchedDate}` : "Marked watched (no diary date)"}">✓ ${watchedEntry?.watchedDate ? `Watched ${esc(watchedEntry.watchedDate)}` : "Watched (Back Catalog)"}</span>` : ""}
               ${onWl ? `<span class="badge badge-watchlist">📌 Watchlist</span>` : ""}
               ${tasteInfo ? `<a href="${esc(tasteInfo.url)}" target="_blank" rel="noopener" class="badge prov-link" style="color:#67e8f9; border-color:rgba(56,189,248,0.4);" title="${esc(tasteInfo.tooltip)}">${esc(tasteInfo.text)}</a>` : ""}
-              ${podEps.map((ep, idx) => `<button type="button" class="badge prov-link" style="background:rgba(139,92,246,0.22); border-color:rgba(167,139,250,0.55); color:#ddd6fe;" title="${esc(`🎙️ ${ep.show}: "${ep.epTitle || finalTitle}" — Click to play inline MP3`)}" onclick="openPodcastPlayerForTitle('${jsT}', ${idx})">🎙️ Play ${esc(ep.show.replace(/^The /, ""))}</button>`).join("")}
+              ${podEps.map((ep, idx) => `<button type="button" class="badge prov-link" style="background:rgba(139,92,246,0.22); border-color:rgba(167,139,250,0.55); color:#ddd6fe;" title="${esc(`🎙️ ${ep.show}: "${ep.epTitle || finalTitle}" — Click to play inline MP3`)}" onclick="openPodcastPlayerForTitle(${jsArg(finalTitle)}, ${idx})">🎙️ Play ${esc(ep.show.replace(/^The /, ""))}</button>`).join("")}
             </div>
             <p id="sw-modal-synopsis" style="font-size:13.5px; color:#cbd5e1; line-height:1.55;">${esc(initialOverview || fallbackNoteText || "Loading synopsis from Wikipedia…")}</p>
             ${localMeta.note && initialOverview ? `<div class="section-sub" style="font-size:12px;">📝 Curator note: <strong>${esc(localMeta.note)}</strong>${localMeta.playlists.length ? ` · ${esc(localMeta.playlists.slice(0, 2).join(", "))}` : ""}</div>` : ""}
             ${usFlatrate.length ? `<div class="chip-row"><span class="section-sub">US Streaming (TMDB):</span>${usFlatrate.map(p => `<a href="${esc(getServiceSearchUrl(p.provider_name, finalTitle))}" target="_blank" rel="noopener" class="badge badge-watchlist prov-link" title="Search ${esc(finalTitle)} on ${esc(p.provider_name)} ↗">${esc(p.provider_name)} ↗</a>`).join("")}</div>` : (hasLiveProviders ? `<div class="section-sub">Not currently on US subscription streaming — check <a href="https://www.justwatch.com/us/search?q=${encodeURIComponent(finalTitle)}" target="_blank" rel="noopener" class="prov-link" style="color:var(--cyan);" title="Check US rental &amp; VOD availability on JustWatch ↗">JustWatch ↗</a></div>` : (localMeta.services.length ? `<div class="chip-row"><span class="section-sub">Saved Services (cached):</span>${localMeta.services.map(s => `<a href="${esc(getServiceSearchUrl(s, finalTitle))}" target="_blank" rel="noopener" class="badge badge-watchlist prov-link" title="Search ${esc(finalTitle)} on ${esc(s)} ↗">${esc(s)} ↗</a>`).join("")} <a href="https://www.justwatch.com/us/search?q=${encodeURIComponent(finalTitle)}" target="_blank" rel="noopener" class="section-sub prov-link" style="color:var(--cyan);">Verify ↗</a></div>` : `<div class="section-sub">Check <a href="https://www.justwatch.com/us/search?q=${encodeURIComponent(finalTitle)}" target="_blank" rel="noopener" class="prov-link" style="color:var(--cyan);" title="Check US streaming &amp; rental availability on JustWatch ↗">JustWatch ↗</a> for US VOD availability</div>`))}
             <div class="chip-row" style="margin-top:4px;">
-              <button type="button" class="btn btn-sm btn-amber" title="Send ${esc(finalTitle)} to your Living Room TV shelf" onclick="sendToTv('${jsT}', ${rYear || "null"}, '${esc(usFlatrate[0]?.provider_name || localMeta.services[0] || "Streaming").replace(/'/g, "\\'")}')">📲 Send to TV</button>
+              <button type="button" class="btn btn-sm btn-amber" title="Send ${esc(finalTitle)} to your Living Room TV shelf" onclick="sendToTv(${jsArg(finalTitle)}, ${rYear || "null"}, ${jsArg(usFlatrate[0]?.provider_name || localMeta.services[0] || "Streaming")})">📲 Send to TV</button>
               ${watched ? `
                 <label class="btn btn-sm" style="gap:6px;" title="Set or change watch diary date (leave blank for back-catalog)">
                   📅 Date:
-                  <input type="date" value="${esc(watchedEntry?.watchedDate || "")}" style="background:transparent; border:none; color:var(--text); font-size:11.5px;" onchange="setWatchedDateForFilm('${jsT}', ${rYear || "null"}, this.value); openMovieModalByTitle('${jsT}', ${rYear || "null"}, ${finalId || "null"});" />
+                  <input type="date" value="${esc(watchedEntry?.watchedDate || "")}" style="background:transparent; border:none; color:var(--text); font-size:11.5px;" onchange="setWatchedDateForFilm(${jsArg(finalTitle)}, ${rYear || "null"}, this.value); openMovieModalByTitle(${jsArg(finalTitle)}, ${rYear || "null"}, ${finalId || "null"});" />
                 </label>
-                ${watchedEntry?.watchedDate ? `<button type="button" class="btn btn-sm" title="Keep marked as Watched, but remove the specific diary date" onclick="setWatchedDateForFilm('${jsT}', ${rYear || "null"}, ''); openMovieModalByTitle('${jsT}', ${rYear || "null"}, ${finalId || "null"});">Clear Date</button>` : ""}
+                ${watchedEntry?.watchedDate ? `<button type="button" class="btn btn-sm" title="Keep marked as Watched, but remove the specific diary date" onclick="setWatchedDateForFilm(${jsArg(finalTitle)}, ${rYear || "null"}, ''); openMovieModalByTitle(${jsArg(finalTitle)}, ${rYear || "null"}, ${finalId || "null"});">Clear Date</button>` : ""}
               ` : `
-                <button type="button" class="btn btn-sm btn-green" title="Save to your Watchlist" onclick="addToWatchlist('${jsT}', ${rYear || "null"}, ${finalId || "null"}, '${jsP}')">+ Watchlist</button>
+                <button type="button" class="btn btn-sm btn-green" title="Save to your Watchlist" onclick="addToWatchlist(${jsArg(finalTitle)}, ${rYear || "null"}, ${finalId || "null"}, ${jsArg(poster)})">+ Watchlist</button>
                 <button type="button" class="btn btn-sm ${isMovieAlertEnabled(finalTitle) ? "btn-cyan" : ""}" data-sw-alert-act="toggle-bell" data-sw-title="${esc(finalTitle)}" data-sw-year="${esc(rYear || "")}" data-sw-tmdbid="${esc(finalId || "")}" data-sw-reopen-modal="1" title="Toggle streaming arrival alert when ${esc(finalTitle)} hits your active services">${isMovieAlertEnabled(finalTitle) ? "🔔 Alert Armed" : "🔕 Alert on Stream"}</button>
-                <button type="button" class="btn btn-sm btn-cyan" title="Mark watched with no diary date by default (optional date bar appears after click)" onclick="markAsWatched('${jsT}', ${rYear || "null"}, ${finalId || "null"}, '${jsP}'); closeModal('movie-detail-modal')">✓ Mark Watched</button>
+                <button type="button" class="btn btn-sm btn-cyan" title="Mark watched with no diary date by default (optional date bar appears after click)" onclick="markAsWatched(${jsArg(finalTitle)}, ${rYear || "null"}, ${finalId || "null"}, ${jsArg(poster)}); closeModal('movie-detail-modal')">✓ Mark Watched</button>
               `}
-              <button type="button" class="btn btn-sm" title="Add to a custom playlist" onclick="openAddToPlaylistModal('${jsT}', ${rYear || "null"}, ${finalId || "null"})">+ Playlist</button>
-              ${!IS_PUBLIC_VISITOR ? `<button type="button" class="btn btn-sm btn-cyan" title="Load exact cast &amp; crew ages at filming from Movie Hub backend" onclick="loadInlineCastAges('${jsT}', '${esc(String(rYear || ""))}')">🎂 Cast Ages</button>` : ""}
+              <button type="button" class="btn btn-sm" title="Add to a custom playlist" onclick="openAddToPlaylistModal(${jsArg(finalTitle)}, ${rYear || "null"}, ${finalId || "null"})">+ Playlist</button>
+              <button type="button" class="btn btn-sm btn-cyan" title="Load exact cast &amp; crew ages at filming" onclick="loadInlineCastAges(${jsArg(finalTitle)}, ${jsArg(String(rYear || ""))}, ${finalId || "null"})">🎂 Cast Ages</button>
             </div>
           </div>
         </div>
         <div id="sw-modal-cast-ages" style="margin-top:8px;"></div>
-        ${directors.length ? `<div><strong style="font-size:12.5px;">Directed by (tap for full filmography):</strong><div class="chip-row" style="margin-top:6px;">${directors.map(d => d.id ? `<button type="button" class="btn btn-sm btn-cyan" title="Inspect ${esc(d.name)}'s complete filmography &amp; unwatched films" onclick="closeModal('movie-detail-modal'); openPersonFilmography(${d.id})">🎬 ${esc(d.name)}</button>` : `<span class="badge">🎬 ${esc(d.name)}</span>`).join("")}</div></div>` : ""}
-        ${cast.length ? `<div><strong style="font-size:12.5px;">Cast (tap any actor for Age-at-Release filmography):</strong><div class="chip-row" style="margin-top:6px;">${cast.map(c => `<button type="button" class="btn btn-sm" title="Inspect ${esc(c.name)}'s complete filmography &amp; Age at Release" onclick="closeModal('movie-detail-modal'); openPersonFilmography(${c.id})">🎭 ${esc(c.name)}</button>`).join("")}</div></div>` : ""}
+        ${directors.length ? `<div><strong style="font-size:12.5px;">Directed by (tap for full filmography):</strong><div class="chip-row" style="margin-top:6px;">${directors.map(d => `<button type="button" class="btn btn-sm btn-cyan" title="Inspect ${esc(d.name)}'s complete filmography &amp; unwatched films" onclick="closeModal('movie-detail-modal'); openPersonFilmography(${d.id || "null"}, ${jsArg(d.name)})">🎬 ${esc(d.name)}</button>`).join("")}</div></div>` : ""}
+        ${cast.length ? `<div><strong style="font-size:12.5px;">Cast (tap any actor for Age-at-Release filmography):</strong><div class="chip-row" style="margin-top:6px;">${cast.map(c => `<button type="button" class="btn btn-sm" title="Inspect ${esc(c.name)}'s complete filmography &amp; Age at Release" onclick="closeModal('movie-detail-modal'); openPersonFilmography(${c.id || "null"}, ${jsArg(c.name)})">🎭 ${esc(c.name)}</button>`).join("")}</div></div>` : ""}
       `;
 
       if (needsWikiSummary) {
@@ -7386,13 +7971,13 @@
         }
       }
       const badge = document.getElementById("sw-dev-mode-badge");
-      if (badge) badge.textContent = isDev ? "DEV ON" : "v2.5.0";
+      if (badge) badge.textContent = isDev ? "DEV ON" : "v2.6.0";
       const hint = document.getElementById("sw-dev-tap-hint");
       if (hint && !swVersionTaps) hint.textContent = isDev ? "Developer Mode active (API keys & Jules unlocked)" : "Clean Movie-Night Edition";
     }
 
     // First-Visit-Only Walkthrough & Version-Gated What's New
-    const SW_CURRENT_VERSION = "2.5.0";
+    const SW_CURRENT_VERSION = "2.6.0";
     const SW_TOUR_SEEN_KEY = `${IS_PUBLIC_VISITOR ? "sw_visitor_" : "sw_"}first_launch_tour_seen_v1`;
     const SW_LAST_VER_KEY = `${IS_PUBLIC_VISITOR ? "sw_visitor_" : "sw_"}last_seen_version`;
     const SW_TOUR_STEPS = [
@@ -7616,35 +8201,277 @@
       return res.json();
     }
 
-    async function loadInlineCastAges(title, releaseYear) {
+    // =========================================================================
+    // Dual-Variant Fork 2: Share Card, .ics Rotation Calendar & Patron/Plus Storefront
+    // =========================================================================
+    function buildRotationIcsString() {
+      const plan = calculateRotationPlan();
+      const targetSvc = plan.weakestActive || plan.bestSwap || appState.services.find(s => s.active && Number(s.monthlyPrice || 0) > 0) || { name: "Streaming Service", monthlyPrice: 15.99 };
+      const billingUrl = getBillingUrl(targetSvc);
+      const now = new Date();
+      const targetDate = new Date(now.getTime() + 28 * 86400000);
+      const pad2 = n => String(n).padStart(2, "0");
+      const fmtDate = d => `${d.getUTCFullYear()}${pad2(d.getUTCMonth() + 1)}${pad2(d.getUTCDate())}T150000Z`;
+      const stamp = `${now.getUTCFullYear()}${pad2(now.getUTCMonth() + 1)}${pad2(now.getUTCDate())}T${pad2(now.getUTCHours())}${pad2(now.getUTCMinutes())}${pad2(now.getUTCSeconds())}Z`;
+      const summary = `Pause ${targetSvc.name} ($${Number(targetSvc.monthlyPrice || 0).toFixed(2)}/mo) - StreamWise Swap`;
+      const desc = `48-hour renewal reminder from StreamWise. Save ~$${Number(plan.savings || targetSvc.monthlyPrice || 0).toFixed(0)}/mo by pausing ${targetSvc.name} and swapping to ${plan.bestSwap ? plan.bestSwap.name : "your next queue"}. Manage billing: ${billingUrl}`;
+      return [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Good Enough Productions//StreamWise v2.6//EN",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        `UID:urn:uuid:streamwise-swap-${Date.now()}`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART:${fmtDate(targetDate)}`,
+        `DTEND:${fmtDate(new Date(targetDate.getTime() + 30 * 60000))}`,
+        `SUMMARY:${summary}`,
+        `DESCRIPTION:${desc}`,
+        `URL:${billingUrl}`,
+        "BEGIN:VALARM",
+        "TRIGGER:-PT48H",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:${summary}`,
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+    }
+
+    function downloadRotationIcs() {
+      const icsText = buildRotationIcsString();
+      const blob = new Blob([icsText], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "streamwise-rotation-reminder.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("📅 Downloaded 48-hour Swap Reminder (.ics) for your calendar!");
+    }
+
+    function getMonetizationState() {
+      const def = { model: "patron", previewPlusUnlocked: false, locked: false };
+      const st = readLS(LS_KEYS.abMonetization, def) || def;
+      return {
+        model: st.model === "plus" ? "plus" : "patron",
+        previewPlusUnlocked: Boolean(st.previewPlusUnlocked),
+        locked: Boolean(st.locked)
+      };
+    }
+
+    function saveMonetizationState(st) {
+      writeLS(LS_KEYS.abMonetization, st);
+    }
+
+    function setMonetizationModel(m) {
+      const st = getMonetizationState();
+      st.model = m === "plus" ? "plus" : "patron";
+      saveMonetizationState(st);
+      renderShareAndSellModal();
+    }
+
+    function togglePreviewPlus() {
+      const st = getMonetizationState();
+      st.previewPlusUnlocked = !st.previewPlusUnlocked;
+      saveMonetizationState(st);
+      renderShareAndSellModal();
+      showToast(st.previewPlusUnlocked ? "🔓 Previewing StreamWise Plus unlocked state" : "Returned to Free Core view");
+    }
+
+    function lockMonetizationModel() {
+      const st = getMonetizationState();
+      st.locked = true;
+      saveMonetizationState(st);
+      renderShareAndSellModal();
+      showToast(`Locked Storefront Model: ${st.model === "plus" ? "StreamWise Plus ($12/yr)" : "Open Indie + Patron"}. Re-open anytime in Settings.`);
+    }
+
+    async function copyShareSummary() {
+      const plan = calculateRotationPlan();
+      const pick = appState.currentSpinPick;
+      const text = [
+        `🎬 StreamWise — Cut streaming waste & pick tonight's movie in <60s ($0/mo, no ads/tracking)`,
+        plan.savings >= 1 ? `💰 My Rotation Plan saves ~$${plan.savings.toFixed(0)}/mo` + (plan.bestSwap ? ` (Next swap: ${plan.bestSwap.name})` : "") : "",
+        pick ? `🍿 Tonight's Pick: ${pick.title}${pick.year ? ` (${pick.year})` : ""}` : "",
+        `👉 Try it free in your browser: https://dannyschmidgall.com/streamwise.html`
+      ].filter(Boolean).join("\n");
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "StreamWise Movie Picker", text, url: "https://dannyschmidgall.com/streamwise.html" });
+          showToast("📤 Shared StreamWise!");
+          return;
+        }
+      } catch {}
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("📋 Copied friend-ready share summary to clipboard!");
+      } catch {
+        showToast("Share URL: https://dannyschmidgall.com/streamwise.html");
+      }
+    }
+
+    function openShareAndSellModal() {
+      renderShareAndSellModal();
+      openModal("share-sell-modal");
+    }
+
+    function renderShareAndSellModal() {
+      const body = document.getElementById("share-sell-body");
+      if (!body) return;
+      const st = getMonetizationState();
+      const plan = calculateRotationPlan();
+      const isPlus = st.model === "plus";
+
+      body.innerHTML = `
+        <div class="modal-head">
+          <h2 style="font-size:17px; font-weight:800;">📤 Share StreamWise &amp; Storefront Options</h2>
+          <button type="button" class="btn btn-sm" onclick="closeModal('share-sell-modal')">✕</button>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="padding:12px; border-radius:12px; border:1px solid rgba(34,197,94,0.35); background:rgba(34,197,94,0.08); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <strong style="font-size:13.5px; color:#86efac;">Send to a Friend + Calendar Export</strong>
+              <div class="section-sub" style="margin-top:2px;">100% private Visitor Mode in any browser · ~$${plan.savings.toFixed(0)}/mo projected savings</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-green" onclick="copyShareSummary()">📤 Share / Copy Link</button>
+              <button type="button" class="btn btn-sm btn-cyan" onclick="downloadRotationIcs()">📅 Download Swap .ics</button>
+            </div>
+          </div>
+
+          ${!st.locked ? `
+            <div class="chip-row" style="align-items:center;">
+              <span style="font-size:12px; color:var(--muted); font-weight:700;">🧪 Compare Business Model:</span>
+              <button type="button" class="chip ${!isPlus ? "active" : ""}" onclick="setMonetizationModel('patron')">A: 🎁 Open Indie + Patron</button>
+              <button type="button" class="chip ${isPlus ? "active" : ""}" onclick="setMonetizationModel('plus')">B: 💎 StreamWise Plus ($12/yr)</button>
+              <button type="button" class="btn btn-sm btn-green" onclick="lockMonetizationModel()">✓ Lock Model</button>
+            </div>
+          ` : `<div class="section-sub">Locked storefront view: <strong>${isPlus ? "💎 StreamWise Plus" : "🎁 Open Indie + Patron"}</strong> (re-open in ⚙️ Settings).</div>`}
+
+          ${isPlus ? `
+            <div style="padding:14px; border-radius:12px; border:1px solid rgba(56,189,248,0.4); background:rgba(15,23,42,0.72); display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div>
+                  <span class="badge badge-watchlist">💎 StreamWise Plus (Web2App Direct)</span>
+                  <h3 style="font-size:16px; font-weight:800; margin-top:6px;">Free Core Forever · Plus $12/yr or $29 Lifetime</h3>
+                </div>
+                <button type="button" class="btn btn-sm ${st.previewPlusUnlocked ? "btn-green" : "btn-cyan"}" onclick="togglePreviewPlus()">
+                  ${st.previewPlusUnlocked ? "✓ Previewing Plus Unlocked" : "🔓 Preview Plus Unlocked"}
+                </button>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; font-size:12.5px; color:#cbd5e1;">
+                <div style="padding:10px; border-radius:10px; background:rgba(255,255,255,0.04);">
+                  <strong style="color:#fff;">Free Forever</strong>
+                  <ul style="margin:6px 0 0 16px; line-height:1.55;">
+                    <li>Instant Starter Packs &amp; Watchlist</li>
+                    <li>Tonight Picker &amp; Cast Age Lookup</li>
+                    <li>Local Diary &amp; Letterboxd CSV/RSS</li>
+                  </ul>
+                </div>
+                <div style="padding:10px; border-radius:10px; background:rgba(56,189,248,0.09); border:1px solid rgba(56,189,248,0.28);">
+                  <strong style="color:#67e8f9;">Plus Automation ${st.previewPlusUnlocked ? "(ACTIVE PREVIEW)" : ""}</strong>
+                  <ul style="margin:6px 0 0 16px; line-height:1.55;">
+                    <li>Daily Diff-Based Now Streaming Alerts</li>
+                    <li>12-Month .ics Swap &amp; Renewal Calendar</li>
+                    <li>Unlimited Couple's Couch Votes &amp; Sync</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          ` : `
+            <div style="padding:14px; border-radius:12px; border:1px solid rgba(245,158,11,0.38); background:rgba(245,158,11,0.08); display:flex; flex-direction:column; gap:10px;">
+              <div>
+                <span class="badge badge-watchlist">🎁 Open Indie + Popcorn Tip Jar</span>
+                <h3 style="font-size:16px; font-weight:800; margin-top:6px;">100% Free Forever — Zero Ads, Zero Paywalls, Zero Tracking</h3>
+                <p class="section-sub" style="margin-top:4px;">Every feature stays unlocked for everyone. Voluntary patronage funds indie development and server-free maintenance.</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <a href="https://github.com/sponsors/good-enough-productions" target="_blank" rel="noopener" class="btn btn-sm btn-amber prov-link">🍿 Small Popcorn ($5) ↗</a>
+                <a href="https://github.com/sponsors/good-enough-productions" target="_blank" rel="noopener" class="btn btn-sm btn-green prov-link">🎟️ Double Feature ($15) ↗</a>
+                <a href="https://github.com/sponsors/good-enough-productions" target="_blank" rel="noopener" class="btn btn-sm btn-cyan prov-link">📽️ Founding Patron ($35) ↗</a>
+              </div>
+              <p class="section-sub" style="font-size:11.5px;">Ethical disclosure: optional boutique physical media (Criterion/4K) links may carry affiliate tags at zero extra cost to you.</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    async function loadInlineCastAges(title, releaseYear, explicitTmdbId = null) {
       const box = document.getElementById("sw-modal-cast-ages");
       if (!box) return;
       box.innerHTML = `<p class="section-sub">🎂 Calculating cast &amp; crew ages at filming…</p>`;
-      try {
-        const list = await movieApiFetch(`actor-age/actor-ages?title=${encodeURIComponent(title)}&releaseYear=${encodeURIComponent(releaseYear || "")}&type=movie`);
-        if (!Array.isArray(list) || !list.length) {
-          box.innerHTML = `<p class="section-sub">No filming age data found for "${esc(title)}".</p>`;
-          return;
-        }
+      const renderCastList = (list, yrLabel, sourceNote) => {
         box.innerHTML = `
           <div style="padding:10px 12px; border-radius:10px; background:rgba(15,23,42,0.7); border:1px solid rgba(56,189,248,0.3);">
-            <strong style="font-size:12.5px; color:var(--cyan); display:block; margin-bottom:8px;">🎂 Cast &amp; Crew Ages at Filming (${esc(releaseYear || list[0].releaseYear || "")})</strong>
+            <strong style="font-size:12.5px; color:var(--cyan); display:block; margin-bottom:8px;">🎂 Cast &amp; Crew Ages at Filming (${esc(yrLabel)})${sourceNote ? ` · <span style="font-weight:500; color:var(--muted);">${esc(sourceNote)}</span>` : ""}</strong>
             <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:6px;">
               ${list.slice(0, 14).map(m => `
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:5px 8px; border-radius:7px; background:rgba(255,255,255,0.04); font-size:12px;">
                   <div style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
                     <strong style="color:#fff;">${esc(m.name)}</strong>
-                    <div style="font-size:10.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis;">${esc(m.role || m.memberType)}</div>
+                    <div style="font-size:10.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis;">${esc(m.role || m.memberType || "Cast")}</div>
                   </div>
-                  <span class="badge" style="flex-shrink:0;">${m.age === "N/A" ? "—" : `${esc(m.age)}y`}</span>
+                  <span class="badge" style="flex-shrink:0;">${m.age === "N/A" || m.age == null ? "—" : `${esc(m.age)}y`}</span>
                 </div>
               `).join("")}
             </div>
           </div>
         `;
-      } catch {
-        box.innerHTML = `<p class="section-sub">Cast Ages requires the private homelab <code>/movie-api/</code> backend on <code>apps.dannyschmidgall.com</code>.</p>`;
+      };
+
+      if (!IS_PUBLIC_VISITOR && location.protocol.startsWith("http")) {
+        try {
+          const list = await movieApiFetch(`actor-age/actor-ages?title=${encodeURIComponent(title)}&releaseYear=${encodeURIComponent(releaseYear || "")}&type=movie`);
+          if (Array.isArray(list) && list.length) {
+            renderCastList(list, releaseYear || list[0].releaseYear || "", "Movie Hub DB");
+            return;
+          }
+        } catch {}
       }
+
+      // Fallback 2: Client TMDB API when key or local proxy is available
+      const apiKey = appState.config.tmdbKey || DEFAULT_CONFIG.tmdbKey;
+      try {
+        let mid = explicitTmdbId;
+        let relYr = Number(releaseYear) || null;
+        if (!mid) {
+          const sr = await tmdbFetch(`search/movie?api_key=${encodeURIComponent(apiKey)}&query=${encodeURIComponent(title)}${relYr ? `&year=${relYr}` : ""}`);
+          if (sr.ok) {
+            const sj = await sr.json();
+            mid = sj.results?.[0]?.id || null;
+            if (!relYr && sj.results?.[0]?.release_date) relYr = Number(sj.results[0].release_date.slice(0, 4));
+          }
+        }
+        if (mid) {
+          const mRes = await tmdbFetch(`movie/${mid}?api_key=${encodeURIComponent(apiKey)}&append_to_response=credits`);
+          if (mRes.ok) {
+            const mj = await mRes.json();
+            if (!relYr && mj.release_date) relYr = Number(mj.release_date.slice(0, 4));
+            const topCast = (mj.credits?.cast || []).slice(0, 8);
+            if (topCast.length) {
+              const people = await Promise.all(topCast.map(async c => {
+                try {
+                  const pr = await tmdbFetch(`person/${c.id}?api_key=${encodeURIComponent(apiKey)}`);
+                  const pj = pr.ok ? await pr.json() : {};
+                  const bYr = pj.birthday && /^\d{4}/.test(pj.birthday) ? Number(pj.birthday.slice(0, 4)) : null;
+                  const age = (bYr && relYr && relYr >= bYr) ? (relYr - bYr) : "N/A";
+                  return { name: c.name, role: c.character || "Cast", age };
+                } catch {
+                  return { name: c.name, role: c.character || "Cast", age: "N/A" };
+                }
+              }));
+              renderCastList(people, relYr || "", "TMDB Live");
+              return;
+            }
+          }
+        }
+      } catch {}
+
+      box.innerHTML = `<p class="section-sub">Tap any actor chip below to view their full Age-at-Release filmography (or add a free TMDB key in ⚙️ Settings → Developer Mode for inline ages).</p>`;
     }
 
     function switchMovieLabTab(tabId) {
@@ -7686,10 +8513,9 @@
           return;
         }
         picks.innerHTML = items.slice(0, 8).map(it => {
-          const jsT = esc(it.title || it.name || "").replace(/'/g, "\\'");
           const yr = esc(String(it.release_year || ""));
           const mt = esc(it.media_type || "movie");
-          return `<button type="button" class="btn btn-sm" onclick="loadLabActorAges('${jsT}', '${yr}', '${mt}')">${mt === "tv" ? "📺" : "🎬"} ${esc(it.title || it.name)} ${yr ? `(${yr})` : ""}</button>`;
+          return `<button type="button" class="btn btn-sm" onclick="loadLabActorAges(${jsArg(it.title || it.name || "")}, ${jsArg(yr)}, ${jsArg(mt)})">${mt === "tv" ? "📺" : "🎬"} ${esc(it.title || it.name)} ${yr ? `(${yr})` : ""}</button>`;
         }).join("");
         const first = items[0];
         if (first) loadLabActorAges(first.title || first.name || "", String(first.release_year || ""), first.media_type || "movie");
@@ -7740,8 +8566,7 @@
       try {
         const list = await movieApiFetch(`career/search?query=${encodeURIComponent(q)}`);
         picks.innerHTML = (list || []).slice(0, 5).map(p => {
-          const jsN = esc(p.name).replace(/'/g, "\\'");
-          return `<button type="button" class="btn btn-sm" onclick="selectLabCareerPerson('${slot}', ${p.id}, '${jsN}')">${esc(p.name)}</button>`;
+          return `<button type="button" class="btn btn-sm" onclick="selectLabCareerPerson('${slot}', ${p.id}, ${jsArg(p.name)})">${esc(p.name)}</button>`;
         }).join("") || `<span class="section-sub">No people found.</span>`;
       } catch {
         picks.innerHTML = `<span class="section-sub">Backend unavailable.</span>`;
@@ -7790,9 +8615,8 @@
               <div style="display:flex; flex-direction:column; gap:6px;">
                 ${top.map(c => {
                   const pct = Math.min(100, Math.round((Number(c.vote_average || 0) / 10) * 100));
-                  const jsT = esc(c.title).replace(/'/g, "\\'");
                   return `
-                    <div style="cursor:pointer;" onclick="openMovieModalByTitle('${jsT}', ${c.release_year || "null"}, ${c.id || "null"})">
+                    <div style="cursor:pointer;" onclick="openMovieModalByTitle(${jsArg(c.title)}, ${c.release_year || "null"}, ${c.id || "null"})">
                       <div style="display:flex; justify-content:space-between; font-size:12px;">
                         <span style="color:#fff; font-weight:700;">${esc(c.title)} <span style="color:var(--muted); font-weight:500;">(${esc(c.release_year || "")})</span></span>
                         <span style="color:#fbbf24; font-weight:800;">★ ${Number(c.vote_average).toFixed(1)}</span>
@@ -7815,7 +8639,7 @@
             <div style="margin-bottom:12px; padding:10px 12px; border-radius:10px; background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.35);">
               <strong style="color:#86efac; font-size:13px;">🤝 ${shared.length} Shared Collaborations:</strong>
               <div class="chip-row" style="margin-top:6px;">
-                ${shared.slice(0, 10).map(m => `<button type="button" class="btn btn-sm" onclick="openMovieModalByTitle('${esc(m.title).replace(/'/g, "\\'")}', ${m.release_year || "null"}, ${m.id || "null"})">${esc(m.title)} (${esc(m.release_year || "")})</button>`).join("")}
+                ${shared.slice(0, 10).map(m => `<button type="button" class="btn btn-sm" onclick="openMovieModalByTitle(${jsArg(m.title)}, ${m.release_year || "null"}, ${m.id || "null"})">${esc(m.title)} (${esc(m.release_year || "")})</button>`).join("")}
               </div>
             </div>
           ` : `<p class="section-sub" style="margin-bottom:10px;">No direct shared movie collaborations found between these two.</p>`;
@@ -7840,7 +8664,7 @@
         _sdSuggestionsLoaded = true;
         const pairs = s.famous_pairings || [];
         box.innerHTML = `<span class="section-sub" style="font-size:12px;">Quick try:</span>` + pairs.map(p =>
-          `<button type="button" class="btn btn-sm" onclick="runLabSixDegreesPair(${p.a.id}, '${esc(p.a.name).replace(/'/g, "\\'")}', ${p.b.id}, '${esc(p.b.name).replace(/'/g, "\\'")}')">${esc(p.a.name)} ↔ ${esc(p.b.name)}</button>`
+          `<button type="button" class="btn btn-sm" onclick="runLabSixDegreesPair(${p.a.id}, ${jsArg(p.a.name)}, ${p.b.id}, ${jsArg(p.b.name)})">${esc(p.a.name)} ↔ ${esc(p.b.name)}</button>`
         ).join("");
       } catch {}
     }
@@ -7853,8 +8677,7 @@
       try {
         const list = await movieApiFetch(`actor-age/search-person?query=${encodeURIComponent(q)}`);
         picks.innerHTML = (list || []).slice(0, 5).map(p => {
-          const jsN = esc(p.name).replace(/'/g, "\\'");
-          return `<button type="button" class="btn btn-sm" onclick="selectLabSdPerson('${slot}', ${p.id}, '${jsN}')">${esc(p.name)}</button>`;
+          return `<button type="button" class="btn btn-sm" onclick="selectLabSdPerson('${slot}', ${p.id}, ${jsArg(p.name)})">${esc(p.name)}</button>`;
         }).join("") || `<span class="section-sub">No people found.</span>`;
       } catch {
         picks.innerHTML = `<span class="section-sub">Backend unavailable.</span>`;
@@ -7915,7 +8738,7 @@
         const items = await movieApiFetch(`actor-age/search-content?query=${encodeURIComponent(q)}`);
         const movies = (items || []).filter(i => i.media_type === "movie").slice(0, 6);
         box.innerHTML = movies.map(m =>
-          `<button type="button" class="btn btn-sm" onclick="loadLabRecastCast(${m.id}, '${esc(m.title).replace(/'/g, "\\'")}', '${esc(String(m.release_year || ""))}')">🎬 ${esc(m.title)} (${esc(m.release_year || "")})</button>`
+          `<button type="button" class="btn btn-sm" onclick="loadLabRecastCast(${m.id}, ${jsArg(m.title)}, ${jsArg(String(m.release_year || ""))})">🎬 ${esc(m.title)} (${esc(m.release_year || "")})</button>`
         ).join("") || `<span class="section-sub">No movies found.</span>`;
       } catch {
         box.innerHTML = `<span class="section-sub">Backend unavailable.</span>`;
@@ -7935,7 +8758,7 @@
         castBox.innerHTML = `
           <div style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">Tap any cast member from <strong style="color:#fff;">${esc(title)}</strong> to find same-age recasts:</div>
           <div class="chip-row">
-            ${cast.slice(0, 12).map(c => `<button type="button" class="btn btn-sm btn-cyan" onclick="runLabRecast(${movieId}, ${c.id}, '${esc(c.name).replace(/'/g, "\\'")}')">🎭 ${esc(c.name)}${c.character ? ` (${esc(c.character)})` : ""}</button>`).join("")}
+            ${cast.slice(0, 12).map(c => `<button type="button" class="btn btn-sm btn-cyan" onclick="runLabRecast(${movieId}, ${c.id}, ${jsArg(c.name)})">🎭 ${esc(c.name)}${c.character ? ` (${esc(c.character)})` : ""}</button>`).join("")}
           </div>
         `;
       } catch {

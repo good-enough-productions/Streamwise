@@ -2,6 +2,17 @@
 
 All notable changes to Streamwise will be documented in this file.
 
+## [2.6.0] - 2026-12-06
+
+### Added & Fixed ("Proud to Share / Sell" Milestone — Web + Mobile Parity)
+- **Zero-Dead-End 3-Tier Search & Cast Age Reliability (`Streamwise #30`, `#27`)**: Web search now resolves across Local Catalog → TMDB → Homelab `/movie-api/search/omni` → CORS-safe Apple iTunes fallback even without an API key; Mobile `MovieDetailsBottomSheet` properly reloads Cast & Age across transient `Explore` items (`id == 0L`), supports TV credits fallback, and provides a 1-tap `🔄 Retry` + `🎂 Cast & Ages` shortcut.
+- **Deep-Clickable Directors & Full Body-of-Work Completion (`Streamwise #26`)**: Every Director and Actor in Web Cinema DNA and Mobile `Library → Stats` opens their complete filmography with `Watched X of Y (Z%)` completion tracking and `🎂 Age at Release`.
+- **Zero XSS / Apostrophe Breakage (`master-hub #344`)**: Replaced all 38 inline JS string-escaping sites in `streamwise.html` with safe `jsArg()` serialization.
+- **Dual-Variant Product Forks (Build Both, Lock Later)**:
+  - **Tonight Picker Flow**: Live switcher between **A: 🎲 Classic Spin** and **B: 🃏 3-Card Concierge Deal + 👥 2-Player Pass-the-Phone Couch Vote** on both Web and Android.
+  - **Share & Sell Storefront + Swap Calendar**: Client-side **48-Hour Swap Reminder (`.ics`)** download on Web + Android `CalendarContract` intent, plus live storefront comparison between **A: 🎁 Open Indie + Patron** and **B: 💎 StreamWise Plus ($12/yr · $29 Lifetime)**.
+- **TV vs. Browser Couch Mode Clarity (`Streamwise #29`)**: Added plain-English comparison distinguishing the Phone App, Zero-Install Browser Couch Mode, and Native Android TV / Fire TV APK.
+
 ## [2.5.0] - 2026-12-03
 
 ### Added & Improved (Now Streaming Diff Alerts, Launcher Resilience & Letterboxd Clarity)

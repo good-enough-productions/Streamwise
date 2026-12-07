@@ -63,6 +63,13 @@ fun HomeStorefrontContent(
     newlyArrivedItems: List<MediaItem> = emptyList(),
     onAcknowledgeNewlyArrived: (Long) -> Unit = {},
     onAcknowledgeAllNewlyArrived: () -> Unit = {},
+    tonightVariant: String = "A",
+    isTonightVariantLocked: Boolean = false,
+    onSelectTonightVariant: (String) -> Unit = {},
+    onLockTonightVariant: () -> Unit = {},
+    dealtThreeCards: List<Pair<String, NextWatchRecommendation>> = emptyList(),
+    onDealThreeTonight: () -> Unit = {},
+    onOpenCouchVote: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val activeProviders = remember(allProviders) {
@@ -175,28 +182,133 @@ fun HomeStorefrontContent(
                         )
                     }
 
-                    // Primary CTA: Spin Tonight's Pick (Active Subs First)
-                    Button(
-                        onClick = { onSpinNextWatch(true) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp)
-                            .testTag("tonight_spin_button"),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Icon(Icons.Default.Casino, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            if (spunNextWatch != null) "Spin Another Pick (On My Subs)" else "Pick Tonight's Movie",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp,
-                            maxLines = 1,
-                            softWrap = false
-                        )
+                    // Non-blocking Dual-Variant Tonight Switcher (A: Classic Spin <-> B: 3-Card Deal + Couch Vote)
+                    if (!isTonightVariantLocked) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            FilterChip(
+                                selected = tonightVariant != "B",
+                                onClick = { onSelectTonightVariant("A") },
+                                label = { Text("A: 🎲 Spin", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1) }
+                            )
+                            FilterChip(
+                                selected = tonightVariant == "B",
+                                onClick = { onSelectTonightVariant("B") },
+                                label = { Text("B: 🃏 3-Card + 👥", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1) }
+                            )
+                            Spacer(modifier = Modifier.weight(1f))
+                            TextButton(
+                                onClick = onLockTonightVariant,
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+                            ) {
+                                Text("✓ Lock", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
                     }
 
-                    // Inline Spun Pick Result Card
-                    if (spunNextWatch != null) {
+                    // Primary CTA: Spin Tonight's Pick (Variant A) OR Deal 3 + Couch Vote (Variant B)
+                    if (tonightVariant == "B") {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Button(
+                                onClick = onDealThreeTonight,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("tonight_spin_button"),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Text("🃏 Deal 3 Picks", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, softWrap = false)
+                            }
+                            FilledTonalButton(
+                                onClick = onOpenCouchVote,
+                                modifier = Modifier.height(48.dp),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Text("👥 Couch Vote", fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1, softWrap = false)
+                            }
+                        }
+
+                        if (dealtThreeCards.isNotEmpty()) {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                dealtThreeCards.forEach { (slotLabel, rec) ->
+                                    val firstProvName = rec.availableProviders.firstOrNull()?.let {
+                                        providerNameMap[it.lowercase()] ?: it.uppercase()
+                                    }
+                                    val recMedia = rec.matchingMediaItem ?: MediaItem(
+                                        title = rec.title,
+                                        tmdbId = rec.tmdbId,
+                                        imageUrl = rec.posterUrl,
+                                        rating = rec.rating,
+                                        overview = rec.overview,
+                                        releaseDate = rec.year?.toString(),
+                                        importSource = rec.sourceSeed,
+                                        status = MediaStatus.WATCHLIST.name,
+                                        providerIds = rec.availableProviders.joinToString(",")
+                                    )
+                                    Surface(
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
+                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clickable { onMovieClick(recMedia) }
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(10.dp),
+                                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                                Text(slotLabel, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
+                                                Text(
+                                                    text = if (rec.year != null) "${rec.title} (${rec.year})" else rec.title,
+                                                    style = MaterialTheme.typography.titleSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                            }
+                                            FilledTonalButton(
+                                                onClick = { onWatchClick(recMedia) },
+                                                modifier = Modifier.height(30.dp),
+                                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
+                                            ) {
+                                                Text(if (firstProvName != null) "▶ $firstProvName" else "▶ Watch", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        Button(
+                            onClick = { onSpinNextWatch(true) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                                .testTag("tonight_spin_button"),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(Icons.Default.Casino, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                if (spunNextWatch != null) "Spin Another Pick (On My Subs)" else "Pick Tonight's Movie",
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 14.sp,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                        }
+                    }
+
+                    // Inline Spun Pick Result Card (Variant A)
+                    if (tonightVariant != "B" && spunNextWatch != null) {
                         val spunPodcast = remember(spunNextWatch.title) {
                             PodcastEpisodeCatalog.getPodcastBadgesForMovie(spunNextWatch.title).firstOrNull()
                         }

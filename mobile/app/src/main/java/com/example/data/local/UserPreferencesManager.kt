@@ -102,6 +102,30 @@ class UserPreferencesManager(context: Context) {
         get() = prefs.getBoolean(KEY_DEVELOPER_MODE, false)
         set(value) = prefs.edit().putBoolean(KEY_DEVELOPER_MODE, value).apply()
 
+    var tonightVariant: String
+        get() = prefs.getString(KEY_TONIGHT_VARIANT, "A") ?: "A"
+        set(value) = prefs.edit().putString(KEY_TONIGHT_VARIANT, if (value == "B") "B" else "A").apply()
+
+    var isTonightVariantLocked: Boolean
+        get() = prefs.getBoolean(KEY_TONIGHT_VARIANT_LOCKED, false)
+        set(value) = prefs.edit().putBoolean(KEY_TONIGHT_VARIANT_LOCKED, value).apply()
+
+    var monetizationModel: String
+        get() = prefs.getString(KEY_MONETIZATION_MODEL, "patron") ?: "patron"
+        set(value) = prefs.edit().putString(KEY_MONETIZATION_MODEL, if (value == "plus") "plus" else "patron").apply()
+
+    var isMonetizationLocked: Boolean
+        get() = prefs.getBoolean(KEY_MONETIZATION_LOCKED, false)
+        set(value) = prefs.edit().putBoolean(KEY_MONETIZATION_LOCKED, value).apply()
+
+    var isPreviewPlusUnlocked: Boolean
+        get() = prefs.getBoolean(KEY_PREVIEW_PLUS_UNLOCKED, false)
+        set(value) = prefs.edit().putBoolean(KEY_PREVIEW_PLUS_UNLOCKED, value).apply()
+
+    var personTotalCreditsJson: String
+        get() = prefs.getString(KEY_PERSON_TOTAL_CREDITS_JSON, "{}") ?: "{}"
+        set(value) = prefs.edit().putString(KEY_PERSON_TOTAL_CREDITS_JSON, value).apply()
+
     companion object {
         private const val PREFS_NAME = "user_preferences"
         private const val KEY_TMDB_API_KEY = "tmdb_api_key"
@@ -127,6 +151,12 @@ class UserPreferencesManager(context: Context) {
         private const val KEY_PURGED_AUTO_PODCAST_WATCHLIST = "purged_auto_podcast_watchlist"
         private const val KEY_PINNED_HOME_LIST_IDS_JSON = "pinned_home_list_ids_json"
         private const val KEY_DEVELOPER_MODE = "developer_mode"
+        private const val KEY_TONIGHT_VARIANT = "tonight_variant"
+        private const val KEY_TONIGHT_VARIANT_LOCKED = "tonight_variant_locked"
+        private const val KEY_MONETIZATION_MODEL = "monetization_model"
+        private const val KEY_MONETIZATION_LOCKED = "monetization_locked"
+        private const val KEY_PREVIEW_PLUS_UNLOCKED = "preview_plus_unlocked"
+        private const val KEY_PERSON_TOTAL_CREDITS_JSON = "person_total_credits_json"
         private const val DEFAULT_LETTERBOXD_USERNAME = "scriptedmind"
         private const val DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzsbZfiDbXXGJunAmJX2xb9OtpnigwVl69M6qbBQ5bNBuyAdj6TtkW-LflbSxSFJJoI0w/exec"
     }
