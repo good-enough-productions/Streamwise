@@ -1001,6 +1001,10 @@
 
       <!-- VIEW 1: TONIGHT (Front Door) -->
       <section id="view-next-watch" class="view-panel active" data-review-section="next-watch">
+        <form id="tonight-quick-search-form" onsubmit="event.preventDefault(); const el=document.getElementById('tonight-quick-search-input'); const q=(el&&el.value||'').trim(); if(q){ quickSearch(q); } else { switchView('search'); }" style="display:flex; gap:8px; margin-bottom:14px; align-items:center;" role="search" data-review-section="tonight-search">
+          <input id="tonight-quick-search-input" class="input" type="search" autocomplete="off" data-1p-ignore data-lpignore="true" placeholder="Search any movie, show, or actor (e.g. Dune)..." aria-label="Search any movie, show, or actor" style="flex:1 1 auto; min-width:0; padding:12px 14px; font-size:15px;" />
+          <button type="submit" class="btn btn-cyan" style="padding:12px 16px; white-space:nowrap; flex-shrink:0;" title="Search movies and shows">Search</button>
+        </form>
         <div class="hero-card">
           <div class="hero-copy">
             <span class="hero-kicker">Ready To Watch Tonight</span>
@@ -1430,7 +1434,61 @@
           </div>
         </div>
 
+        <div id="olivia-bridge-strip" class="card" style="display:none; margin-bottom:12px; border-color:rgba(56,189,248,0.35);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <strong style="font-size:0.9rem; color:var(--cyan);">⚡ Captured via Olivia (Customer Zero)</strong>
+            <span id="olivia-bridge-meta" class="section-sub" style="margin:0; font-size:0.78rem;"></span>
+          </div>
+          <div id="olivia-bridge-list" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
         <div id="watchlist-content-area"></div>
+        <script>
+          (function loadOliviaStreamWiseBridge() {
+            const strip = document.getElementById('olivia-bridge-strip');
+            const listEl = document.getElementById('olivia-bridge-list');
+            const metaEl = document.getElementById('olivia-bridge-meta');
+            if (!strip || !listEl) return;
+            const DISMISSED_KEY = 'sw_olivia_bridge_dismissed_v1';
+            const getDismissed = () => { try { return new Set(JSON.parse(localStorage.getItem(DISMISSED_KEY) || '[]')); } catch (_) { return new Set(); } };
+            const addDismissed = (id) => { const s = getDismissed(); s.add(id); try { localStorage.setItem(DISMISSED_KEY, JSON.stringify([...s])); } catch (_) {} };
+            fetch('./data/olivia_streamwise_bridge.json', { cache: 'no-store' })
+              .then(r => r.ok ? r.json() : null)
+              .then(data => {
+                if (!data) return;
+                const dismissed = getDismissed();
+                const movies = (data.watchlist_candidates || []).filter(m => !dismissed.has(m.id));
+                const notes = (data.open_feedback || []).filter(n => !dismissed.has(n.id));
+                if (!movies.length && !notes.length) return;
+                strip.style.display = 'block';
+                if (metaEl) metaEl.textContent = `${movies.length} watchlist picks • ${notes.length} open StreamWise notes`;
+                listEl.innerHTML = '';
+                movies.forEach(m => {
+                  const chip = document.createElement('button');
+                  chip.type = 'button';
+                  chip.className = 'btn btn-sm btn-green';
+                  chip.textContent = `➕ ${m.movie_title}`;
+                  chip.title = `Captured via ${m.door} (${m.captured_at || 'recent'}) — click to add to Watchlist`;
+                  chip.onclick = () => {
+                    const inp = document.getElementById('wl-quick-title');
+                    if (inp) { inp.value = m.movie_title; }
+                    if (typeof quickAddToWatchlist === 'function') quickAddToWatchlist();
+                    addDismissed(m.id);
+                    chip.remove();
+                  };
+                  listEl.appendChild(chip);
+                });
+                notes.forEach(n => {
+                  const tag = document.createElement('span');
+                  tag.className = 'chip';
+                  tag.textContent = `💬 ${n.title}`;
+                  tag.title = `${n.door} • ${n.status} (${n.captured_at || 'recent'})`;
+                  listEl.appendChild(tag);
+                });
+              })
+              .catch(() => {});
+          })();
+        </script>
       </section>
 
       <!-- VIEW 5: LIBRARY -> WATCHED DIARY, CALENDAR & CINEMA DNA -->
@@ -3941,29 +3999,125 @@
       return { movies: Array.from(movieMap.values()), people: Array.from(personMap.values()) };
     }
 
+    function fetchItunesJsonp(url, timeoutMs = 6500) {
+      return new Promise((resolve) => {
+        const cbName = "__swItunesCb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+        const script = document.createElement("script");
+        let done = false;
+        const finish = (val) => {
+          if (done) return;
+          done = true;
+          try { delete window[cbName]; } catch {}
+          if (script.parentNode) script.parentNode.removeChild(script);
+          resolve(val);
+        };
+        const timer = setTimeout(() => finish(null), timeoutMs);
+        window[cbName] = (payload) => { clearTimeout(timer); finish(payload); };
+        script.onerror = () => { clearTimeout(timer); finish(null); };
+        script.src = `${url}&callback=${cbName}`;
+        document.head.appendChild(script);
+      });
+    }
+
     async function fetchItunesMovieSearch(q, attribute = "") {
+      const attrParam = attribute ? `&attribute=${encodeURIComponent(attribute)}` : "";
+      const baseUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=movie&country=US&limit=15${attrParam}`;
+      let json = null;
       try {
-        const attrParam = attribute ? `&attribute=${encodeURIComponent(attribute)}` : "";
-        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=movie&country=US&limit=15${attrParam}`);
+        const res = await fetch(baseUrl);
+        if (res.ok) json = await res.json();
+      } catch {}
+      if (!json) {
+        json = await fetchItunesJsonp(baseUrl);
+      }
+      if (!json || !Array.isArray(json.results)) return [];
+      return json.results.map(r => ({
+        id: null,
+        itunesId: r.trackId,
+        title: r.trackName,
+        release_date: r.releaseDate || "",
+        poster_path: "",
+        posterUrl: r.artworkUrl100 ? r.artworkUrl100.replace("100x100bb", "500x500bb") : "",
+        overview: r.longDescription || r.shortDescription || "",
+        director: r.artistName || "",
+        genre: r.primaryGenreName || "",
+        runtime: r.trackTimeMillis ? Math.round(r.trackTimeMillis / 60000) : null,
+        vote_average: 0,
+        sourceLabel: "iTunes Catalog"
+      })).filter(m => m.title);
+    }
+
+    async function fetchWikipediaMovieSearch(q) {
+      try {
+        const url = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q + " film")}&srlimit=8&format=json&origin=*`;
+        const res = await fetch(url);
         if (!res.ok) return [];
         const json = await res.json();
-        return (json.results || []).map(r => ({
-          id: null,
-          itunesId: r.trackId,
-          title: r.trackName,
-          release_date: r.releaseDate || "",
-          poster_path: "",
-          posterUrl: r.artworkUrl100 ? r.artworkUrl100.replace("100x100bb", "500x500bb") : "",
-          overview: r.longDescription || r.shortDescription || "",
-          director: r.artistName || "",
-          genre: r.primaryGenreName || "",
-          runtime: r.trackTimeMillis ? Math.round(r.trackTimeMillis / 60000) : null,
-          vote_average: 0,
-          sourceLabel: "iTunes Catalog"
-        })).filter(m => m.title);
+        return (json?.query?.search || []).map(item => {
+          const rawTitle = String(item.title || "");
+          const ym = rawTitle.match(/\((19\d{2}|20\d{2})\s+film\)/i);
+          const cleanTitle = rawTitle.replace(/\s*\([^)]*film[^)]*\)\s*/i, "").trim();
+          const year = ym ? Number(ym[1]) : null;
+          return {
+            id: null,
+            title: cleanTitle || rawTitle,
+            release_date: year ? `${year}-01-01` : "",
+            poster_path: "",
+            posterUrl: "",
+            overview: String(item.snippet || "").replace(/<[^>]+>/g, ""),
+            vote_average: 0,
+            sourceLabel: "Wikipedia Film"
+          };
+        }).filter(m => m.title);
       } catch {
         return [];
       }
+    }
+
+    async function searchMoviesWithFallback(q, limit = 8) {
+      const apiKey = appState.config.tmdbKey || DEFAULT_CONFIG.tmdbKey;
+      // Tier 1: TMDB
+      try {
+        const res = await tmdbFetch(`search/movie?api_key=${encodeURIComponent(apiKey)}&query=${encodeURIComponent(q)}&include_adult=false`);
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json.results) && json.results.length) return json.results.slice(0, limit);
+        }
+      } catch {}
+      // Tier 2: Homelab /movie-api/search/omni
+      if (!IS_PUBLIC_VISITOR && location.protocol.startsWith("http")) {
+        try {
+          const mh = await movieApiFetch(`search/omni?q=${encodeURIComponent(q)}`);
+          const mhMovies = [...(mh?.movies || []), ...(mh?.library || []), ...(mh?.watchlist || [])];
+          if (mhMovies.length) {
+            return mhMovies.slice(0, limit).map(m => ({
+              id: m.tmdb_id || m.id || null,
+              title: m.title,
+              release_date: m.release_date || (m.year ? `${m.year}-01-01` : ""),
+              poster_path: m.poster_path || "",
+              vote_average: m.vote_average || 0,
+              genre_ids: m.genre_ids || [],
+              vote_count: m.vote_count || 1500
+            }));
+          }
+        } catch {}
+      }
+      // Tier 3: CORS-safe iTunes JSONP
+      const itHits = await fetchItunesMovieSearch(q);
+      if (itHits.length) return itHits.slice(0, limit);
+      // Tier 4: Wikipedia Film API + Local Catalog
+      const wikiHits = await fetchWikipediaMovieSearch(q);
+      if (wikiHits.length) return wikiHits.slice(0, limit);
+      const localHits = searchLocalCatalog(q);
+      return (localHits.movies || []).slice(0, limit).map(m => ({
+        id: m.tmdbId || null,
+        title: m.title,
+        release_date: m.year ? `${m.year}-01-01` : "",
+        poster_path: "",
+        posterUrl: m.posterUrl || "",
+        vote_average: m.tmdbRating || 0,
+        sourceLabel: m.sourceLabel || "Local Catalog"
+      }));
     }
 
     async function executeUniversalSearch() {
@@ -4022,10 +4176,12 @@
         } catch {}
       }
 
-      // Tier 3: Zero-key CORS-safe iTunes + Local fallback (Public Visitor Mode / Offline)
+      // Tier 3: Zero-key CORS-safe iTunes JSONP + Wikipedia Film fallback (Public Visitor Mode / Offline)
       if (!movies.length) {
-        const itHits = await fetchItunesMovieSearch(q);
-        movies = itHits;
+        movies = await fetchItunesMovieSearch(q);
+      }
+      if (!movies.length) {
+        movies = await fetchWikipediaMovieSearch(q);
       }
       if (!people.length && localHits.people.length) {
         people = localHits.people;
@@ -4569,14 +4725,11 @@
     async function searchShyMovie() {
       const q = (document.getElementById("shy-search-input")?.value || "").trim();
       if (!q) return;
-      const apiKey = appState.config.tmdbKey || DEFAULT_CONFIG.tmdbKey;
       try {
-        const res = await tmdbFetch(`search/movie?api_key=${encodeURIComponent(apiKey)}&query=${encodeURIComponent(q)}&include_adult=false`);
-        if (!res.ok) return;
-        const json = await res.json();
-        appState.shyQuickResults = (json.results || []).slice(0, 5).map(m => ({
+        const hits = await searchMoviesWithFallback(q, 5);
+        appState.shyQuickResults = hits.map(m => ({
           title: m.title,
-          year: m.release_date ? Number(m.release_date.slice(0, 4)) : null,
+          year: m.release_date ? Number(String(m.release_date).slice(0, 4)) : null,
           genres: (m.genre_ids || []).map(id => TMDB_ID_TO_GENRE[id]).filter(Boolean),
           tmdbVotes: m.vote_count || 1500
         }));
@@ -5477,21 +5630,18 @@
     async function searchTmdbForDraft() {
       const q = (document.getElementById("draft-tmdb-search")?.value || "").trim();
       if (!q) return;
-      const apiKey = appState.config.tmdbKey || DEFAULT_CONFIG.tmdbKey;
       try {
-        const res = await tmdbFetch(`search/movie?api_key=${encodeURIComponent(apiKey)}&query=${encodeURIComponent(q)}&include_adult=false`);
-        if (!res.ok) return;
-        const json = await res.json();
-        plBuilderState.quickSearchResults = (json.results || []).slice(0, 6).map(m => ({
+        const hits = await searchMoviesWithFallback(q, 6);
+        plBuilderState.quickSearchResults = hits.map(m => ({
           title: m.title,
-          year: m.release_date ? Number(m.release_date.slice(0, 4)) : null,
-          tmdbId: m.id,
-          posterUrl: tmdbImg(m.poster_path, "w185"),
-          note: m.vote_average ? `TMDB ★${m.vote_average.toFixed(1)}` : ""
+          year: m.release_date ? Number(String(m.release_date).slice(0, 4)) : null,
+          tmdbId: m.id || null,
+          posterUrl: m.posterUrl || tmdbImg(m.poster_path, "w185"),
+          note: m.vote_average ? `TMDB ★${Number(m.vote_average).toFixed(1)}` : (m.sourceLabel || "")
         }));
         renderPlaylistBuilderModal();
       } catch {
-        showToast("TMDB search unavailable right now.");
+        showToast("Movie search unavailable right now.");
       }
     }
 

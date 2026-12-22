@@ -411,7 +411,14 @@ fun HomeScreen(
                             onLockTonightVariant = { viewModel.lockTonightVariant() },
                             dealtThreeCards = dealtThreeCards,
                             onDealThreeTonight = { viewModel.dealThreeTonight(true) },
-                            onOpenCouchVote = { showCouchVoteDialog = true }
+                            onOpenCouchVote = { showCouchVoteDialog = true },
+                            onSearchSubmit = { q ->
+                                if (q.isNotBlank()) {
+                                    viewModel.performUniversalSearch(q, "movies")
+                                    exploreSubTab = 1
+                                    selectedTab = 1
+                                }
+                            }
                         )
                     }
                     // TAB 1: EXPLORE (Playlists & Podcasts, Search, Taste Picks)

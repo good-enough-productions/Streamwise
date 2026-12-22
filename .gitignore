@@ -29,3 +29,6 @@ watched.csv
 
 # Generated GNb code digests (regenerate on demand; the report is kept)
 gn-research/0*_*.md
+
+.clasp.json
+**/.clasp.json

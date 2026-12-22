@@ -8,12 +8,17 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -22,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -70,8 +76,10 @@ fun HomeStorefrontContent(
     dealtThreeCards: List<Pair<String, NextWatchRecommendation>> = emptyList(),
     onDealThreeTonight: () -> Unit = {},
     onOpenCouchVote: () -> Unit = {},
+    onSearchSubmit: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
+    var tonightSearchQuery by remember { mutableStateOf("") }
     val activeProviders = remember(allProviders) {
         allProviders.filter { it.isActive }
     }
@@ -147,6 +155,56 @@ fun HomeStorefrontContent(
         contentPadding = PaddingValues(vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
+        // 0. Top Search Bar: Look up any movie or show right from Tonight
+        item(key = "tonight_search_bar") {
+            val submitSearch = {
+                val trimmed = tonightSearchQuery.trim()
+                if (trimmed.isNotEmpty()) {
+                    onSearchSubmit(trimmed)
+                }
+            }
+            OutlinedTextField(
+                value = tonightSearchQuery,
+                onValueChange = { tonightSearchQuery = it },
+                placeholder = { Text("Search any movie or show") },
+                singleLine = true,
+                leadingIcon = {
+                    Icon(
+                        Icons.Default.Search,
+                        contentDescription = "Search",
+                        modifier = Modifier.size(20.dp)
+                    )
+                },
+                trailingIcon = {
+                    if (tonightSearchQuery.isNotEmpty()) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(onClick = { tonightSearchQuery = "" }) {
+                                Icon(
+                                    Icons.Default.Clear,
+                                    contentDescription = "Clear search",
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                            IconButton(onClick = submitSearch) {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.ArrowForward,
+                                    contentDescription = "Run search",
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                    }
+                },
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { submitSearch() }),
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .testTag("tonight_search_input")
+            )
+        }
+
         // 1. Primary Hero Card: 1 Clear CTA Above the Fold ("Spin Tonight's Pick")
         item {
             Card(
